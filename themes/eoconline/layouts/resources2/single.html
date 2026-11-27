@@ -23,7 +23,7 @@
               <li class="inline-block mr-4">
                 <i class="mr-2 fa-regular fa-folder"></i>
                 {{ range $i,$p:= $topics }}
-                  <a href="{{ `topics/` | relLangURL }}{{ . | urlize | lower }}/" class=""
+                  <a href="{{ partial "term-url.html" (dict "tax" "topics" "term" .) }}" class=""
                     >{{ . }}{{ if ne $i (sub
                       (len $topics) 1)
                     }}
@@ -55,7 +55,7 @@
                 <ul>
                   {{ range $i,$p:= $keywords }}
                     <li class="inline-block">
-                      <a class="block px-3 py-1 m-1 rounded bg-theme-light hover:bg-primary dark:bg-darkmode-theme-light dark:hover:bg-darkmode-primary dark:hover:text-dark hover:text-white" href="{{ `keywords/` | relLangURL }}{{ . | urlize | lower }}/">
+                      <a class="block px-3 py-1 m-1 rounded bg-theme-light hover:bg-primary dark:bg-darkmode-theme-light dark:hover:bg-darkmode-primary dark:hover:text-dark hover:text-white" href="{{ partial "term-url.html" (dict "tax" "keywords" "term" .) }}">
                         {{ . }}
                       </a>
                     </li>

@@ -1,0 +1,11 @@
+{{- /* URL of a taxonomy term page, as Hugo itself builds it.
+  Usage: partial "term-url.html" (dict "tax" "keywords" "term" .)
+  Hand-built `urlize` paths break on terms like "Search & Rescue"
+  (urlize gives search-rescue, Hugo's page is search--rescue). */ -}}
+{{- $url := "" -}}
+{{- with site.GetPage (printf "/%s/%s" .tax .term) -}}
+  {{- $url = .RelPermalink -}}
+{{- else -}}
+  {{- $url = printf "%s%s/" (printf "%s/" .tax | relLangURL) (.term | urlize | lower) -}}
+{{- end -}}
+{{- return $url -}}

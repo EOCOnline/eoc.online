@@ -29,7 +29,7 @@
         <h6>Topics</h6>
         <i class="fa-regular fa-folder mr-1"></i>
         {{ range $i,$p:= $topics }}
-          <a href="{{ `topics/` | relLangURL }}{{ . | urlize | lower }}/" class="ms-1"
+          <a href="{{ partial "term-url.html" (dict "tax" "topics" "term" .) }}" class="ms-1"
             >{{ . | humanize }}{{ if ne $i
               (sub (len $topics) 1)
             }}
@@ -47,7 +47,7 @@
         <h6>Keywords</h6>
         <i class="fa-regular fa-folder mr-1"></i>
         {{ range $i,$p:= $keywords }}
-          <a href="{{ `keywords/` | relLangURL }}{{ . | urlize | lower }}/" class="ms-1"
+          <a href="{{ partial "term-url.html" (dict "tax" "keywords" "term" .) }}" class="ms-1"
             >{{ . | humanize }}{{ if ne $i (sub
               (len $keywords) 1)
             }}

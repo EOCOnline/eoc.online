@@ -22,7 +22,7 @@
         <h5>Categories</h5>
         <i class="mr-1 fa-regular fa-folder"></i>
         {{ range $i,$p:= $categories }}
-          <a href="{{ `categories/` | relLangURL }}{{ . | urlize | lower }}/" class="ms-1"
+          <a href="{{ partial "term-url.html" (dict "tax" "categories" "term" .) }}" class="ms-1"
             >{{ . | humanize }}{{ if ne $i
               (sub (len $categories) 1)
             }}
@@ -45,7 +45,7 @@
         <h5>Topics</h5>
         <i class="mr-1 fa-regular fa-folder"></i>
         {{ range $i,$p:= $topics }}
-          <a href="{{ `topics/` | relLangURL }}{{ . | urlize | lower }}/" class="ms-1"
+          <a href="{{ partial "term-url.html" (dict "tax" "topics" "term" .) }}" class="ms-1"
             >{{ . | humanize }}{{ if ne $i (sub
               (len $topics) 1)
             }}
