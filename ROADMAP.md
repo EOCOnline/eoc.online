@@ -22,6 +22,12 @@ status table in `D:\eoc.online\claude\blog\00-SOURCES-AND-PLAN.md` §4.
 
 ## Phase 1: toolchain
 
+**Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`, local,
+not pushed: S12). Local Windows build setup is in `CLAUDE.md`. Step 3 (Tailwind 4) is held
+for S10 (Hugo vs Astro). Step 4 is waiting on S9, step 6 on S4. Steps 7 and 8 are not started.
+New deprecation to clear: `resources.PostProcess` in the theme's style partial (use
+`templates.Defer`), plus Sass `@import` and slash-division warnings.
+
 Current state, 2026-11-27:
 
 | Tool | Local | CI | Latest | Action |
@@ -64,6 +70,15 @@ Steps, each its own commit, build checked locally before pushing:
 8. Update `readme.md` (still the Hugoplate readme) and `RELEASE_NOTES.md` (1.2.0).
 
 ## Phase 2: howsmy.site and audit fixes
+
+**Status 2026-11-27** (commit `e43bf7e`, not pushed): `static/_headers` written (X-Frame-Options,
+nosniff, Referrer-Policy and Permissions-Policy enforced; CSP Report-Only; cache headers),
+the home meta description fixed, hero `fetchpriority` set, the decorative font no longer
+blocks first paint, robots.txt (2.3), security.txt (2.4), and git-based sitemap lastmod are
+all done. Correction to the LCP row below: phones already get a 45 KB WebP hero, so the 7.5 s
+is not the PNG. Re-measure after deploy. Still open: 2.1 og:image (needs a share image),
+2.2 JSON-LD, 2.6 GA (S2), 2.8 DMARC (S3), enforcing the CSP after a week, the monthly-audit
+link fixes.
 
 Target: **B or better** on https://howsmy.site/?url=eoc.online.
 
