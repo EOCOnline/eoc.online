@@ -22,8 +22,13 @@ status table in `D:\eoc.online\claude\blog\00-SOURCES-AND-PLAN.md` §4.
 
 ## Phase 1: toolchain
 
-**Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`, local,
-not pushed: S12). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
+**NEXT SESSION, FIRST:** John approved the push (S12, 2026-11-27). Run `git push` on `main`,
+watch the GitHub Actions run (first build with Node 26 and full history), check
+https://eoc.online/robots.txt, `/.well-known/security.txt` and the response headers, then
+re-run https://howsmy.site/?url=eoc.online. Chocolatey's old Hugo is removed (S13), so plain
+`hugo` is now 0.170.1. Then: step 3 (Tailwind 4), steps 7–8, Phase 2 leftovers.
+
+**Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
 so step 3 (Tailwind 4) is next. Step 4 is waiting on S9, step 6 on S4. Steps 7 and 8 are not started.
 New deprecation to clear: `resources.PostProcess` in the theme's style partial (use
 `templates.Defer`), plus Sass `@import` and slash-division warnings.
