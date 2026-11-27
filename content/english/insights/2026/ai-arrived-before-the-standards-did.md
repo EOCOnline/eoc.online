@@ -2,7 +2,7 @@
 title: "AI Arrived Before the Standards Did"
 meta_title: "AI Arrived Before the Standards Did — provenance for emergency data"
 description: "Every emergency data standard assumes a human wrote the message. That stopped being true. The fix is a small provenance record, bound inside the signature, profiled from work that already exists — not a new standard."
-date: 2026-11-09T06:00:00-08:00
+date: 2026-11-27T09:00:00-08:00
 image: "images/insights/2026/ai-provenance-signed-envelope.png"
 authors: "John Cornelison"
 categories: ["Standards", "AI"]
@@ -13,8 +13,8 @@ draft: false
 ---
 
 The comment record closed on September 29 on an FCC proposal to require that every
-emergency alert be authenticated before it is transmitted. As of this writing the Commission
-has not acted on it. It is the right proposal. It also exposes something the rest of
+emergency alert be authenticated before it is transmitted. As of late November, the
+Commission has not acted on it. It is the right proposal. It also exposes something the rest of
 emergency management data has not caught up with: authentication is coming for alerts, and
 for nothing else.
 
