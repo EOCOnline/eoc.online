@@ -1,10 +1,10 @@
 name = "eoc.online"
 license = "MIT"
-licenselink = "https://github.com/eoconline/eoconline.github.io/blob/main/LICENSE"
+licenselink = "https://github.com/EOCOnline/eoc.online/blob/main/LICENSE"
 description = "eoc.online™ provides free tools for Emergency Operations Centers (EOCs) and local ACS/ARES/CERT/MRC/Neighborhood/Citizen Corps groups. For more information check out https://eoc.online."
-homepage = "https://github.com/eoconline"
+homepage = "https://github.com/EOCOnline/eoc.online"
 demosite = "https://eoc.online"
-min_version = "0.130.0"
+min_version = "0.170.0"
 version = "1.0.1"
 
 tags = [
@@ -36,4 +36,4 @@ homepage = "https://VashonSoftware.com"
 [original]
 author = "Vashon Software"
 homepage = "https://VashonSoftware.com"
-repo = "https://github.com/eoconline"
+repo = "https://github.com/EOCOnline/eoc.online"

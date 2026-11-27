@@ -1,4 +1,4 @@
-module eoconline.github.io.netlify.app
+module github.com/EOCOnline/eoc.online
 
 go 1.21
 
