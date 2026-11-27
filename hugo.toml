@@ -1,8 +1,6 @@
 #resourceDir = "/resourceCache/"
 #publishDir = "docs"
 
-logFile = "D:/Projects/EOC.online/eoconline.github.io/hugo.log"
-
 ############ Used by Schema.html partial ############
 logo = "images/logo/logo.png"
 header = "eoc.online - Insights & Resources"
@@ -28,6 +26,10 @@ disableLanguages = [
 ] # example: ["fr"] for disable french language. see https://gohugo.io/content-management/multilingual/
 hasCJKLanguage = false #  If hasCJKLanguage true, auto-detect Chinese/Japanese/Korean Languages in the content. see: https://gohugo.io/getting-started/configuration/#hascjklanguage
 ignoreLogs = ['deprecated']
+# robots.txt from layouts/robots.txt (adds the Sitemap line)
+enableRobotsTXT = true
+# Sitemap <lastmod> from git history (CI checkout needs fetch-depth: 0)
+enableGitInfo = true
 # default language
 defaultContentLanguage = 'en'
 # defaultContentLanguageInSubdir need to be true if you want to use the language code as a subdirectory and language specific 404 page
@@ -224,3 +226,6 @@ lazy = true
 sidebar = ["categories", "tags", "topics", "keywords"]
 sidebarCT = ["categories", "tags"]
 sidebarTK = ["topics", "keywords"]
+
+[frontmatter]
+lastmod = ['lastmod', ':git', 'date']

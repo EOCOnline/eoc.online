@@ -1,0 +1,26 @@
+# Response headers. Read by both Cloudflare Pages and Workers static assets (same format),
+# so this file survives the move in SITE-0001. See ROADMAP.md Phase 2.
+#
+# CSP is Report-Only for now: watch the browser console on the home page, an insight,
+# /resources2/, /contact/ and search for a week, then rename the header to
+# Content-Security-Policy. Allow-list built 2026-11-27 from every host the built
+# pages load. Drop googletagmanager / google-analytics if GA goes (S2).
+# img-src allows any https image because legacy posts hotlink images from many sites.
+
+/*
+  X-Frame-Options: SAMEORIGIN
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://use.fontawesome.com; font-src 'self' data: https://fonts.gstatic.com https://use.fontawesome.com; img-src 'self' data: https:; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://maps.google.com https://docs.google.com https://share.octopus.do; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# Fingerprinted by Hugo (hash in the file name), so safe to cache for a year.
+/css/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/script.min.*
+  Cache-Control: public, max-age=31536000, immutable
+/js/script-lazy.min.*
+  Cache-Control: public, max-age=31536000, immutable
+# Not /js/* as a whole: growingBranches.js has no fingerprint.
+# Processed images (*_hu_*) are fingerprinted too; add a rule after the Workers move
+# if its header matching allows a mid-path wildcard.

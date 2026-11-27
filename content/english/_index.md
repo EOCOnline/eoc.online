@@ -1,4 +1,5 @@
 ---
+description: "Insights and resources for emergency operations centers, especially small, rural and international EOCs: standards, software, AI and day-to-day practice."
 # Banner
 banner:
   title: "Open Source Tools & Resources for your Emergency Operation Center"

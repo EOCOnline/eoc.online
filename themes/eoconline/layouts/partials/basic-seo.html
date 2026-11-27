@@ -7,7 +7,7 @@
 {{ $title = . }}
 {{ end }}
 
-{{ $description := site.Params.description }}
+{{ $description := site.Params.metadata.description | default site.Params.description }}
 {{ with .Params.description }}
 {{ $description = . }}
 {{ end }}
