@@ -23,6 +23,12 @@
 {{ if and (eq $image "") site.Params.images (gt (len site.Params.images) 0) }}
 {{ $image = (index site.Params.images 0) | absURL }}
 {{ end }}
+{{/* Site-wide 1200x630 share image for pages without their own */}}
+{{ $isDefaultImage := false }}
+{{ if eq $image "" }}
+{{ $image = "images/og-default.png" | absURL }}
+{{ $isDefaultImage = true }}
+{{ end }}
 
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}" />
@@ -35,9 +41,54 @@
 <meta property="og:site_name" content="{{ site.Title }}" />
 {{ with $image }}
 <meta property="og:image" content="{{ . }}" />{{ end }}
+{{ if $isDefaultImage }}
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="eoc.online: insights and resources for emergency operations centers" />{{ end }}
 
 <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}" />
 <meta name="twitter:title" content="{{ $title }}" />
 <meta name="twitter:description" content="{{ $description }}" />
 {{ with $image }}
 <meta name="twitter:image" content="{{ . }}" />{{ end }}
+
+{{/* Structured data (JSON-LD): Organization + WebSite on home, BlogPosting on insights */}}
+{{ $org := dict
+  "@type" "Organization"
+  "@id" (printf "%s#organization" site.Home.Permalink)
+  "name" "eoc.online"
+  "url" site.Home.Permalink
+  "logo" ("images/eoc.online-logo.png" | absURL)
+  "sameAs" (slice "https://github.com/EOCOnline")
+}}
+{{ if .IsHome }}
+{{ $site := dict
+  "@type" "WebSite"
+  "@id" (printf "%s#website" site.Home.Permalink)
+  "name" "eoc.online"
+  "url" site.Home.Permalink
+  "description" $description
+  "inLanguage" (site.Language.Locale | default "en")
+  "publisher" (dict "@id" (printf "%s#organization" site.Home.Permalink))
+}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $org $site) | jsonify | safeJS }}</script>
+{{ else if and .IsPage (eq .Section "insights") }}
+{{ $authorName := site.Params.author.name }}
+{{ with .Params.authors }}{{ $authorName = cond (reflect.IsSlice .) (index . 0) . }}{{ end }}
+{{ $post := dict
+  "@type" "BlogPosting"
+  "@id" (printf "%s#article" .Permalink)
+  "headline" (.Title | truncate 110 "")
+  "description" $description
+  "url" .Permalink
+  "mainEntityOfPage" .Permalink
+  "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+  "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+  "image" $image
+  "inLanguage" (site.Language.Locale | default "en")
+  "author" (dict "@type" "Person" "name" $authorName "url" ((printf "authors/%s/" ($authorName | urlize)) | absURL))
+  "publisher" $org
+}}
+{{ with .Params.tags }}{{ $post = merge $post (dict "keywords" (delimit . ", ")) }}{{ end }}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" (slice $post) | jsonify | safeJS }}</script>
+{{ end }}
