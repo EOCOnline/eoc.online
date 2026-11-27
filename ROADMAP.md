@@ -22,14 +22,17 @@ status table in `D:\eoc.online\claude\blog\00-SOURCES-AND-PLAN.md` §4.
 
 ## Phase 1: toolchain
 
-**NEXT SESSION, FIRST:** John approved the push (S12, 2026-11-27). Run `git push` on `main`,
-watch the GitHub Actions run (first build with Node 26 and full history), check
-https://eoc.online/robots.txt, `/.well-known/security.txt` and the response headers, then
-re-run https://howsmy.site/?url=eoc.online. Chocolatey's old Hugo is removed (S13), so plain
-`hugo` is now 0.170.1. Then: step 3 (Tailwind 4), steps 7–8, Phase 2 leftovers.
+**Pushed 2026-11-27** (S12): deploy green; robots.txt, security.txt and all headers live;
+howsmy.site **C 78 → A 91** (Speed 100, Accessibility 100, Security 83, Findability 89,
+DNS 87, Privacy 75). Later the same day: steps 7 and 8, og:image (2.1), JSON-LD (2.2), the
+`/keywords/search-rescue/` link and the Dependabot alert were done and pushed.
+
+**NEXT SESSION:** step 3 (Tailwind 4, on a branch). On or after **2026-12-04**: enforce the
+CSP (rename the header in `static/_headers` after checking the browser console on the main
+page types for Report-Only violations). Steps 4 and 6 wait on S9 and S4.
 
 **Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
-so step 3 (Tailwind 4) is next. Step 4 is waiting on S9, step 6 on S4. Steps 7 and 8 are not started.
+so step 3 (Tailwind 4) is next. Step 4 is waiting on S9, step 6 on S4. Steps 7 and 8 done 2026-11-27 (root `_redirects` deleted: it was never deployed, and Pages already serves `404.html` with a 404).
 New deprecation to clear: `resources.PostProcess` in the theme's style partial (use
 `templates.Defer`), plus Sass `@import` and slash-division warnings.
 
@@ -81,9 +84,10 @@ nosniff, Referrer-Policy and Permissions-Policy enforced; CSP Report-Only; cache
 the home meta description fixed, hero `fetchpriority` set, the decorative font no longer
 blocks first paint, robots.txt (2.3), security.txt (2.4), and git-based sitemap lastmod are
 all done. Correction to the LCP row below: phones already get a 45 KB WebP hero, so the 7.5 s
-is not the PNG. Re-measure after deploy. Still open: 2.1 og:image (needs a share image),
-2.2 JSON-LD, 2.6 GA (S2), 2.8 DMARC (S3), enforcing the CSP after a week, the monthly-audit
-link fixes.
+is not the PNG. Re-measured after deploy: Speed 100. 2.1 og:image (default `static/images/og-default.png`), 2.2 JSON-LD,
+2.9 Wayback capture and `/keywords/search-rescue/` done 2026-11-27. Still open: 2.6 GA (S2,
+the only Privacy finding), 2.8 DMARC (S3), enforcing the CSP (the only Security fail), the other
+monthly-audit link fixes.
 
 Target: **B or better** on https://howsmy.site/?url=eoc.online.
 
@@ -117,7 +121,7 @@ Target: **B or better** on https://howsmy.site/?url=eoc.online.
 |---|---|
 | Broken `/archive/YYYY-…` links on `/insights/` | Find the template or content that writes them; point them at `/insights/` taxonomy pages or add redirects. Depends on B10 (legacy archive) |
 | Broken images on `/insights/` and `/resources2/2024/eoc-sitemap/` | Fix paths or remove; replace the dead msema.org and vashonbeprepared.org images |
-| `/keywords/search-rescue/` 404 | Taxonomy term rename; add a redirect |
+| ~~`/keywords/search-rescue/` 404~~ | Done 2026-11-27: templates built term URLs with `urlize`; now `partials/term-url.html` asks Hugo for the term page |
 | Sitemap lastmod stuck at 2024-09-24 | `enableGitInfo = true` + `[frontmatter] lastmod = [':git', 'lastmod', 'date']`; CI checkout needs `fetch-depth: 0` |
 | Only 150 of 1037 URLs crawled | Run a full link check (lychee) after the fixes; add it to CI as a weekly job |
 
@@ -182,7 +186,7 @@ the place to mine for posts after the Standards series.
 
 | Phase | Size | Blocked on |
 |---|---|---|
-| 0.1 Push Part 7 | 5 min | S1 |
+| ~~0.1 Push Part 7~~ | done 2026-11-27 | |
 | 0.2 + SITE-0002 | 30 min | B6 |
 | 1 Toolchain (without Tailwind 4) | ½ day | — |
 | 1.3 Tailwind 4 | ½–1 day | — |
