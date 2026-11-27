@@ -1,7 +1,7 @@
 {
   "name": "eoc.online",
   "description": "Source for https://eoc.online (Hugo + Tailwind, Hugoplate-based theme)",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "packageManager": "pnpm@11.22.0",
   "license": "MIT",
   "author": "Vashon Software",
