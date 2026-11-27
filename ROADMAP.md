@@ -1,0 +1,175 @@
+# eoc.online roadmap
+
+Written 2026-11-27. Covers the site repo only. Blog drafting stays on the research side
+(`D:\eoc.online\claude\blog\`, see `CLAUDE.md`). The sibling folders in
+`D:\Projects\_EOC.online\` have their own plan: `D:\Projects\_EOC.online\FOLDER-PLAN.md`.
+
+Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
+in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
+
+Inputs: howsmy.site Site Watch, 2026-11-27, grade **C (78)**
+(`SITE-CHECK-eoc.online.md`); monthly audit, 2026-11 (`SITE-AUDIT-eoc.online.md`); the blog
+status table in `D:\eoc.online\claude\blog\00-SOURCES-AND-PLAN.md` §4.
+
+---
+
+## Phase 0: overdue, do first
+
+| # | Item | Notes |
+|---|---|---|
+| 0.1 | **Push `main` so Standards Part 7 goes live** | Commit `76c9af1` (dated 2026-11-09) was never pushed. The live `/insights/` page doesn't list it. It's 18 days late. Pushing publishes it at once, under its 11-09 date. Then post the LinkedIn companion (`D:\eoc.online\claude\blog\standards-series\linkedin-07-…md`), mark the stub `published`, and add the publishing-log row. **Needs John's OK (S1).** |
+| 0.2 | Stop this happening again | Scheduled daily build so future-dated posts publish themselves: [SITE-0002](decisions/SITE-0002-scheduled-daily-build.md). Answers B6. |
+
+## Phase 1: toolchain
+
+Current state, 2026-11-27:
+
+| Tool | Local | CI | Latest | Action |
+|---|---|---|---|---|
+| Hugo extended | 0.154.2 | `latest` | 0.170.1 | `winget upgrade Hugo.Hugo.Extended`. Add `[module.hugoVersion] min = "0.170.0"` so an old local Hugo fails with a clear message |
+| Go | **not installed** | runner's | — | `winget install GoLang.Go`. Without it, local builds can't fetch Hugo modules (`hugo mod graph` fails) |
+| Node | 26.13 | 24 | 26 (LTS since Oct 2026) | Move CI to 26 so local and CI match |
+| pnpm | 11.22 | action v6 | — | OK |
+| Hugo modules | pinned 2024-07-11 | | | `hugo mod get -u ./...` then `hugo mod tidy` |
+| Tailwind | 3.4.19 | | **4.3.5** | Major upgrade. Upstream Hugoplate (v3.x, 2026-11-03) is already on Tailwind 4 + `@tailwindcss/cli` + `tailwind-bootstrap-grid` 7. Use upstream as the reference |
+| postcss-cli | 11 | | 12 | Comes with the Tailwind 4 move (may be dropped entirely) |
+| Minor bumps | | | | postcss, autoprefixer, prettier, sass: `pnpm update` |
+| Deploy | Cloudflare **Pages** | wrangler-action v4 | | Move to Workers static assets: [SITE-0001](decisions/SITE-0001-move-from-pages-to-workers.md) |
+
+Steps, each its own commit, build checked locally before pushing:
+
+1. Install Go; upgrade Hugo; `pnpm update` (minor bumps only); build; compare `public/`
+   page count with the current live sitemap (1037 URLs).
+2. Refresh Hugo modules; build; spot-check home, an insight, a resource, search.
+3. Tailwind 4 on a branch: diff our `tailwind.config.js`, `assets/css/`, `postcss.config.js`
+   and `package.json` against upstream Hugoplate 3; port our customisations; visual
+   check of the main page types in light and dark mode.
+4. Move to Workers (SITE-0001): add `wrangler.jsonc`, `_headers`, switch `deploy.yml` to
+   `wrangler deploy`, move the custom domain, retire the Pages project.
+5. Delete dead config left over from earlier hosts and the theme demo:
+   `netlify.toml`, `vercel.json`, `vercel-build.sh`, `amplify.yml`, `.gitlab-ci.yml`,
+   `CNAME` (GitHub Pages), `.devcontainer2\`, `.github\funding222.yml`, the bug-report
+   template (points at `eoconline.github.io`), the stray `.url` file, `hugoplate.code-workspace`,
+   the `*:example` and `remove-darkmode` (yarn) scripts in `package.json`. Fix `package.json`
+   name/description, `go.mod` module name (`eoconline.github.io.netlify.app`), and
+   `theme.toml` links.
+6. Remove the Rick Astley videos from `static\videos\` (≈150 MB: `.avi` 75 MB, two `.mp4`
+   21 MB each, `.ogv` 16 MB). The deploy step already deletes anything over 25 MB, so the
+   `.avi` never shipped anyway. Ask first if one is used as an easter egg (S4). Also the
+   two `.psd` sources under `assets\images\rangertrak\` (9 MB) and the duplicate
+   `Straw_of_the_rice.jpg`. History rewrite to shrink `.git` (283 MB) is optional and
+   **not** planned; it would break every clone.
+7. Fix `_redirects` (`/* /en/404.html 404` is a Netlify leftover; Workers serves
+   `404.html` itself with `not_found_handling`).
+8. Update `readme.md` (still the Hugoplate readme) and `RELEASE_NOTES.md` (1.2.0).
+
+## Phase 2: howsmy.site and audit fixes
+
+Target: **B or better** on https://howsmy.site/?url=eoc.online.
+
+### Fix (the four that cost the grade)
+
+| Item | Fix in this repo |
+|---|---|
+| No CSP | `static/_headers`: start in `Content-Security-Policy-Report-Only` for a week, then enforce. Allow-list must cover what the page actually loads: `fonts.googleapis.com`/`fonts.gstatic.com`, `static.cloudflareinsights.com`, `cdnjs.cloudflare.com`, mermaid, and GA only if it stays (2.6). Add `object-src 'none'; base-uri 'self'; frame-ancestors 'self'` |
+| No frame protection | `frame-ancestors 'self'` in the CSP, plus `X-Frame-Options: SAMEORIGIN` |
+| 7.5 s LCP on a phone | The hero is `/images/rangertrak/20220205_112750.1200x512.png`, served as raw PNG from `static`. Run it through Hugo image processing (WebP/AVIF, `srcset`, phone width ≤ 640 px), `fetchpriority=high` on the hero only (the logo has it now, twice). Self-host or drop the "Shadows Into Light" Google Font. Check the preloader module is off |
+| No meta description | `params.toml` has a site description, but the home page renders `og:description` empty and no `<meta name="description">`. Fix the SEO template override in `layouts/` so it falls back to the site description, and give `_index.md` its own |
+
+### Improve
+
+| # | Item | Fix |
+|---|---|---|
+| 2.1 | og:image | Add a 1200×630 share image; wire `og:image`/`twitter:card` |
+| 2.2 | Structured data | JSON-LD `Organization` + `WebSite` on home, `BlogPosting` on insights. (Not `LocalBusiness`: there's no street address or hours) |
+| 2.3 | robots.txt | Enable Hugo's `enableRobotsTXT` with a `Sitemap:` line |
+| 2.4 | security.txt | `static/.well-known/security.txt` with Contact and Expires (≤ 1 year; add the renewal to John's calendar) |
+| 2.5 | Permissions-Policy | `camera=(), microphone=(), geolocation=()` in `_headers` |
+| 2.6 | Google Analytics | Cloudflare Web Analytics already runs on the page. Drop GA (`services.googleAnalytics` in `hugo.toml`) and the cookie-consent module; no banner needed. **S2** |
+| 2.7 | Cache headers | `/css/*`, `/js/*`, fingerprinted images: `Cache-Control: public, max-age=31536000, immutable` in `_headers` |
+| 2.8 | DMARC p=none | Outside the repo. Read the `rua` reports, then `p=quarantine`. **S3** (John or a Cloudflare session) |
+| 2.9 | Wayback | Request a capture after Phase 2 deploys |
+| 2.10 | Footprint (0.44 g/visit) | Falls out of the image and video work |
+
+### Monthly audit items
+
+| Item | Fix |
+|---|---|
+| Broken `/archive/YYYY-…` links on `/insights/` | Find the template or content that writes them; point them at `/insights/` taxonomy pages or add redirects. Depends on B10 (legacy archive) |
+| Broken images on `/insights/` and `/resources2/2024/eoc-sitemap/` | Fix paths or remove; replace the dead msema.org and vashonbeprepared.org images |
+| `/keywords/search-rescue/` 404 | Taxonomy term rename; add a redirect |
+| Sitemap lastmod stuck at 2024-09-24 | `enableGitInfo = true` + `[frontmatter] lastmod = [':git', 'lastmod', 'date']`; CI checkout needs `fetch-depth: 0` |
+| Only 150 of 1037 URLs crawled | Run a full link check (lychee) after the fixes; add it to CI as a weekly job |
+
+When Phase 2 has shipped: re-check on howsmy.site, then delete `SITE-CHECK-eoc.online.md`
+and `SITE-AUDIT-eoc.online.md` (the audit file says to).
+
+## Phase 3: bring the content current
+
+### 3a. Blog pipeline (drafts live on the research side)
+
+Status, 2026-11-27: one 2026 post in the repo (Part 7, unpushed); 7 more drafted on the
+research side, all written 2026-09-16, **before** the "architect's spine" rule (HANDOFF §6,
+adopted 2026-11-08). So every one needs a spine pass, not just frontmatter.
+
+| Post | State | Needs before the move |
+|---|---|---|
+| Standards 8: A Conformance Ladder for the Small EOC | Drafted | Spine pass; frontmatter; date (B7) |
+| Standards 1: The Standards Shelf Is Dusty | Drafted | Revision owed (absent domains), spine pass |
+| Standards 2, 3, 4, 6 | Drafted | Spine pass, frontmatter |
+| Standards 5: Reform Without a Data Model | Drafted, time-sensitive | Re-verify FEMA Review Council / FEMA Act facts first |
+| Standards 9 (XLSForm/ODK), 10 (WMO WIS 2.0) | Not drafted | Draft |
+| Fit Review 1: Nobody Priced This for You | Drafted | Series plan; disclosure posture (B8) |
+| Activation type is a delegation | Drafted | Blocked on John (B9) |
+| How the World Runs an Incident (9 posts) | Plan only | Practitioner reviewers before drafting |
+| Ontologies for EM | Stash only | Series plan |
+
+Proposed cadence once SITE-0002 is in: **one post every two weeks, Mondays 06:00 PT**,
+queued as `draft: false` with future dates so they publish without anyone pushing.
+Suggested order: 8 → 1 → 2 → 3 → 4 → 6 → 5 (after re-verify) → 9 → 10. Fit Review 1 slots
+in when B8 is answered. Holding about four posts ready ahead keeps the cadence safe.
+
+Work for each post (research side does steps 1–2, this repo 3–5): spine pass and
+fact check → move with frontmatter (ADR-0009) → copy edit and figure here → schedule →
+LinkedIn companion and publishing-log row on the day.
+
+The `ideas\` folder named in the handoff doesn't exist yet. The two untriaged backlogs
+(`D:\eoc.online\_FromK-2026-09-13\_Site\blog & insights\`, `…\AI\ontologies for EM\`) are
+the place to mine for posts after the Standards series.
+
+### 3b. The site around the blog
+
+| # | Item | Notes |
+|---|---|---|
+| 3.1 | Home page positioning | The hero and features use RangerTrak and openFemaNgClient screenshots and say the site "provides open-source software". RangerTrak now belongs to SteadyEOC, and eoc.online is meant to be the neutral venue. Rewrite around insights and resources. **Depends on SteadyEOC Q-B-01** (whether eoc.online folds into the SteadyEOC brand) |
+| 3.2 | Legacy archive (2010–2024, ~430 posts, 156 from 2011 alone) | Leave, `noindex`, or prune (B10). Drives the broken `/archive/` links |
+| 3.3 | `resources2` section | Audit: broken images, dead external links, the name itself |
+| 3.4 | About / author page | Add the "software and AI architect" bio line (B3) and the stake disclosure |
+| 3.5 | Series landing pages | One page per series listing its parts, linked from each post |
+| 3.6 | RSS | Check the insights feed works and is linked; LinkedIn and readers use it |
+
+## Phase 4: keep it current
+
+- Monthly: `pnpm update`, `hugo mod get -u`, Hugo upgrade, build, push. Dependabot (or
+  Renovate) for GitHub Actions and npm.
+- Weekly link check in CI (Phase 2).
+- howsmy.site Site Watch and the monthly audit keep dropping their reports here; handle
+  them as they come.
+
+---
+
+## Order and size
+
+| Phase | Size | Blocked on |
+|---|---|---|
+| 0.1 Push Part 7 | 5 min | S1 |
+| 0.2 + SITE-0002 | 30 min | B6 |
+| 1 Toolchain (without Tailwind 4) | ½ day | — |
+| 1.3 Tailwind 4 | ½–1 day | — |
+| 1.4 Workers move | 1–2 hours | SITE-0001 accepted |
+| 2 howsmy.site + audit | 1 day | S2, S3 |
+| 3a Blog queue | ongoing, ~2 h/post | B7, B8, B9 |
+| 3b Site content | 1–2 days | Q-B-01, B10 |
+
+Do the Workers move (1.4) before the header work in Phase 2, so `_headers` is written once
+for the final host.

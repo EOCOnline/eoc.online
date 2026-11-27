@@ -4,6 +4,9 @@ This repo builds and publishes https://eoc.online. Stack: Hugo with the Hugoplat
 Tailwind, pnpm, and Cloudflare Pages. `.github/workflows/deploy.yml` deploys on every push
 to `main`.
 
+**Plan and decisions:** `ROADMAP.md` (toolchain, howsmy.site fixes, content refresh) and
+`decisions/` (SITE-NNNN ADRs, e.g. the proposed move from Pages to Workers).
+
 **Research and drafting happen elsewhere:** in `D:\eoc.online\`, with the working files in
 `D:\eoc.online\claude\`. This repo receives posts once they're picked for publication. From
 that point it owns the final edit, frontmatter, scheduling and deploy.

@@ -1,0 +1,13 @@
+# Site decisions
+
+Architecture Decision Records for the eoc.online site repo. Numbered `SITE-NNNN` so they
+can't collide with the shared ADR series in `D:\Projects\_SteadyEOC\claude\decisions\`
+(ADR-0001 to 0009, which includes the cross-project content rules ADR-0007/0008/0009).
+
+Same rules as that series: once accepted, an ADR is not edited. A later one supersedes it.
+Template: `D:\Projects\_SteadyEOC\claude\decisions\0000-adr-template.md`.
+
+| # | Title | Status | Date |
+|---|---|---|---|
+| [SITE-0001](SITE-0001-move-from-pages-to-workers.md) | Host the site on Cloudflare Workers static assets, not Pages | proposed | 2026-11-27 |
+| [SITE-0002](SITE-0002-scheduled-daily-build.md) | Rebuild daily so future-dated posts publish themselves | proposed | 2026-11-27 |
