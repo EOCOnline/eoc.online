@@ -110,9 +110,12 @@ home = ["HTML", "RSS", "WebAppManifest", "SearchIndex"]
 ############################# Imaging ############################
 [imaging]
 # See https://github.com/disintegration/imaging
-# Default JPEG or WebP quality setting. Default is 75.
-quality = 80
 resampleFilter = "Lanczos"
+# JPEG and WebP quality (default 75). Set per format since Hugo 0.163.
+[imaging.jpeg]
+quality = 80
+[imaging.webp]
+quality = 80
 
 ############################ Caches ##############################
 [caches]

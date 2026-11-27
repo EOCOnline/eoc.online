@@ -23,3 +23,5 @@ yarn.lock
 Thumbs.db
 
 .obsidian/workspace
+# Local-only Hugo overrides (see readme)
+hugo.local.toml

@@ -52,4 +52,14 @@ for (const { name, pkg } of bins) {
     fs.copyFileSync(entry, shimPath);
     fs.chmodSync(shimPath, 0o755);
   }
+
+  // On Windows Hugo runs the .CMD wrapper, and trips over pnpm's NODE_PATH
+  // block in it the same way. Replace it with a plain npm-style wrapper.
+  const cmdPath = path.join(binDir, `${name}.CMD`);
+  if (process.platform === "win32" && fs.existsSync(cmdPath)) {
+    // Point at node_modules/<pkg>/..., not the .pnpm store path: Hugo's
+    // parser doesn't accept the store path's "@" and "_" segments.
+    const rel = path.join("..", pkg, binField);
+    fs.writeFileSync(cmdPath, `@ECHO off\r\nnode "%~dp0\\${rel}" %*\r\n`);
+  }
 }

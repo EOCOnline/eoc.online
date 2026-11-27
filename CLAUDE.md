@@ -7,6 +7,15 @@ to `main`.
 **Plan and decisions:** `ROADMAP.md` (toolchain, howsmy.site fixes, content refresh) and
 `decisions/` (SITE-NNNN ADRs, e.g. the proposed move from Pages to Workers).
 
+**Local build (Windows):** needs Hugo extended ≥ 0.170 (winget; an old Chocolatey
+`hugo-extended` 0.154 earlier on PATH shadows it until removed), Go, and Dart Sass
+(`%LOCALAPPDATA%\Programs\dart-sass`, on the user PATH). Build with
+`hugo --config hugo.toml,hugo.local.toml`: the git-ignored `hugo.local.toml` adds the
+lowercase `d:/…` project path to `security.node.permissions.allowRead`, because Node's
+permission model compares drive letters case-sensitively and Tailwind 3 asks for `d:\`.
+`scripts/fixNodeBinShims.js` (postinstall) rewrites pnpm's `postcss` shims so Hugo
+accepts them. CI on Linux needs none of this.
+
 **Research and drafting happen elsewhere:** in `D:\eoc.online\`, with the working files in
 `D:\eoc.online\claude\`. This repo receives posts once they're picked for publication. From
 that point it owns the final edit, frontmatter, scheduling and deploy.

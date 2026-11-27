@@ -6,7 +6,7 @@
         <link>{{ .Permalink }}</link>
         <description>{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}</description>
         <generator>Hugo</generator>
-        <language>{{ site.Language.LanguageCode }}</language>
+        <language>{{ site.Language.Locale }}</language>
         <lastBuildDate>{{ now.Format "Mon, 02 Jan 2006 15:04:05 -0700" }}</lastBuildDate>
         <atom:link href="{{ .Permalink }}index.xml" rel="self" type="application/rss+xml" />
 

@@ -1,6 +1,6 @@
 [hugoVersion]
 extended = true
-min = "0.124.1"
+min = "0.170.0"
 
 # [[imports]]
 # path = "github.com/eoconline/eoconline.github.io"
