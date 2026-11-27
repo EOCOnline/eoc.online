@@ -21,6 +21,11 @@ jobs:
           hugo-version: latest
           extended: true
 
+      # Hugo (0.153+) compiles SCSS with Dart Sass's embedded protocol. The npm
+      # "sass" package is the JS build and can't do that, so install the real binary.
+      - name: Install Dart Sass
+        run: sudo snap install dart-sass
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
