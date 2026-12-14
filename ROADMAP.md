@@ -166,7 +166,7 @@ the place to mine for posts after the Standards series.
 | # | Item | Notes |
 |---|---|---|
 | 3.1 | Home page positioning | The hero and features use RangerTrak and openFemaNgClient screenshots and say the site "provides open-source software". RangerTrak now belongs to SteadyEOC, and eoc.online is meant to be the neutral venue. Rewrite around insights and resources. **Depends on SteadyEOC Q-B-01** (whether eoc.online folds into the SteadyEOC brand) |
-| 3.2 | Legacy archive (2010–2024, ~430 posts, 156 from 2011 alone) | Leave, `noindex`, or prune (B10). Drives the broken `/archive/` links |
+| 3.2 | Legacy archive (2010–2024, ~430 posts, 156 from 2011 alone) | Leave, `noindex`, or prune (B10). Drives the broken `/archive/` links. **Search Console 2026-12-13** (`D:\sys\john\downloads\eoc.online-Coverage-2026-12-13.xlsx`): 306 indexed, 891 not (615 crawled-not-indexed, 194 discovered-not-indexed, 61 404, 5 soft 404, 13 redirect). Sitemap has 1,054 URLs: 405 `/archive/` date pages (the calendar widget's `archive` taxonomy: year, year-month and day terms per post), 166 tags, 347 pre-2020 insights. Proposed: `noindex` + drop from sitemap the `/archive/` term pages (widget still works); need the 404/soft-404 drilldown export to fix those |
 | 3.3 | `resources2` section | Audit: broken images, dead external links, the name itself |
 | 3.4 | About / author page | Add the "software and AI architect" bio line (B3) and the stake disclosure |
 | 3.5 | Series landing pages | One page per series listing its parts, linked from each post |
