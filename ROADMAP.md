@@ -120,7 +120,7 @@ Target: **B or better** on https://howsmy.site/?url=eoc.online.
 | Item | Fix |
 |---|---|
 | Broken `/archive/YYYY-…` links on `/insights/` | Find the template or content that writes them; point them at `/insights/` taxonomy pages or add redirects. Depends on B10 (legacy archive) |
-| Broken images on `/insights/` and `/resources2/2024/eoc-sitemap/` | Fix paths or remove; replace the dead msema.org and vashonbeprepared.org images |
+| Broken images on `/insights/` and `/resources/2024/eoc-sitemap/` | Fix paths or remove; replace the dead msema.org and vashonbeprepared.org images |
 | ~~`/keywords/search-rescue/` 404~~ | Done 2026-11-27: templates built term URLs with `urlize`; now `partials/term-url.html` asks Hugo for the term page |
 | Sitemap lastmod stuck at 2024-09-24 | `enableGitInfo = true` + `[frontmatter] lastmod = [':git', 'lastmod', 'date']`; CI checkout needs `fetch-depth: 0` |
 | Only 150 of 1037 URLs crawled | Run a full link check (lychee) after the fixes; add it to CI as a weekly job |
@@ -167,7 +167,7 @@ the place to mine for posts after the Standards series.
 |---|---|---|
 | 3.1 | Home page positioning | The hero and features use RangerTrak and openFemaNgClient screenshots and say the site "provides open-source software". RangerTrak now belongs to SteadyEOC, and eoc.online is meant to be the neutral venue. Rewrite around insights and resources. **Depends on SteadyEOC Q-B-01** (whether eoc.online folds into the SteadyEOC brand) |
 | 3.2 | Legacy archive (2010–2024, ~430 posts, 156 from 2011 alone) | Leave, `noindex`, or prune (B10). Drives the broken `/archive/` links. **Search Console 2026-12-13** (`D:\sys\john\downloads\eoc.online-Coverage-2026-12-13.xlsx`): 306 indexed, 891 not (615 crawled-not-indexed, 194 discovered-not-indexed, 61 404, 5 soft 404, 13 redirect). Sitemap has 1,054 URLs: 405 `/archive/` date pages (the calendar widget's `archive` taxonomy: year, year-month and day terms per post), 166 tags, 347 pre-2020 insights. Proposed: `noindex` + drop from sitemap the `/archive/` term pages (widget still works); need the 404/soft-404 drilldown export to fix those |
-| 3.3 | `resources2` section | Audit: broken images, dead external links, the name itself |
+| 3.3 | `resources` section | Audit: broken images, dead external links. Renamed from `resources2` 2026-12-14 (301s in `static/_redirects`); RangerTrak page unpublished (keep eoc.online apart from SteadyEOC for now) |
 | 3.4 | About / author page | Add the "software and AI architect" bio line (B3) and the stake disclosure |
 | 3.5 | Series landing pages | One page per series listing its parts, linked from each post |
 | 3.6 | RSS | Check the insights feed works and is linked; LinkedIn and readers use it |

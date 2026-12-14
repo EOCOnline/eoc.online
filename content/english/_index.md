@@ -37,7 +37,7 @@ features:
     button:
       enable: true
       label: "See our current Resources"
-      link: "/resources2"
+      link: "/resources"
 
   - title: "We Are a Community"
     image: "/images/eoc.online.SkillsCrosswalk.512x455.png"

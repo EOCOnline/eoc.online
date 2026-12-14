@@ -2,7 +2,7 @@
 # so this file survives the move in SITE-0001. See ROADMAP.md Phase 2.
 #
 # CSP is Report-Only for now: watch the browser console on the home page, an insight,
-# /resources2/, /contact/ and search for a week, then rename the header to
+# /resources/, /contact/ and search for a week, then rename the header to
 # Content-Security-Policy. Allow-list built 2026-11-27 from every host the built
 # pages load. Drop googletagmanager / google-analytics if GA goes (S2).
 # img-src allows any https image because legacy posts hotlink images from many sites.

@@ -45,14 +45,14 @@ pageRef = "/tags"
 [[main]]
 weight = 4
 name = "Resources"
-pageRef = "/resources2"
+pageRef = "/resources"
 
 [[main]]
 weight = 1
 parent = "Resources"
 identifier = "resourcez"
 name = "Resources"
-pageRef = "/resources2"
+pageRef = "/resources"
 
 [[main]]
 weight = 2
@@ -107,7 +107,7 @@ weight = 2
 
 [[footer]]
 name = "Resources"
-pageRef = "/resources2"
+pageRef = "/resources"
 weight = 3
 
 [[footer]]

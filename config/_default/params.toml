@@ -23,7 +23,7 @@ navbar_fixed = true
 theme_switcher = true
 theme_default = "system" # available options [light/dark/system]
 # Main Sections
-mainSections = ["insights", "resources2", ]
+mainSections = ["insights", "resources", ]
 # contact form action
 contact_form_action = "#" # contact form works with [https://airform.io/] or [https://formspree.io]
 google_adsense = ""     # example: ca-pub-xxxxxxxxxxxxxxxx
@@ -49,7 +49,7 @@ link = "contact"
 [search]
 enable = true
 primary_color = "#121212"
-include_sections = ["insights", "resources2"]
+include_sections = ["insights", "resources"]
 show_image = true
 show_description = true
 show_tags = true
