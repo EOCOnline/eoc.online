@@ -8,7 +8,7 @@ categories: ["Standards"]
 tags: ["NFPA 1660", "EIDO", "NIEM", "ISO", "EMAP", "CAP", "EDXL"]
 topics: ["standards"]
 keywords: ["emergency management standards", "NFPA 1660", "EIDO", "NIEM 6.0", "ISO/TC 292/SC 1", "EMAP", "Common Alerting Protocol", "EDXL"]
-draft: true
+draft: false
 ---
 
 I have a folder called `Stds`. Most people who have worked in emergency management
