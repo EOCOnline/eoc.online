@@ -25,7 +25,7 @@ that point it owns the final edit, frontmatter, scheduling and deploy.
 In short:
 
 - Posts go in `content/english/insights/<YEAR>/<slug>.md` and start as `draft: true`.
-- Publishing means: final `date`, `draft: false`, commit, push. A future `date` alone
+- Publishing means: final `date`, `draft: false`, commit, push. Set `archive: ["YYYY", "YYYY-M", "YYYY-M-D"]` (no leading zeros) to match `date`: the sidebar calendar links to the `archive` taxonomy, and a post without it is missing from /archive/ (that's why /archive/2026/ 404'd until 2026-12-14). A future `date` alone
   won't publish, because deploys only run on push and Hugo skips future-dated posts.
 - When a post goes live, mark its stub on the research side as `status: published` with
   the URL, and append a row to `D:\Projects\_SteadyEOC\claude\go-to-market\publishing-log.md`.

@@ -3,6 +3,7 @@ title: "Welcome to eoc.online!"
 meta_title: "Introduction to eoc.online"
 description: "Introduction to eoc.online"
 date: 2024-09-24T00:00:00Z
+archive: ["2024", "2024-9", "2024-9-24"]
 image: "images/logos/eoc.online-logo3.256x241.png"
 toc: "off"
 authors: "John Cornelison"

@@ -3,6 +3,7 @@ title: "Why our website is built with Hugo"
 meta_title: ""
 description: "Why we chose Hugo for our website"
 date: 2024-06-24T05:00:00Z
+archive: ["2024", "2024-6", "2024-6-24"]
 image: "/images/hugo-logo-wide.svg"
 categories: ["Technology", "Websites"]
 authors: "John Cornelison"

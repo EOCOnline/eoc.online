@@ -3,6 +3,7 @@ title: "The Standards Shelf Is Dusty"
 meta_title: "The Standards Shelf Is Dusty — auditing an emergency management standards collection"
 description: "An audit of a practitioner's standards folder: NFPA 1600 is retired, EIDD is superseded, NIEM is format-agnostic, ISO has an emergency management subcommittee — and CAP thrives while its EDXL siblings sit unused."
 date: 2026-12-16T09:00:00-08:00
+archive: ["2026", "2026-12", "2026-12-16"]
 authors: "John Cornelison"
 categories: ["Standards"]
 tags: ["NFPA 1660", "EIDO", "NIEM", "ISO", "EMAP", "CAP", "EDXL"]

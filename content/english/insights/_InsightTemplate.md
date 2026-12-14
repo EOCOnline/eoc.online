@@ -3,6 +3,7 @@ title: ""
 meta_title: ""
 description: ""
 date: 2024-12-31T05:00:00Z
+archive: ["2024", "2024-12", "2024-12-31"] # year, year-month, year-month-day (no leading zeros); must match date
 image: "images/image-placeholder.png"
 authors: "John Cornelison"
 categories: ["FEMA"]

@@ -2,7 +2,6 @@
 title: "Hugo map short code"
 meta_title: "Hugo map short code"
 description: "Hugo map short code"
-type: resource
 date: 2022-04-04T05:00:00Z
 created: 2022-04-04T05:00:00Z
 reviewed: 2024-06-27T05:00:00Z

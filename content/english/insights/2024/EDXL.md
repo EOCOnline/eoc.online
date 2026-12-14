@@ -3,6 +3,7 @@ title: "EDXL – Distribution Element"
 meta_title: ""
 description: ""
 date: 2024-12-31T05:00:00Z
+archive: ["2024", "2024-12", "2024-12-31"]
 image: "/images/image-placeholder.png"
 authors: "John Cornelison"
 categories: ["FEMA"]

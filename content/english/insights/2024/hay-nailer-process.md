@@ -3,6 +3,7 @@ title: "Hay Bailer Process"
 meta_title: ""
 description: ""
 date: 2024-06-04T05:00:00Z
+archive: ["2024", "2024-6", "2024-6-4"]
 image: "/images/image-placeholder.png"
 authors: "John Cornelison"
 categories: ["FEMA"]

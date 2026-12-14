@@ -2,7 +2,6 @@
 title: "OpenFemaNgClient™"
 meta_title: "A TypeScript & Angular Client for the openFEMA datasets/APIs"
 description: "OpenFemaNgClient is a TypeScript & Angular Client for the openFEMA datasets/APIs"
-type: resource
 date: 2022-04-04T05:00:00Z
 created: 2022-04-04T05:00:00Z
 reviewed: 2024-06-27T05:00:00Z

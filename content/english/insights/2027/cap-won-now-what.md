@@ -3,6 +3,7 @@ title: "CAP Won. Now What?"
 meta_title: "CAP Won. Now What? — the Common Alerting Protocol's success and its real problem"
 description: "The Common Alerting Protocol is emergency management's one global standards success. Its problem now is not adoption but permissiveness — and the fix is to constrain, not extend."
 date: 2027-01-06T09:00:00-08:00
+archive: ["2027", "2027-1", "2027-1-6"]
 authors: "John Cornelison"
 categories: ["Standards"]
 tags: ["CAP", "alerting", "IPAWS", "EAS", "WEA", "WMO", "profiles"]

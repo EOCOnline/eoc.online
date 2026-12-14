@@ -2,7 +2,6 @@
 title: "EOC Skillset Crosswalk"
 meta_title: "EOC Skillset Crosswalk"
 description: "EOC Skillset Crosswalk"
-type: resource
 date: 2024-06-04T05:00:00Z
 created: 2022-04-04T05:00:00Z
 reviewed: 2024-09-24T05:00:00Z

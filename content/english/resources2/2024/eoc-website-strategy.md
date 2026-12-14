@@ -2,7 +2,6 @@
 title: "Developing an EOC Website - Strategy"
 meta_title: "The whys and hows of creating an internal EOC website"
 description: "The whys and hows of creating an internal EOC website"
-type: resource
 date: 2024-09-21T05:00:00Z
 created: 2024-09-21T05:00:00Z
 reviewed: 2024-09-21T05:00:00Z
