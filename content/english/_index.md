@@ -5,7 +5,7 @@ banner:
   title: "Open Source Tools & Resources for your Emergency Operation Center"
   content: "**eoc.online** provides insights & open-source software to support rural & international EOCs -- <br>
   helping you support others. We also provide tools for local ACS/ARES/CERT/MRC/Neighborhood/Citizen Corps groups."
-  image: "/images/rangertrak/20220205_112750.1200x512.png"
+  image: "/images/cert-field-exercise.1200x512.png"
   # button:
   #   enable: true
   #   label: "Learn More"
@@ -14,7 +14,7 @@ banner:
 # Features
 features:
   - title: "EOC Specific Insights"
-    image: "/images/rangertrak/GoogleMaps.512x403.png"
+    image: "/images/insights/2026/ai-provenance-signed-envelope.png"
     content: "We focus on smaller rural (& international) Emergency Operation Centers with few dedicated staff"
     bulletpoints:
       - Learn about FEMA's recent innovations in supporting EOC (& IMTs) over the past decade
@@ -29,7 +29,6 @@ features:
     image: "/images/openFemaNgClient/CardView.lg.512x456.png"
     content: "References, software & tools your EOC can repurpose and integrate to stay current & save time."
     bulletpoints:
-      - RangerTrak™ -- Track & map search & rescue & CERT/ACS members reporting via radio, without reliable cell or internet access
       - EOC Skillset Cross-Walk -- A handy spreadsheet to organize which skills apply to your various EOC positions
       - OpenFemaNgClient™ -- A TypeScript & Angular Client for the openFEMA datasets/APIs
       - See what software is used by EOCs -- check out our ever expanding listing!

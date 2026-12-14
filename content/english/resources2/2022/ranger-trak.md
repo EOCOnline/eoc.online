@@ -11,7 +11,7 @@ categories: []
 tags: []
 topics: ["Application", "RangerTrak"]
 keywords: ["ARES", "ACS", "Ham Radio", "CERT", "search & rescue", SAR]
-draft: false
+draft: true
 ---
 
 The RangerTrak™ application aids tracking & mapping CERT, ACS, wildland firefighters & other teams, 'rangers' & individuals roaming around, who are only reliably connected via HAM radio or other non-data supporting means. Teams or individuals can radio in their locations - in a variety of formats, and be centrally tracked. A single log of reports, locations, events and time is created for documentation and analysis. Most critically search area coverage can be determined and teams/individuals that have NOT reported in can be monitored.
