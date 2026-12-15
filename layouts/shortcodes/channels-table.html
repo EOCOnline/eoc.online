@@ -1,0 +1,87 @@
+{{- /*
+  Preparedness channels table, from data/channels.json (tier-1 export from the
+  VOAD-state-survey collection; see decisions/SITE-0003). Shows only rows with
+  status "active" (John, 2026-12-14). Rows whose url_kind is "evidence" have no
+  link of their own: show the name and the source link only.
+*/ -}}
+{{- $kinds := dict
+  "federal-newsletter" "Federal newsletter"
+  "national-association" "National association"
+  "national-list" "National list"
+  "academic-list" "Academic list"
+  "state-em-association" "State EM association"
+  "iaem-chapter" "IAEM chapter"
+  "state-em-list" "State EM agency newsletter or list"
+  "state-voad-list" "State VOAD list"
+  "local-voad-list" "Local VOAD list"
+  "cert-list" "CERT"
+  "ares-races" "ARES / RACES"
+  "211" "211"
+  "linkedin-group" "LinkedIn group"
+  "facebook-group" "Facebook group"
+  "reference" "Reference page"
+  "other" "Other"
+-}}
+{{- $access := dict "public" "Anyone can join" "members" "Members only" "request" "On request" "invite" "Invitation" "?" "Not known" -}}
+{{- $rows := where hugo.Data.channels "status" "active" -}}
+{{- $national := where $rows "scope" "national" -}}
+{{- $state := sort (where $rows "scope" "ne" "national") "state" -}}
+{{- $all := $national | append $state -}}
+
+<div class="directory not-prose" data-directory>
+  <div class="mb-4 flex flex-wrap gap-3 items-end">
+    <label class="text-sm">Where
+      <select data-filter="where" class="form-select block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body">
+        <option value="">All</option>
+        <option value="national">National</option>
+        {{- range $st := (uniq (apply $state "index" "." "state")) }}
+        <option value="{{ $st }}">{{ $st }}</option>
+        {{- end }}
+      </select>
+    </label>
+    <label class="text-sm">Kind
+      <select data-filter="kind" class="form-select block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body">
+        <option value="">All</option>
+        {{- range $k := sort (uniq (apply $all "index" "." "kind")) }}
+        <option value="{{ $k }}">{{ index $kinds $k | default $k }}</option>
+        {{- end }}
+      </select>
+    </label>
+    <label class="text-sm">Search
+      <input type="search" data-filter="text" class="form-input block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body" placeholder="Name or organization">
+    </label>
+    <p class="text-sm" data-count aria-live="polite">{{ len $all }} channels</p>
+  </div>
+
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm text-left border-collapse">
+    <thead>
+      <tr class="border-b border-border dark:border-darkmode-border">
+        <th class="p-2">Where</th><th class="p-2">Channel</th><th class="p-2">Kind</th>
+        <th class="p-2">Run by</th><th class="p-2">Access</th><th class="p-2">How to join</th>
+        <th class="p-2">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+    {{- range $all }}
+      {{- $where := cond (eq .scope "national") "national" .state }}
+      <tr class="border-b border-border dark:border-darkmode-border align-top" data-where="{{ $where }}" data-kind="{{ .kind }}">
+        <td class="p-2">{{ cond (eq .scope "national") "National" .state }}</td>
+        <td class="p-2">
+          {{- if and .url (ne .url_kind "evidence") }}<a href="{{ .url }}" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end -}}
+          {{- with .platform }}<br><span class="text-xs opacity-75">{{ . }}</span>{{ end -}}
+        </td>
+        <td class="p-2">{{ index $kinds .kind | default .kind }}</td>
+        <td class="p-2">{{ .run_by }}</td>
+        <td class="p-2">{{ index $access .access | default .access }}</td>
+        <td class="p-2">{{ .join_how }}</td>
+        <td class="p-2">{{ with .source_url }}<a href="{{ . }}" rel="noopener">source</a>{{ end }}<br><span class="text-xs opacity-75">checked {{ .last_checked }}</span></td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+</div>
+{{- if not (.Page.Store.Get "directoryJS") }}{{ .Page.Store.Set "directoryJS" true }}
+<script src="{{ "js/directory-filter.js" | relURL }}" defer></script>
+{{- end }}

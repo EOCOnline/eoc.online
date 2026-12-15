@@ -1,0 +1,65 @@
+{{- /*
+  Local disaster groups table, from data/local_groups.json (tier-1 export from the
+  VOAD-state-survey collection; see decisions/SITE-0003). No emails or people's names
+  are in the data. Websites are linked only when the last check found them up (or
+  Facebook-only, or blocking automated checks); dead sites aren't linked.
+*/ -}}
+{{- $rows := sort hugo.Data.local_groups "state" -}}
+{{- $status := dict "active" "Active" "pending" "Pending" "forming" "Forming" "dormant" "Dormant" "?" "Not known" -}}
+
+<div class="directory not-prose" data-directory>
+  <div class="mb-4 flex flex-wrap gap-3 items-end">
+    <label class="text-sm">State
+      <select data-filter="where" class="form-select block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body">
+        <option value="">All</option>
+        {{- range $st := uniq (apply $rows "index" "." "state") }}
+        <option value="{{ $st }}">{{ $st }}</option>
+        {{- end }}
+      </select>
+    </label>
+    <label class="text-sm">Type
+      <select data-filter="kind" class="form-select block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body">
+        <option value="">All</option>
+        {{- range $t := sort (uniq (apply $rows "index" "." "type")) }}
+        <option value="{{ $t }}">{{ $t }}</option>
+        {{- end }}
+      </select>
+    </label>
+    <label class="text-sm">Search
+      <input type="search" data-filter="text" class="form-input block mt-1 rounded border-border dark:border-darkmode-border dark:bg-darkmode-body" placeholder="Name or area">
+    </label>
+    <p class="text-sm" data-count aria-live="polite">{{ len $rows }} groups</p>
+  </div>
+
+  <div class="overflow-x-auto">
+  <table class="w-full text-sm text-left border-collapse">
+    <thead>
+      <tr class="border-b border-border dark:border-darkmode-border">
+        <th class="p-2">State</th><th class="p-2">Group</th><th class="p-2">Type</th>
+        <th class="p-2">Area</th><th class="p-2">Status</th><th class="p-2">Listed as of</th>
+        <th class="p-2">Source</th>
+      </tr>
+    </thead>
+    <tbody>
+    {{- range $rows }}
+      {{- $live := or (eq .website_status "up") (eq .website_status "Facebook-only") (hasPrefix .website_status "blocked") }}
+      <tr class="border-b border-border dark:border-darkmode-border align-top" data-where="{{ .state }}" data-kind="{{ .type }}">
+        <td class="p-2">{{ .state }}</td>
+        <td class="p-2">
+          {{- if and .website $live }}<a href="{{ .website }}" rel="noopener">{{ .name }}</a>{{ else }}{{ .name }}{{ end -}}
+          {{- with .run_by }}<br><span class="text-xs opacity-75">run by {{ . }}</span>{{ end -}}
+        </td>
+        <td class="p-2">{{ .type }}</td>
+        <td class="p-2">{{ .area }}</td>
+        <td class="p-2">{{ index $status .status | default "Not known" }}</td>
+        <td class="p-2">{{ .listed_as_of | default "—" }}</td>
+        <td class="p-2">{{ with .source_url }}<a href="{{ . }}" rel="noopener">source</a>{{ end }}</td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table>
+  </div>
+</div>
+{{- if not (.Page.Store.Get "directoryJS") }}{{ .Page.Store.Set "directoryJS" true }}
+<script src="{{ "js/directory-filter.js" | relURL }}" defer></script>
+{{- end }}

@@ -133,3 +133,11 @@ img[alt$="><"] {
   font-weight: 800;
   color: #ff6600;
 }
+
+/* Directory tables (shortcodes channels-table, local-groups-table): .not-prose drops the
+   typography link style, so mark links here. */
+.directory td a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
