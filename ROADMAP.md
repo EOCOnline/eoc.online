@@ -35,8 +35,9 @@ churn. Checked by screenshot diff against the live v3 site (7 page types, deskto
 light + dark): identical apart from ≤2/255 gradient and list-marker rounding. One real
 v4 change fixed: header menu `space-x` → `gap-x`. Build now has zero warnings.
 
-**NEXT SESSION:** enforce the CSP (rename the header in `static/_headers` after checking the
-browser console on the main page types for Report-Only violations). Steps 4 and 6 wait on
+**Done 2026-12-14 (later):** CSP enforced (crawl of 193 pages; only Disqus, cdnjs fonts and http images were flagged). Disqus turned off: its shortname was the theme vendor's demo account. ImgBot PR #1 merged (lossless, 119 → 95 MB).
+
+**NEXT SESSION:** Search Console (noindex /archive/ date pages; 404 drilldown). Steps 4 and 6 wait on
 S9 and S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
 probably drop only the `.avi` and the duplicate `.mp4`, but confirm).
 
