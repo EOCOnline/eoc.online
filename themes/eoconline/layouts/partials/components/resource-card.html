@@ -20,7 +20,7 @@
 
     <li class="mr-4 inline-block">
       <!--h6>Date</h6-->
-      <i class="fa-regular fa-calendar mr-1"></i>{{ .Params.date  | time.Format ":date_short" }}
+      <i class="fa-regular fa-calendar mr-1"></i>{{ .Date | time.Format ":date_short" }}
     </li>
 
     {{ $topics:= .Params.topics }}
@@ -40,7 +40,7 @@
       </li>
     {{ end }}
 
-    {{ $keywords:= .Params.keywords }}
+    {{ $keywords:= .Keywords }}
     {{ if $keywords }}
 
       <li class="mr-4 inline-block">

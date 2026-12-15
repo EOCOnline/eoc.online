@@ -1,3 +1,4 @@
+@use "sass:math";
 // For details visit: ©www.github.com/eoc.online/hugo-calendar-widget
 // Calendar styling
 
@@ -38,7 +39,7 @@ $color-white    : #ffffff;
     font-weight   : 500;
     text-transform: uppercase;
     line-height   : $gutter-default * 2;
-    font-size     : $gutter-default / 2;
+    font-size     : math.div($gutter-default, 2);
     opacity       : 0.6;
 
     &.calendar-weekday-sat,
@@ -65,7 +66,7 @@ $color-white    : #ffffff;
 
 .calendar-day {
   line-height: $gutter-default * 1.5;
-  font-size  : $gutter-default / 1.8;
+  font-size  : math.div($gutter-default, 1.8);
   text-align : center;
 
   &.calendar-day-future {

@@ -14,7 +14,7 @@
                 {{ .Title | markdownify }}
               </h2>
               <p class="mb-6">
-                {{ .Params.description | markdownify }}
+                {{ .Description | markdownify }}
               </p>
               {{ with .Params.button }}
                 {{ if .enable }}

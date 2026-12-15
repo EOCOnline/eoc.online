@@ -8,7 +8,7 @@
 {{ end }}
 
 {{ $description := site.Params.metadata.description | default site.Params.description }}
-{{ with .Params.description }}
+{{ with .Description }}
 {{ $description = . }}
 {{ end }}
 
