@@ -1,8 +1,10 @@
 # eoc.online website (Hugo)
 
 This repo builds and publishes https://eoc.online. Stack: Hugo with the Hugoplate theme,
-Tailwind 4, pnpm, and Cloudflare Pages. `.github/workflows/deploy.yml` deploys on every push
-to `main`.
+Tailwind 4, pnpm, and a Cloudflare **Worker with static assets** (`wrangler.jsonc`; moved from
+Pages 2026-12-14, SITE-0001). `.github/workflows/deploy.yml` builds and runs `wrangler deploy` on every
+push to `main`. Headers and redirects: `static/_headers`, `static/_redirects`; files wrangler
+must skip (over 25 MiB): `static/.assetsignore`.
 
 **CSS (Tailwind 4, since 2026-12-14):** no Sass, PostCSS or `tailwind.config.js`. Entry is
 `themes/eoconline/assets/css/main.css`, built by Hugo's `css.TailwindCSS` inside

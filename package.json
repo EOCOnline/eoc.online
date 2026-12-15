@@ -24,7 +24,8 @@
     "prettier-plugin-go-template": "^0.0.15",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwind-bootstrap-grid": "^7.0.0",
-    "tailwindcss": "^4.3.5"
+    "tailwindcss": "^4.3.5",
+    "wrangler": "^4.173.1"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.3.1",

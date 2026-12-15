@@ -1,4 +1,4 @@
-name: Deploy to Cloudflare Pages
+name: Deploy to Cloudflare Workers
 
 on:
   push:
@@ -41,10 +41,13 @@ jobs:
       - name: Remove large files from output
         run: find public -type f -size +25M -delete
 
-      - name: Deploy to Cloudflare Pages
+      # Worker with static assets; settings in wrangler.jsonc (SITE-0001).
+      # The token needs Account > Workers Scripts: Edit, and Zone > Workers Routes: Edit
+      # (plus DNS: Edit) on eoc.online for the custom domain.
+      - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy public --project-name=eoc-online --commit-dirty=true
-          # silence the git dirty warning, since the find step modifies the build output after checkout
+          packageManager: pnpm
+          command: deploy

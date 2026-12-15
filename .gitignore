@@ -25,3 +25,6 @@ Thumbs.db
 .obsidian/workspace
 # Local-only Hugo overrides (see readme)
 hugo.local.toml
+
+# Wrangler local state
+.wrangler/

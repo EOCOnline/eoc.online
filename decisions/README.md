@@ -9,5 +9,5 @@ Template: `D:\Projects\_SteadyEOC\claude\decisions\0000-adr-template.md`.
 
 | # | Title | Status | Date |
 |---|---|---|---|
-| [SITE-0001](SITE-0001-move-from-pages-to-workers.md) | Host the site on Cloudflare Workers static assets, not Pages | proposed | 2026-11-27 |
+| [SITE-0001](SITE-0001-move-from-pages-to-workers.md) | Host the site on Cloudflare Workers static assets, not Pages | accepted | 2026-11-27 |
 | [SITE-0002](SITE-0002-scheduled-daily-build.md) | Rebuild daily so future-dated posts publish themselves | proposed | 2026-11-27 |

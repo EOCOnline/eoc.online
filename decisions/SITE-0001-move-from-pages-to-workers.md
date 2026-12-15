@@ -1,6 +1,6 @@
 # SITE-0001: Host the site on Cloudflare Workers static assets, not Pages
 
-**Status:** proposed
+**Status:** accepted (moved 2026-12-14)
 **Date:** 2026-11-27 · **Deciders:** John · **Supersedes:** —
 
 ## Context

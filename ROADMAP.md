@@ -37,8 +37,9 @@ v4 change fixed: header menu `space-x` → `gap-x`. Build now has zero warnings.
 
 **Done 2026-12-14 (later):** CSP enforced (crawl of 193 pages; only Disqus, cdnjs fonts and http images were flagged). Disqus turned off: its shortname was the theme vendor's demo account. ImgBot PR #1 merged (lossless, 119 → 95 MB).
 
-**NEXT SESSION:** Search Console (noindex /archive/ date pages; 404 drilldown). Steps 4 and 6 wait on
-S9 and S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
+**Done 2026-12-14 (evening):** Search Console: the ~410 `/archive/` calendar pages are `noindex, follow` and out of the sitemap (1,054 → 640 URLs; `[[cascade]]` in `hugo.toml`, robots meta in `basic-seo.html`). Step 4 (Workers move, SITE-0001): `wrangler.jsonc`, `deploy.yml` runs `wrangler deploy`, `static/.assetsignore` skips the `.avi`; checked on workers.dev against Pages (same statuses, redirects, headers; trailing-slash redirects now 307, not 308). Domain cutover: see below.
+
+**NEXT SESSION:** 404 drilldown (needs John's Search Console export of the 61 404 and 5 soft-404 URLs); after the cutover, delete the `eoc-online` Pages project. Step 6 waits on S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
 probably drop only the `.avi` and the duplicate `.mp4`, but confirm).
 
 **Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
@@ -58,7 +59,7 @@ Current state, 2026-11-27:
 | Tailwind | 3.4.19 | | **4.3.5** | Major upgrade. Upstream Hugoplate (v3.x, 2026-11-03) is already on Tailwind 4 + `@tailwindcss/cli` + `tailwind-bootstrap-grid` 7. Use upstream as the reference |
 | postcss-cli | 11 | | 12 | Comes with the Tailwind 4 move (may be dropped entirely) |
 | Minor bumps | | | | postcss, autoprefixer, prettier, sass: `pnpm update` |
-| Deploy | Cloudflare **Pages** | wrangler-action v4 | | Move to Workers static assets: [SITE-0001](decisions/SITE-0001-move-from-pages-to-workers.md) |
+| Deploy | Cloudflare **Workers** static assets (2026-12-14) | wrangler-action v4, `wrangler deploy` | | Done: [SITE-0001](decisions/SITE-0001-move-from-pages-to-workers.md) |
 
 Steps, each its own commit, build checked locally before pushing:
 

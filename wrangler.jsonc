@@ -1,0 +1,24 @@
+// eoc.online: Cloudflare Worker serving the Hugo build as static assets (no Worker script).
+// Moved from the Pages project `eoc-online` on 2026-12-14 (decisions/SITE-0001).
+// Deploy: `pnpm build` then `pnpm exec wrangler deploy` (CI does both on every push to main).
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "eoc-online",
+  "compatibility_date": "2026-12-14",
+  "assets": {
+    "directory": "./public",
+    // Hugo writes folder/index.html, so /insights redirects to /insights/ (307; Pages sent 308).
+    "html_handling": "auto-trailing-slash",
+    // Serve public/404.html with a 404 status for missing URLs, as Pages did.
+    "not_found_handling": "404-page"
+  },
+  // static/_headers and static/_redirects are copied into public/ by Hugo; Workers reads them
+  // and doesn't serve them as files.
+  "routes": [{ "pattern": "eoc.online", "custom_domain": true }],
+  // www.eoc.online is a proxied placeholder A record plus a zone redirect rule to the apex;
+  // it isn't part of this Worker.
+  // No second public copy of the site on *.workers.dev.
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}
