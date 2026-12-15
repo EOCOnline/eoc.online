@@ -227,6 +227,18 @@ sidebar = ["categories", "tags", "topics", "keywords"]
 sidebarCT = ["categories", "tags"]
 sidebarTK = ["topics", "keywords"]
 
+# Search Console 2026-12-13: the calendar widget's /archive/ year, month and day pages
+# (~400) are thin lists of the same posts. Keep them for the widget, but tell search
+# engines not to index them ("follow" so the posts they list still get crawled) and
+# leave them out of sitemap.xml.
+[[cascade]]
+  [cascade.params]
+    robots = 'noindex, follow'
+  [cascade.sitemap]
+    disable = true
+  [cascade.target]
+    path = '{/archive,/archive/**}'
+
 [frontmatter]
 lastmod = ['lastmod', ':git', 'date']
 

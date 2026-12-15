@@ -33,6 +33,7 @@
 <title>{{ $title }}</title>
 <meta name="description" content="{{ $description }}" />
 <link rel="canonical" href="{{ $url }}" />
+{{ with .Params.robots }}<meta name="robots" content="{{ . }}" />{{ end }}
 
 <meta property="og:title" content="{{ $title }}" />
 <meta property="og:description" content="{{ $description }}" />
