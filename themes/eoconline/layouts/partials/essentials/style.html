@@ -30,38 +30,31 @@
 </script>
 
 <!-- plugins + stylesheet -->
-{{ $styles := slice }}
 {{ $stylesLazy := slice }}
 {{ range site.Params.plugins.css }}
   {{ if findRE "^http" .link }}
     <link crossorigin="anonymous" media="all" rel="stylesheet" href="{{ .link | relURL }}" {{ .attributes | safeHTMLAttr }} />
+  {{ else if .lazy }}
+    {{ $stylesLazy = $stylesLazy | append (resources.Get .link) }}
   {{ else }}
-    {{ if not .lazy }}
-      {{ $styles = $styles | append (resources.Get .link) }}
-    {{ else }}
-      {{ $stylesLazy = $stylesLazy | append (resources.Get .link) }}
+    {{ with resources.Get .link }}
+      {{ $s := . }}
+      {{ if hugo.IsProduction }}{{ $s = . | minify | fingerprint }}{{ end }}
+      <link href="{{ $s.RelPermalink }}" {{ with $s.Data.Integrity }}integrity="{{ . }}"{{ end }} rel="stylesheet" />
     {{ end }}
   {{ end }}
 {{ end }}
 
-{{/* main style */}}
-{{ $styles = $styles | append (resources.Get "scss/main.scss" | toCSS) }}
-{{ $styles = $styles | resources.Concat "css/style.css" }}
-{{ $styles = $styles | css.PostCSS }}
-
-{{ $stylesLazy = $stylesLazy | resources.Concat "css/style-lazy.css" }}
-{{ $stylesLazy = $stylesLazy | css.PostCSS }}
-
-{{ if hugo.IsProduction }}
-  {{ $styles = $styles | resources.ExecuteAsTemplate "css/style.css" . | minify | fingerprint | resources.PostProcess }}
-  {{ $stylesLazy = $stylesLazy | resources.ExecuteAsTemplate "css/style-lazy.css" . | minify | fingerprint | resources.PostProcess }}
-{{ else }}
-  {{ $styles = $styles | resources.ExecuteAsTemplate "css/style.css" . }}
-  {{ $stylesLazy = $stylesLazy | resources.ExecuteAsTemplate "css/style-lazy.css" . }}
+{{/* main style: Tailwind 4 runs deferred, after every page has written hugo_stats.json */}}
+{{ with (templates.Defer (dict "key" "global")) }}
+  {{ $styles := resources.Get "css/main.css" | css.TailwindCSS (dict "inlineImports" true "minify" hugo.IsProduction) }}
+  {{ if hugo.IsProduction }}{{ $styles = $styles | fingerprint }}{{ end }}
+  <link href="{{ $styles.RelPermalink }}" {{ with $styles.Data.Integrity }}integrity="{{ . }}"{{ end }} rel="stylesheet" />
 {{ end }}
 
-{{/* styles */}}
-<link href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" rel="stylesheet" />
-
 {{/* styles lazy */}}
-<link defer async rel="stylesheet" href="{{ $stylesLazy.RelPermalink }}" integrity="{{ $stylesLazy.Data.Integrity }}" media="print" onload="this.media='all'; this.onload=null;" />
+{{ with $stylesLazy }}
+  {{ $lazy := . | resources.Concat "css/style-lazy.css" }}
+  {{ if hugo.IsProduction }}{{ $lazy = $lazy | minify | fingerprint }}{{ end }}
+  <link rel="stylesheet" href="{{ $lazy.RelPermalink }}" {{ with $lazy.Data.Integrity }}integrity="{{ . }}"{{ end }} media="print" onload="this.media='all'; this.onload=null;" />
+{{ end }}

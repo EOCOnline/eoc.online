@@ -1,0 +1,12 @@
+@utility bg-gradient {
+  @apply bg-linear-to-b/srgb from-[rgba(249,249,249,1)] from-[0.53%] to-white to-[83.28%] dark:from-darkmode-theme-light dark:to-darkmode-body;
+}
+
+/* Container: centred, 1rem padding, capped at 1320px (was theme config + components) */
+@utility container {
+  margin-inline: auto;
+  padding-inline: 1rem;
+  @variant 2xl {
+    max-width: 1320px;
+  }
+}

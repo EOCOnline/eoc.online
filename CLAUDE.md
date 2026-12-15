@@ -1,20 +1,27 @@
 # eoc.online website (Hugo)
 
 This repo builds and publishes https://eoc.online. Stack: Hugo with the Hugoplate theme,
-Tailwind, pnpm, and Cloudflare Pages. `.github/workflows/deploy.yml` deploys on every push
+Tailwind 4, pnpm, and Cloudflare Pages. `.github/workflows/deploy.yml` deploys on every push
 to `main`.
+
+**CSS (Tailwind 4, since 2026-12-14):** no Sass, PostCSS or `tailwind.config.js`. Entry is
+`themes/eoconline/assets/css/main.css`, built by Hugo's `css.TailwindCSS` inside
+`templates.Defer` (essentials/style.html) so it sees every page's `hugo_stats.json`. Theme
+tokens come from `data/theme.json` via `scripts/themeGenerator.js` → `generated-theme.css`
+(committed; `pnpm build` regenerates it). Token names are the old Hugoplate 2 ones
+(`text-dark`, `bg-theme-light`, `darkmode-*`), not upstream Hugoplate 3's. Site styles go in
+`assets/css/custom.css`. Prefer `gap-x` to `space-x` when a child can be hidden.
 
 **Plan and decisions:** `ROADMAP.md` (toolchain, howsmy.site fixes, content refresh) and
 `decisions/` (SITE-NNNN ADRs, e.g. the proposed move from Pages to Workers).
 
 **Local build (Windows):** needs Hugo extended ≥ 0.170 (winget; an old Chocolatey
-`hugo-extended` 0.154 earlier on PATH shadows it until removed), Go, and Dart Sass
-(`%LOCALAPPDATA%\Programs\dart-sass`, on the user PATH). Build with
-`hugo --config hugo.toml,hugo.local.toml`: the git-ignored `hugo.local.toml` adds the
-lowercase `d:/…` project path to `security.node.permissions.allowRead`, because Node's
-permission model compares drive letters case-sensitively and Tailwind 3 asks for `d:\`.
-`scripts/fixNodeBinShims.js` (postinstall) rewrites pnpm's `postcss` shims so Hugo
-accepts them. CI on Linux needs none of this.
+`hugo-extended` 0.154 earlier on PATH shadows it until removed) and Go. Plain `hugo` builds;
+the old `hugo.local.toml` drive-letter workaround was only for Tailwind 3.
+`scripts/fixNodeBinShims.js` (postinstall) rewrites pnpm's `tailwindcss` shims so Hugo
+accepts them; if a fresh install fails with "not a Node.js script", run it by hand.
+CI installs the latest Hugo on every deploy: fix deprecation warnings when they appear,
+because a later release turns them into errors (`site.Data`, 2026-12-14).
 
 **Research and drafting happen elsewhere:** in `D:\eoc.online\`, with the working files in
 `D:\eoc.online\claude\`. This repo receives posts once they're picked for publication. From

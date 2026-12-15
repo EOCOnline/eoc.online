@@ -1,0 +1,33 @@
+/* Generated from data/theme.json by scripts/themeGenerator.js. Do not edit. */
+
+@theme {
+  --breakpoint-sm: 540px;
+  --color-text: #444444;
+  --color-light: #717171;
+  --color-dark: #040404;
+  --color-primary: #121212;
+  --color-body: #fff;
+  --color-border: #eaeaea;
+  --color-theme-light: #f6f6f6;
+  --color-darkmode-text: #B4AFB6;
+  --color-darkmode-light: #B4AFB6;
+  --color-darkmode-dark: #fff;
+  --color-darkmode-primary: #fff;
+  --color-darkmode-body: #1c1c1c;
+  --color-darkmode-border: #3E3E3E;
+  --color-darkmode-theme-light: #222222;
+  --font-primary: "Heebo", sans-serif;
+  --font-secondary: "Signika", sans-serif;
+  --text-base: 16px;
+  --text-base--line-height: initial;
+  --text-base-sm: 12.8px;
+  --text-h1: 1.771561rem;
+  --text-h1-sm: 1.594405rem;
+  --text-h2: 1.61051rem;
+  --text-h2-sm: 1.449459rem;
+  --text-h3: 1.4641rem;
+  --text-h3-sm: 1.31769rem;
+  --text-h4: 1.331rem;
+  --text-h5: 1.21rem;
+  --text-h6: 1.1rem;
+}

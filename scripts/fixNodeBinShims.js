@@ -1,12 +1,12 @@
-// Hugo's PostCSS resource transform (css.PostCSS) locates the "postcss"
+// Hugo's css.TailwindCSS (and css.PostCSS) transform locates the "tailwindcss"
 // binary in node_modules/.bin and only recognizes it as a Node.js script if
 // it's a symlink to a .js file, or the file itself starts with a Node.js
-// shebang. npm satisfies this by symlinking node_modules/.bin/postcss
-// straight to postcss-cli's entry file, but pnpm instead writes a POSIX
+// shebang. npm satisfies this by symlinking node_modules/.bin/tailwindcss
+// straight to @tailwindcss/cli's entry file, but pnpm instead writes a POSIX
 // shell wrapper that sets NODE_PATH before exec-ing node. Hugo's fallback
 // parser for that wrapper format picks up the NODE_PATH assignment instead
 // of the real entry point, so the build fails with:
-//   binary "postcss" is not a Node.js script
+//   binary "tailwindcss" is not a Node.js script
 // This is an open upstream bug: https://github.com/gohugoio/hugo/issues/14852
 //
 // Run after every install (see package.json "postinstall") to replace
@@ -16,7 +16,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const bins = [{ name: "postcss", pkg: "postcss-cli" }];
+const bins = [{ name: "tailwindcss", pkg: "@tailwindcss/cli" }];
 
 for (const { name, pkg } of bins) {
   const binDir = path.join(__dirname, "..", "node_modules", ".bin");

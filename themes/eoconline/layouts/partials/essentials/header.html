@@ -22,7 +22,7 @@
     <!-- /navbar toggler -->
 
     <!-- main navbar -->
-    <ul id="nav-menu" class="order-3 hidden w-full pb-6 navbar-nav lg:flex lg:order-1 lg:w-auto lg:space-x-2 lg:pb-0 xl:space-x-8">
+    <ul id="nav-menu" class="order-3 hidden w-full pb-6 navbar-nav lg:flex lg:order-1 lg:w-auto lg:gap-x-2 lg:pb-0 xl:gap-x-8">
       {{ $currentPage := . }}
       {{ range site.Menus.main }}
         {{ $menuURL := .URL | absLangURL }}

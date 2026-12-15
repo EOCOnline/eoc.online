@@ -229,3 +229,8 @@ sidebarTK = ["topics", "keywords"]
 
 [frontmatter]
 lastmod = ['lastmod', ':git', 'date']
+
+############################# Security ##############################
+# Tailwind 4 runs through Hugo's css.TailwindCSS, which execs the tailwindcss CLI.
+[security.exec]
+allow = ['^(dart-)?sass$', '^go$', '^git$', '^node$', '^postcss$', '^tailwindcss$']

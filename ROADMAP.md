@@ -27,9 +27,18 @@ howsmy.site **C 78 → A 91** (Speed 100, Accessibility 100, Security 83, Findab
 DNS 87, Privacy 75). Later the same day: steps 7 and 8, og:image (2.1), JSON-LD (2.2), the
 `/keywords/search-rescue/` link and the Dependabot alert were done and pushed.
 
-**NEXT SESSION:** step 3 (Tailwind 4, on a branch). On or after **2026-12-04**: enforce the
-CSP (rename the header in `static/_headers` after checking the browser console on the main
-page types for Report-Only violations). Steps 4 and 6 wait on S9 and S4.
+**Status 2026-12-14:** steps 1–3 done. Hugo 0.172.3 (CI `latest` removed `site.Data` that
+day; now `hugo.Data`), Hugo 0.169 `.Params.*` deprecations cleared, modules and packages
+current. **Tailwind 4.3.5** merged: Sass, PostCSS, autoprefixer, `tailwind.config.js`,
+`resources.PostProcess` and CI's Dart Sass step are gone; old token names kept, so no template
+churn. Checked by screenshot diff against the live v3 site (7 page types, desktop + phone,
+light + dark): identical apart from ≤2/255 gradient and list-marker rounding. One real
+v4 change fixed: header menu `space-x` → `gap-x`. Build now has zero warnings.
+
+**NEXT SESSION:** enforce the CSP (rename the header in `static/_headers` after checking the
+browser console on the main page types for Report-Only violations). Steps 4 and 6 wait on
+S9 and S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
+probably drop only the `.avi` and the duplicate `.mp4`, but confirm).
 
 **Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
 so step 3 (Tailwind 4) is next. Step 4 is waiting on S9, step 6 on S4. Steps 7 and 8 done 2026-11-27 (root `_redirects` deleted: it was never deployed, and Pages already serves `404.html` with a 404).
