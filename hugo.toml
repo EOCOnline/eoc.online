@@ -56,7 +56,7 @@ github = "eoconline"
 ID = 'G-410NZNVQH3' # see https://gohugo.io/templates/internal/#configure-google-analytics & https://analytics.google.com/analytics/web
 
 [services.disqus]
-shortname = 'themefisher-template' # we use disqus to show comments in blog posts . To install disqus please follow this tutorial https://portfolio.peter-baumgartner.net/2017/09/10/how-to-install-disqus-on-hugo/
+shortname = '' # Off 2026-12-14: 'themefisher-template' was the theme vendor's demo account (their comments and ads). Set our own shortname to re-enable, and allow disqus.com in the CSP in static/_headers.
 
 ########################## Permalinks ############################
 [permalinks.page]
