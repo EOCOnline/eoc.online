@@ -150,7 +150,7 @@ adopted 2026-11-08). So every one needs a spine pass, not just frontmatter.
 | Post | State | Needs before the move |
 |---|---|---|
 | Standards 8: A Conformance Ladder for the Small EOC | Drafted | Spine pass; frontmatter; date (B7) |
-| Standards 1: The Standards Shelf Is Dusty | Published 2026-12-16 | LinkedIn companion, publishing-log row |
+| Standards 1: The Standards Shelf Is Dusty | Published 2026-12-16 | Done (LinkedIn posted and logged) |
 | Standards 2, 3, 4, 6 | Drafted | Spine pass, frontmatter |
 | Standards 5: Reform Without a Data Model | Drafted, time-sensitive | Re-verify FEMA Review Council / FEMA Act facts first |
 | Standards 9 (XLSForm/ODK), 10 (WMO WIS 2.0) | Not drafted | Draft |
