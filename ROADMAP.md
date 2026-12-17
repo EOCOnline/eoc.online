@@ -39,7 +39,7 @@ v4 change fixed: header menu `space-x` → `gap-x`. Build now has zero warnings.
 
 **Done 2026-12-14 (evening):** Search Console: the ~410 `/archive/` calendar pages are `noindex, follow` and out of the sitemap (1,054 → 640 URLs; `[[cascade]]` in `hugo.toml`, robots meta in `basic-seo.html`). Step 4 (Workers move, SITE-0001): `wrangler.jsonc`, `deploy.yml` runs `wrangler deploy`, `static/.assetsignore` skips the `.avi`; checked on workers.dev against Pages (same statuses, redirects, headers; trailing-slash redirects now 307, not 308). **Cut over the same evening:** apex CNAME to Pages deleted, Worker custom domain attached, domain removed from the Pages project; live site checked (statuses, headers, noindex, sitemap 640). **CI deploy fails** until the `CLOUDFLARE_API_TOKEN` GitHub secret gets Workers Scripts: Edit (+ Workers Routes: Edit, DNS: Edit on eoc.online); the site itself was deployed by hand with wrangler.
 
-**NEXT SESSION:** 404 drilldown (needs John's Search Console export of the 61 404 and 5 soft-404 URLs); fix the CI token, re-run the failed deploy; after a few quiet days (~2026-12-21) delete the `eoc-online` Pages project (rollback until then: re-add CNAME `eoc.online` → `eoc-online.pages.dev` and the Pages custom domain). Step 6 waits on S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
+**NEXT SESSION:** 404 drilldown (needs John's Search Console export of the 61 404 and 5 soft-404 URLs); fix the CI token (still failing 2026-12-16; `2da1e45` was deployed by hand from John's PC that day to publish Standards 1), then re-run the failed deploy; after a few quiet days (~2026-12-21) delete the `eoc-online` Pages project (rollback until then: re-add CNAME `eoc.online` → `eoc-online.pages.dev` and the Pages custom domain). Step 6 waits on S4 (S4: the 404 video is in use, since John had it start at 18 s on 2026-12-14; so
 probably drop only the `.avi` and the duplicate `.mp4`, but confirm).
 
 **Status 2026-11-27:** steps 1, 2 and 5 done (commits `ebc625b`, `56945ba`, `d8d2663`). Local Windows build setup is in `CLAUDE.md`. Staying on Hugo (S10, 2026-11-27),
@@ -150,7 +150,7 @@ adopted 2026-11-08). So every one needs a spine pass, not just frontmatter.
 | Post | State | Needs before the move |
 |---|---|---|
 | Standards 8: A Conformance Ladder for the Small EOC | Drafted | Spine pass; frontmatter; date (B7) |
-| Standards 1: The Standards Shelf Is Dusty | Drafted | Revision owed (absent domains), spine pass |
+| Standards 1: The Standards Shelf Is Dusty | Published 2026-12-16 | LinkedIn companion, publishing-log row |
 | Standards 2, 3, 4, 6 | Drafted | Spine pass, frontmatter |
 | Standards 5: Reform Without a Data Model | Drafted, time-sensitive | Re-verify FEMA Review Council / FEMA Act facts first |
 | Standards 9 (XLSForm/ODK), 10 (WMO WIS 2.0) | Not drafted | Draft |
