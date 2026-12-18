@@ -141,3 +141,64 @@ img[alt$="><"] {
   text-underline-offset: 2px;
 }
 
+
+/* "Site by Vashon Software" credit + green-energy note.
+   Same look as the other Vashon Software sites (e.g. mesh101.com). */
+.site-credit-link {
+  color: #4f46e5;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  font-weight: 400;
+  text-decoration: none;
+  transition: all 0.5s;
+  display: inline-flex;
+}
+.dark .site-credit-link { color: #a5b4fc; }
+@media (width >= 1280px) { .site-credit-link { font-size: 1.25rem; } }
+@media (width >= 1920px) { .site-credit-link { font-size: 1.375rem; } }
+.site-credit-link:hover {
+  filter: hue-rotate(180deg) drop-shadow(0 0 8px #667eeacc);
+  font-weight: 700;
+  animation: 2s infinite site-credit-color-swirl;
+  transform: scale(1.2) rotate(5deg);
+}
+@keyframes site-credit-color-swirl {
+  0%   { filter: hue-rotate(0deg)   drop-shadow(0 0 8px #667eeacc); }
+  25%  { filter: hue-rotate(90deg)  drop-shadow(0 0 8px #ea667ecc); }
+  50%  { filter: hue-rotate(180deg) drop-shadow(0 0 8px #7eea66cc); }
+  75%  { filter: hue-rotate(270deg) drop-shadow(0 0 8px #ea7e66cc); }
+  100% { filter: hue-rotate(360deg) drop-shadow(0 0 8px #667eeacc); }
+}
+
+.green-note { vertical-align: middle; margin-left: 6px; display: inline-flex; position: relative; }
+.green-note-btn {
+  color: #2f7d4a; cursor: help; background: none; border: 0; border-radius: 50%;
+  justify-content: center; align-items: center; min-width: 44px; min-height: 44px;
+  padding: 0; display: inline-flex;
+}
+.green-note-btn:focus-visible { outline: 2px solid; outline-offset: -4px; }
+.green-note-tip {
+  z-index: 20; color: #222; text-align: left; white-space: normal;
+  visibility: hidden; opacity: 0; background: #fff;
+  border: 1px solid #0003; border-radius: 6px;
+  width: min(22rem, 100vw - 32px); padding: 10px 12px;
+  font-size: 0.85rem; font-weight: 400; line-height: 1.45;
+  transition: opacity 0.2s, visibility 0.2s;
+  position: absolute; bottom: calc(100% + 6px); left: 50%;
+  transform: translate(-50%);
+  box-shadow: 0 10px 24px #00000029;
+}
+@media (width <= 1023px) { .green-note-tip { position: fixed; bottom: 16px; } }
+.green-note:hover .green-note-tip,
+.green-note:focus-within .green-note-tip { visibility: visible; opacity: 1; }
+.green-note-sr {
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  width: 1px; height: 1px; margin: -1px; position: absolute; overflow: hidden;
+}
+.dark .green-note-btn { color: #6fcf8f; }
+.dark .green-note-tip { color: #e8e8e6; background: #1c1d1f; border-color: #3a3c3f; }
+@media (prefers-reduced-motion: reduce) {
+  .green-note-tip { transition: none; }
+  .site-credit-link:hover { animation: none; transform: none; }
+}

@@ -44,8 +44,15 @@
   </div>
   <div class="border-border dark:border-darkmode-border border-t py-7">
     <div class="text-light dark:text-darkmode-light container text-center">
-      <p>
-        {{ site.Params.copyright | markdownify }}
+      <p class="m-0">
+        <a href="https://vashonsoftware.com" target="_blank" rel="noopener noreferrer" class="site-credit-link">Site by Vashon Software</a>
+        <span class="green-note">
+          <button type="button" class="green-note-btn" aria-describedby="green-note-text">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M2 12h20"></path><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+            <span class="green-note-sr">About this site's energy</span>
+          </button>
+          <span id="green-note-text" role="tooltip" class="green-note-tip">My own servers have run on wind and hydro power since 2001. The sites I build are hosted on Cloudflare, which buys renewable energy to match all the electricity its network uses each year. And 0.5% of every payment to Vashon Software goes to carbon removal through Stripe Climate.</span>
+        </span>
       </p>
     </div>
   </div>
