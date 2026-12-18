@@ -31,7 +31,7 @@
           -->
           {{ $fromYear := (index .Pages.ByPublishDate 0).Date.Format "2006" }}
           {{ $fromMonth := (index .Pages.ByPublishDate 0).Date.Format "1" }}
-          {{ partialCached "calendar" (dict "context" . "fromYear" $fromYear "fromMonth" $fromMonth "toYear" (now.Format "2006") "toMonth" (now.Format "1") "pages" .Site.Pages) }}
+          {{ partialCached "calendar" (dict "context" . "fromYear" $fromYear "fromMonth" $fromMonth "toYear" (now.Format "2006") "toMonth" (now.Format "1") "pages" .RegularPagesRecursive) }}
 
 
           <!-- widget wrapper: only do Categories & Tags  - but partial can't then be cached... -->
