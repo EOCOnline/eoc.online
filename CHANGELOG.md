@@ -12,6 +12,7 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-19: Directory tables: one line per entry with a closed Details card; channels show their intended audience. Menu bar stays on screen.
 - 2026-12-19: New page /resources/training/ (free FEMA training by capability and track, 2300-series EOC courses first, MRC readiness guide as the example); the single IS-100.C directory entry replaced by three track-level entries.
 - 2026-12-19: Contact page showed the VashonBePrepared volunteer form (carried over from Hugo); replaced with contact@eoc.online behind Cloudflare Turnstile (site/worker/index.js, secrets TURNSTILE_SECRET and CONTACT_EMAIL). Email addresses are now scrambled at build time (site/tools/protect-emails.mjs). Resources page: removed the stale "current site" line and linked the four older resource pages.
 - 2026-12-19: **Cutover.** https://eoc.online now serves the Astro site (`8dc365c`, CI deploy), with the launch post "eoc.online, Rebuilt". Last Hugo commit tagged `hugo-final`. Google Analytics is gone; Cloudflare Web Analytics remains.
