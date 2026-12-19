@@ -2,8 +2,8 @@
 title: "eoc.online, Rebuilt: A Starting Point, Not a Blog"
 meta_title: "eoc.online, rebuilt — a practitioner-first starting point for local EOCs"
 description: "eoc.online has a new design and a new focus: a short, checked guide to the resources, directories and field notes that help people run small and mid-sized emergency operations centers."
-date: 2026-12-21T09:00:00-08:00
-draft: true
+date: 2026-12-19T09:00:00-08:00
+draft: false
 authors: John Cornelison
 categories:
   - eoc.online
@@ -14,9 +14,6 @@ topics:
   - EOC operations
   - data and technology
 ---
-
-<!-- DRAFT for John. Publish on cutover day: set `date` to that day and `draft: false`.
-     Check the counts below against the live build the morning it runs. -->
 
 For most of its life, eoc.online looked like a software project with a blog attached. The home
 page talked about our own tools. Behind it sat more than 400 posts going back to 2010, four
@@ -41,7 +38,7 @@ volunteer coordinator, elected official), by **topic** (twelve of them, from ale
 warnings to mass care) or by **hazard** (fifteen, from earthquake to cyber). One small, fixed
 vocabulary replaces the four sprawling ones.
 
-**Directories you can use.** The preparedness channels directory (131 entries: alert sources,
+**Directories you can use.** The preparedness channels directory (60 entries: alert sources,
 news lists and official feeds) and the local disaster groups directory (368 entries) are now
 public, with filters that work from the keyboard. They list organizations, never private
 individuals.
@@ -50,8 +47,9 @@ individuals.
 local EOC, published here with an RSS feed. There is no email list and no promised schedule,
 so it can pause in a busy season without letting anyone down.
 
-**The archive stays.** The older posts are still here at their old addresses, and the images
-that went missing in earlier moves have been restored.
+**A shorter archive.** Posts from 2020 on, plus a selection of older ones that still hold up,
+are still here, and many images lost in earlier moves have been restored. The rest of the old
+posts have been retired.
 
 ## Under the hood
 
@@ -62,7 +60,8 @@ changes, it changes in one place.
 
 Accessibility is a requirement, not a polish step. Many of the people this site is for will
 soon need their own public web content to meet WCAG 2.1 AA under the ADA Title II rule
-<!-- VERIFY current deadlines before publishing -->, and a site that offers guidance on that
+(by April 2027 for governments serving 50,000 or more people, April 2028 for smaller ones and
+special districts), and a site that offers guidance on that
 had better meet the bar itself.
 
 ## What's next

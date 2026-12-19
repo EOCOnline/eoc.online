@@ -52,6 +52,8 @@ h2 { font-size: 1.5rem; margin: 2rem 0 .5rem; }
 h3 { font-size: 1.2rem; margin: 1.5rem 0 .5rem; }
 a { color: var(--link); text-underline-offset: 3px; }
 a:hover { text-decoration-thickness: 2px; }
+/* Links inside running text are underlined, not told apart by colour alone. */
+.prose p a, .prose li a, .lede a { text-decoration: underline; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
 
 .skip { position: absolute; left: -999px; top: 8px; padding: 8px 12px; background: var(--paper); color: var(--ink-strong); border: 2px solid var(--focus); z-index: 100; }
@@ -124,7 +126,7 @@ table.data thead th { background: var(--mist); color: var(--ink-strong); border-
   --orchid: #a3259a; --orchid-soft: #fbe8f8;
   --teal: #0f766e;   --teal-soft: #e1f3f1;
   --blue: #1d4ed8;   --blue-soft: #e7eefc;
-  --amber: #b45309;  --amber-soft: #fdf0e1;
+  --amber: #9a4607;  --amber-soft: #fdf0e1;
 }
 :root[data-theme='dark'] {
   --orchid: #f39ae9; --orchid-soft: #3a2137;

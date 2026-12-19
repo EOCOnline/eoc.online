@@ -6,7 +6,8 @@ import { topics, hazards, roles, slugify } from '../data/vocab';
 
 const posts = (await getPublishedInsights()).slice(0, 6);
 const resourceCount = (await getCollection('resources')).length;
-const channelCount = (await getCollection('channels')).length;
+// Published entries only, matching /directories/.
+const directoryCount = (await getCollection('channels')).filter((c) => c.data.status === 'active').length + (await getCollection('groups')).length;
 
 const imageFor = (img?: string) =>
   img && !img.includes('image-placeholder') && !img.includes('logo') ? '/' + img.replace(/^\/+/, '') : undefined;
@@ -30,7 +31,7 @@ const icon = {
 const ways = [
   { href: '/start-here/', title: 'Start here', icon: icon.compass, tone: 'orchid', text: 'New to the site? Find your way in by role, topic or hazard.' },
   { href: '/resources/', title: 'Resources', icon: icon.book, tone: 'teal', text: `${resourceCount >= 25 ? resourceCount + ' vetted' : 'Vetted'} tools, guides, templates and courses, each with a note on why it is worth your time.` },
-  { href: '/directories/', title: 'Directories', icon: icon.list, tone: 'blue', text: `Alert channels, news lists and local groups${channelCount ? `: ${channelCount} entries and growing` : ''}.` },
+  { href: '/directories/', title: 'Directories', icon: icon.list, tone: 'blue', text: `Alert channels, news lists and local groups${directoryCount ? `: ${directoryCount} entries and growing` : ''}.` },
   { href: '/insights/', title: 'Insights', icon: icon.pen, tone: 'amber', text: 'Essays and field notes on EOC practice, standards and technology.' },
 ];
 
