@@ -11,13 +11,11 @@ vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
 
 ---
 
-## Cutover: replace the old eoc.online with next.eoc.online (NEXT)
+## Cutover: replace the old eoc.online with next.eoc.online (live 2026-12-19)
 
-**State, checked 2026-12-19 11:22 PT:** https://eoc.online is **still the Hugo site** (`/start-here/`
-is 404). https://next.eoc.online is the Astro preview (noindex). The cutover commit `263828a`
-(CI builds `site/`, About rewritten) is committed locally and **not pushed**, so `CLAUDE.md` and
-the `wrangler.jsonc` comments that say "since 2026-12-19" describe what happens at the push.
-**Pushing `main` is the cutover** (any push deploys), so nothing gets pushed until John says go.
+**State, 2026-12-19: done through X6.** https://eoc.online serves the Astro site (`8dc365c`;
+last Hugo commit tagged `hugo-final`). Left: X7 (John: Search Console, LinkedIn), X7a on 12-22,
+then X8 (needs John's OK), X9, X10.
 
 | # | Step | Who |
 |---|---|---|

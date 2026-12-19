@@ -12,6 +12,8 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-19: **Cutover.** https://eoc.online now serves the Astro site (`8dc365c`, CI deploy), with the launch post "eoc.online, Rebuilt". Last Hugo commit tagged `hugo-final`. Google Analytics is gone; Cloudflare Web Analytics remains.
+- 2026-12-19: Checks: axe (WCAG 2.1 AA and best practice) on 16 page types, light and dark, 1280 and 375 px, clean after fixing link underlines, one low-contrast label, the search box label and the contact form frame title. Live: home, main pages, redirects, `www` and `robots.txt` correct; no `X-Robots-Tag`. Open: 3 moderate Dependabot alerts (`css-what`, `site/pnpm-lock.yaml`).
 - 2026-12-18: Astro rebuild R1 and R2 done in `site/`: scaffold (layout, menu, theme toggle, footer credit, headers, checks), content collections with a fixed vocabulary, sample insight, resources table and insights feed. Still noindex, not deployed.
 - 2026-12-18: Astro rebuild started in `site/`, beside the live Hugo site (SITE-0004,
   ROADMAP Phase R).
