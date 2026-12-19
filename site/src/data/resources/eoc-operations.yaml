@@ -1,0 +1,97 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: fema-eoc-quick-reference
+  name: "NIMS Emergency Operations Center How-to Quick Reference Guide"
+  url: https://www.fema.gov/sites/default/files/documents/fema_eoc-quick-reference_guide.pdf
+  publisher: FEMA
+  type: guide
+  topics: [EOC operations, planning]
+  hazards: []
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: United States
+  why: Covers siting, staffing, organization structures, plans and communications for setting up or reviewing an EOC (October 2022).
+  last_checked: 2026-12-19
+- id: fema-eoc-toolkit
+  name: "NIMS EOC Toolkit (on the NIMS components page)"
+  url: https://www.fema.gov/emergency-operations-center-toolkit
+  publisher: FEMA
+  type: tool
+  topics: [EOC operations, training and exercises]
+  hazards: []
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: United States
+  why: Downloadable templates and reference sheets, plus links to incident action planning and EOC Skillsets.
+  last_checked: 2026-12-19
+- id: fema-eoc-skillsets
+  name: "EOC Skillsets User Guide"
+  url: https://www.fema.gov/sites/default/files/2020-05/fema_nqs_eoc-skillset-guide_0.pdf
+  publisher: FEMA
+  type: guide
+  topics: [EOC operations, training and exercises, standards]
+  hazards: []
+  roles: [EM director]
+  cost: Free
+  region: United States
+  why: Shows how to build position task books from skills, for EOCs of any size or structure (September 2018).
+  last_checked: 2026-12-19
+- id: oregon-eoc-position-checklist-planning
+  name: "Oregon EOC Position Checklist: Planning Section"
+  url: https://www.oregon.gov/oem/Documents/EOC_Position_Checklist_Planning.pdf
+  publisher: Oregon Department of Emergency Management
+  type: template
+  topics: [EOC operations, training and exercises]
+  hazards: []
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: Oregon
+  why: A worked example of a skillset-based task checklist you can adapt for your own positions.
+  last_checked: 2026-12-19
+- id: caloes-eoc-credentialing-type3
+  name: "Cal OES Type III EOC Position Credentialing Standards"
+  url: https://www.caloes.ca.gov/wp-content/uploads/Type-III-Task-Book-v3-revision1-2022.pdf
+  publisher: Cal OES (CSTI)
+  type: standard
+  topics: [training and exercises, EOC operations, standards]
+  hazards: []
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: California
+  why: A state-run example of qualifying EOC staff by position (version 3, January 2022).
+  last_checked: 2026-12-19
+- id: bc-eoc-operational-guidelines
+  name: "Emergency Operations Centre Operational Guidelines, 2nd edition"
+  url: https://www2.gov.bc.ca/assets/gov/public-safety-and-emergency-services/emergency-preparedness-response-recovery/local-government/eoc_operational_guidelines.pdf
+  publisher: Province of British Columbia
+  type: guide
+  topics: [EOC operations]
+  hazards: []
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: British Columbia, Canada
+  why: Includes activation levels and position checklists for small community EOCs. The province notes it is dated but still a solid framework.
+  last_checked: 2026-12-19
+- id: fema-ics-forms
+  name: "ICS forms, including the 213RR resource request"
+  url: https://training.fema.gov/emiweb/is/icsresource/icsforms/
+  publisher: FEMA NDEMU
+  type: template
+  topics: [EOC operations, planning]
+  hazards: []
+  roles: [EOC section staff, volunteer coordinator]
+  cost: Free
+  region: United States
+  why: The official fillable forms, so you don't have to work from a copy of unknown age.
+  last_checked: 2026-12-19
+- id: fema-community-lifelines-toolkit
+  name: "Community Lifelines Implementation Toolkit"
+  url: https://www.fema.gov/emergency-managers/practitioners/lifelines-toolkit
+  publisher: FEMA
+  type: guide
+  topics: [EOC operations, planning]
+  hazards: []
+  roles: [EM director, EOC section staff, PIO]
+  cost: Free
+  region: United States
+  why: A common way to report what is working and what is not during an incident.
+  last_checked: 2026-12-19

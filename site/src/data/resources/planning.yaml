@@ -1,0 +1,49 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: fema-local-officials-quick-reference
+  name: "Local Elected and Appointed Officials Quick Reference Guide"
+  url: https://www.fema.gov/sites/default/files/documents/fema_npd_local-elected-officials-quick-reference-guide_2025.pdf
+  publisher: FEMA
+  type: guide
+  topics: [planning, public information]
+  hazards: []
+  roles: [elected official, EM director]
+  cost: Free
+  region: United States
+  why: A short briefing on what senior officials decide before, during and after a disaster (April 2025).
+  last_checked: 2026-12-19
+- id: fema-local-officials-checklists
+  name: "Local Elected and Appointed Officials Emergency Management Checklist"
+  url: https://www.fema.gov/sites/default/files/documents/fema_npd_local-elected-officials-checklists_2025.pdf
+  publisher: FEMA
+  type: template
+  topics: [planning, recovery]
+  hazards: []
+  roles: [elected official, EM director]
+  cost: Free
+  region: United States
+  why: Questions and first steps for officials, ready to hand to a new mayor or commissioner.
+  last_checked: 2026-12-19
+- id: fema-senior-leader-toolkit
+  name: "NIMS Senior Leader Toolkit"
+  url: https://www.fema.gov/emergency-managers/nims/components/senior-leader-toolkit
+  publisher: FEMA
+  type: tool
+  topics: [planning, EOC operations]
+  hazards: []
+  roles: [EM director, elected official]
+  cost: Free
+  region: United States
+  why: An editable briefing and quick reference cards for introducing new leaders to their incident role (2019).
+  last_checked: 2026-12-19
+- id: fema-non-federal-continuity-template
+  name: "Continuity Plan Template for Non-Federal Entities and Community Organizations"
+  url: https://www.fema.gov/sites/default/files/documents/fema_non-federal-continuity-plan-template.docx
+  publisher: FEMA
+  type: template
+  topics: [planning]
+  hazards: []
+  roles: [EM director]
+  cost: Free
+  region: United States
+  why: A Word template for keeping essential functions running, for local governments and community groups (April 2022).
+  last_checked: 2026-12-19
