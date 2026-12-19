@@ -1,5 +1,6 @@
 // eoc.online: the Astro site, served by Worker `eoc-online` at https://eoc.online (since 2026-12-19
-// cutover; the Hugo build at the repo root was retired). Static assets only (no Worker script).
+// cutover; the Hugo build at the repo root was retired). Static assets, plus worker/index.js for /api/email (secrets TURNSTILE_SECRET,
+// CONTACT_EMAIL; set them for --env preview too if the contact page is to work there).
 // _headers and _redirects in dist/ are read by Workers. No CI: deploy by hand.
 //   Production: `pnpm run build` in site/, then `pnpm run deploy` from the repo root.
 //   Preview:    `pnpm run build:preview` in site/ (adds noindex), then `pnpm run deploy:next`
@@ -9,7 +10,11 @@
   "$schema": "../node_modules/wrangler/config-schema.json",
   "name": "eoc-online",
   "compatibility_date": "2026-12-18",
+  // The Worker script runs only for /api/*; every other address is a static file.
+  "main": "./worker/index.js",
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"

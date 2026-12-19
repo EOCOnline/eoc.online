@@ -6,9 +6,15 @@
 document.querySelectorAll('.protect[data-k]').forEach(function (el) {
   var value = decodeURIComponent(escape(atob(el.dataset.k))).split('').reverse().join('');
   var a = document.createElement('a');
+  if (el.dataset.kind === 'text') { el.replaceWith(value); return; }
   a.href = (el.dataset.kind === 'phone' ? 'tel:' + value.replace(/[^\d+]/g, '') : 'mailto:' + value);
   a.textContent = value;
   el.replaceWith(a);
+});
+
+// mailto links keep their own text; the build moves the address into data-mailto.
+document.querySelectorAll('a[data-mailto]').forEach(function (a) {
+  a.href = 'mailto:' + decodeURIComponent(escape(atob(a.dataset.mailto))).split('').reverse().join('');
 });
 
 // Light/dark toggle (<button class="theme-toggle">). theme-init.js set the starting theme.

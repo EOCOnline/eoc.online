@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && pagefind --site dist && node tools/check-site.mjs",
+    "build": "astro build && node tools/protect-emails.mjs && pagefind --site dist && node tools/check-site.mjs",
     "build:preview": "node tools/build-preview.mjs",
     "check": "astro check",
     "preview": "astro preview",
