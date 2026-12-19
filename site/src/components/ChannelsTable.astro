@@ -28,22 +28,28 @@ const kindList = [...new Set(all.map((r) => r.kind))].sort();
     <p data-count aria-live="polite">{all.length} channels</p>
   </div>
   <div class="table-wrap">
-    <table class="data">
+    <table class="data compact">
       <caption>Preparedness channels ({all.length})</caption>
-      <thead><tr><th scope="col">Where</th><th scope="col">Channel</th><th scope="col">Kind</th><th scope="col">Run by</th><th scope="col">Access</th><th scope="col">How to join</th><th scope="col">Source</th></tr></thead>
+      <thead><tr><th scope="col">Where</th><th scope="col">Channel</th><th scope="col">Intended for</th><th scope="col">Kind</th></tr></thead>
       <tbody>
         {all.map((r) => (
           <tr data-where={r.scope === 'national' ? 'national' : r.state} data-kind={r.kind}>
             <td>{r.scope === 'national' ? 'National' : r.state}</td>
             <td>
               {r.url && r.url_kind !== 'evidence' ? <a href={r.url} rel="noopener">{r.name}</a> : r.name}
-              {r.platform && <><br /><small>{r.platform}</small></>}
+              <details class="more">
+                <summary>Details<span class="sr-only"> about {r.name}</span></summary>
+                <dl>
+                  {r.run_by && <><dt>Run by</dt><dd>{r.run_by}</dd></>}
+                  {r.platform && <><dt>Format</dt><dd>{r.platform}</dd></>}
+                  <dt>Access</dt><dd>{access[r.access] ?? r.access}</dd>
+                  {r.join_how && <><dt>How to join</dt><dd>{r.join_how}</dd></>}
+                  <dt>Checked</dt><dd>{r.last_checked}{r.source_url && <> (<a href={r.source_url} rel="noopener">source</a>)</>}</dd>
+                </dl>
+              </details>
             </td>
+            <td>{r.audience}</td>
             <td>{kinds[r.kind] ?? r.kind}</td>
-            <td>{r.run_by}</td>
-            <td>{access[r.access] ?? r.access}</td>
-            <td>{r.join_how}</td>
-            <td>{r.source_url && <a href={r.source_url} rel="noopener">source</a>}<br /><small>checked {r.last_checked}</small></td>
           </tr>
         ))}
       </tbody>

@@ -5,6 +5,7 @@ import { getCollection } from 'astro:content';
 const status: Record<string, string> = { active: 'Active', pending: 'Pending', forming: 'Forming', dormant: 'Dormant', '?': 'Not known' };
 const rows = (await getCollection('groups')).map((r) => r.data).sort((a, b) => a.state.localeCompare(b.state));
 const live = (s: string) => s === 'up' || s === 'Facebook-only' || s.startsWith('blocked');
+const checked = (d: string | Date) => (d instanceof Date ? d.toISOString().slice(0, 10) : d);
 const states = [...new Set(rows.map((r) => r.state))];
 const types = [...new Set(rows.map((r) => r.type))].sort();
 ---
@@ -20,19 +21,25 @@ const types = [...new Set(rows.map((r) => r.type))].sort();
     <p data-count aria-live="polite">{rows.length} groups</p>
   </div>
   <div class="table-wrap">
-    <table class="data">
+    <table class="data compact">
       <caption>Local disaster groups ({rows.length})</caption>
-      <thead><tr><th scope="col">State</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Listed as of</th><th scope="col">Source</th></tr></thead>
+      <thead><tr><th scope="col">State</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Area served</th><th scope="col">Status</th></tr></thead>
       <tbody>
         {rows.map((r) => (
           <tr data-where={r.state} data-kind={r.type}>
             <td>{r.state}</td>
             <td>
               {r.website && live(r.website_status) ? <a href={r.website} rel="noopener">{r.name}</a> : r.name}
-              {r.run_by && <><br /><small>run by {r.run_by}</small></>}
+              <details class="more">
+                <summary>Details<span class="sr-only"> about {r.name}</span></summary>
+                <dl>
+                  {r.run_by && <><dt>Run by</dt><dd>{r.run_by}</dd></>}
+                  <dt>Listed as of</dt><dd>{r.listed_as_of || 'Not known'}</dd>
+                  <dt>Checked</dt><dd>{checked(r.last_checked)}{r.source_url && <> (<a href={r.source_url} rel="noopener">source</a>)</>}</dd>
+                </dl>
+              </details>
             </td>
-            <td>{r.type}</td><td>{r.area}</td><td>{status[r.status] ?? 'Not known'}</td><td>{r.listed_as_of || '\u2014'}</td>
-            <td>{r.source_url && <a href={r.source_url} rel="noopener">source</a>}</td>
+            <td>{r.type}</td><td>{r.area}</td><td>{status[r.status] ?? 'Not known'}</td>
           </tr>
         ))}
       </tbody>

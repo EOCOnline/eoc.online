@@ -222,3 +222,13 @@ table.data thead th { background: var(--mist); color: var(--ink-strong); border-
 .filters select, .filters input { display: block; margin-top: .25rem; padding: .35rem .5rem; font: inherit; border: 1px solid var(--line); border-radius: .25rem; background: transparent; color: inherit; }
 .filters p { margin: 0; font-size: .9rem; }
 .directory small { opacity: .75; }
+
+/* Compact directory rows: the rest of each entry is in a small card, closed until asked for. */
+table.compact th, table.compact td { padding: .25rem .6rem; line-height: 1.35; }
+.more { display: inline; margin-left: .5rem; font-size: .8rem; }
+.more summary { display: inline-block; cursor: pointer; color: var(--muted); padding: 0 .25rem; }
+.more[open] { display: block; margin-left: 0; }
+.more dl { display: grid; grid-template-columns: max-content 1fr; gap: .1rem .75rem; margin: .25rem 0 .25rem; padding: .4rem .6rem; background: var(--mist); border: 1px solid var(--line); border-radius: 6px; font-size: .82rem; }
+.more dt { font-weight: 600; }
+.more dd { margin: 0; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
