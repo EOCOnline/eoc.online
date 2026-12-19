@@ -1,0 +1,49 @@
+# Changelog: eoc.online
+
+Significant changes and the results of checks, newest first, grouped by quarter. Small edits
+are in the git history; post-by-post publishing is in
+`D:\Projects\_SteadyEOC\claude\go-to-market\publishing-log.md`. Plan: `ROADMAP.md`.
+Replaces the theme's `RELEASE_NOTES.md` (Hugoplate 1.2.0), which is no longer kept up.
+
+Headings: **Checks** (speed, accessibility, security, links), **Security**, **Performance**,
+**Features**, **Content**, **Fixes**.
+
+## 2026 Q4
+
+### Features
+
+- 2026-12-18: Astro rebuild started in `site/`, beside the live Hugo site (SITE-0004,
+  ROADMAP Phase R).
+- 2026-12-18: Scope plan for 2027 agreed: resources directory, two directories, briefing with
+  RSS and no email list, new menu, WCAG 2.2 AA (`PLAN-scope-2027.md`).
+- 2026-12-14: Hosting moved from Cloudflare Pages to a Worker with static assets (SITE-0001).
+- 2026-12-14: Tailwind 3 → 4; Sass and PostCSS removed. Screenshot diff against the old build:
+  no visible change.
+- 2026-11-27: Toolchain current (Hugo, Go, Node 26, modules); dead config from earlier hosts removed.
+
+### Security
+
+- 2026-12-14: Content Security Policy enforced after a 193-page crawl. Disqus turned off (its
+  shortname was the theme vendor's demo account).
+- 2026-11-27: Security headers, robots.txt and security.txt live.
+
+### Performance
+
+- 2026-12-14: Images compressed losslessly (ImgBot, 119 → 95 MB).
+
+### Content
+
+- 2026-12-16: Standards Part 1 published.
+- 2026-12-14: ~410 `/archive/` calendar pages set to `noindex` and left out of the sitemap
+  (1,054 → 640 URLs). `resources2` renamed `resources` with 301s.
+
+### Fixes
+
+- 2026-12-14: `/archive/2026/` 404 (posts missing the `archive` field); CI break from Hugo
+  removing `site.Data`.
+
+### Checks
+
+- 2026-11-27: howsmy.site C 78 → **A 91** after the header work (Speed 100, Accessibility 100,
+  Security 83, Findability 89).
+- 2026-12-13: Search Console coverage: 306 indexed, 891 not (615 crawled-not-indexed, 61 404).

@@ -6,6 +6,35 @@ Written 2026-11-27. Covers the site repo only. Blog drafting stays on the resear
 
 Wider scope (directory, weekly briefing, accessibility, new navigation): [`PLAN-scope-2027.md`](PLAN-scope-2027.md).
 
+Changes and check results: [`CHANGELOG.md`](CHANGELOG.md). Architecture issues worth a
+vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
+
+---
+
+## Phase R: Astro rebuild (started 2026-12-18, before PLAN Phase A)
+
+Decision: [SITE-0004](decisions/SITE-0004-move-to-astro.md). Built in `site/`; the Hugo site at
+the root stays live until R7. Lessons applied: `D:\Projects\clients\new-site-kit\LESSONS.md` and
+`STANDARDS.md` §3–6. Phases 1–3 below are Hugo-era; items not done by R7 move here or to PLAN.
+
+| # | Step | Who | Status |
+|---|---|---|---|
+| R0 | ADR, this phase, CHANGELOG, ARCHITECTURE-NOTES | Opus | done 2026-12-18 |
+| R1 | Scaffold `site/`: Astro 7 + Tailwind 4, layout, header with the new menu, footer credit from the kit, theme toggle, skip link, `_headers`, `check-site.mjs`, 404 | Sonnet | |
+| R2 | Collections and schemas (insights, pages, briefing, resources, channels, groups); `vocab.ts` (topics, hazards, roles) | Sonnet | |
+| R3 | Legacy triage: list ~420 old insights (year, title, words, inbound links); propose a keep list of ~20–40 | Haiku/Sonnet, John approves | waits on Q1 |
+| R4 | Port script: 2020+ insights, kept legacy posts, resources, pages; Hugo shortcodes converted; old terms mapped to the new vocabulary; rerunnable | Sonnet | |
+| R5 | Pages: Start here, Insights (list, series, RSS), Resources with filters, topic/hazard/role pages, Directories, About, `/sitemap/`, Pagefind search | Sonnet | |
+| R6 | URL check: live sitemap (640) vs build; `_redirects` for every moved or dropped URL; visual and axe check of each page type | Haiku | waits on Q2 |
+| R7 | Preview on a noindex Worker, then switch `eoc-online` to `site/dist`; update `deploy.yml`, CLAUDE.md and the research HANDOFF path; tag `hugo-final`, remove Hugo | Opus/Sonnet | **needs John's OK** |
+
+Open questions (also in `D:\eoc.online\claude\Questions for John.md`, "Site repo"):
+
+1. **Keep list:** Claude proposes ~20–40 legacy posts, John approves? *Recommended: yes.*
+2. **Dropped legacy URLs:** *Recommended: 301 to `/insights/` for posts with inbound links or
+   traffic, 410 Gone for the rest.*
+3. **Preview address:** *Recommended: `next.eoc.online`, a second Worker, noindex, deleted at cutover.*
+
 Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
 in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
 

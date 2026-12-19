@@ -201,7 +201,7 @@ summaries or images. Credit the source by name ("via PreventionWeb").
 
 ## 7. Roadmap
 
-Sizes are working time. Phases A and B can run alongside ROADMAP Phases 2–3.
+Sizes are working time. **Since 2026-12-18 (SITE-0004) these phases are built in Astro**, starting with ROADMAP Phase R; where this plan says Hugo content adapters or shortcodes, read Astro `getStaticPaths` and components.
 
 | Phase | Work | Size | Depends on |
 |---|---|---|---|
