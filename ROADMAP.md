@@ -81,7 +81,7 @@ boards, open data sources, pamphlets, public education materials, plus the exist
   open licence or with permission. Note the language(s) and reading level.
 - **Open data sources:** link to the publisher; record format, API, update frequency and licence.
 
-Open questions for John (S28–S32 in `D:\eoc.online\claude\Questions for John.md`):
+Questions S28–S32 (`D:\eoc.online\claude\Questions for John.md`). **All five answered 2026-12-18: yes to all recommendations.** John added: resources from the WA Basecamp list are used only once its dozen or so regular contributors approve them.
 
 7. **Data repo:** create a public `EOCOnline/em-resources` (data and summaries CC BY 4.0, scripts
    MIT) that the site reads at build time? *Recommended: yes, after R5, with ADR SITE-0005 first.
@@ -109,9 +109,27 @@ then a keep / maybe / drop review table for John. Approved entries go to the dat
 | S-2 | `D:\eoc.online` (incl. the `_FromK-2026-09-13` backlogs) | Research side; also feeds blog ideas |
 | S-3 | Outlook: Natural Hazards Center *Disaster Research* emails (Univ. of Colorado Boulder) | Filter by sender address and date range only, never broad Inbox searches (~130K items). John may subscribe to more lists; add each here |
 | S-4 | UNDRR PreventionWeb | Knowledge base and news; resolve tracking links for picked items only (P4) |
-| S-5 | WA State EM managers' Basecamp list | **Private:** members' names and posts never leave; extract only public resource links |
+| S-5 | WA State EM managers' Basecamp list | **Private:** members' names and posts never leave; extract only public resource links, and use them only after the list's dozen or so regular contributors approve |
 | S-6 | John's "D" bookmarks | See the next section |
-| S-7 | More as found | e.g. FEMA EMI, NWS, state EM agency newsletters |
+| S-7 | "Handy links" guides for EMs | From courses, University of Texas, key EM blogs; mine their lists, credit the compiler |
+| S-8 | Scholarly articles and standards | EOC topology, ontologies and schemas, data standards; link to open-access copies; ties to the Standards series |
+| S-9 | Undergraduate projects | Students review a topic or hazard against the schema as a class project; their pull requests go through C3/C4 review |
+| S-10 | More as found | e.g. FEMA EMI, NWS, state EM agency newsletters |
+
+### User stories decide what we highlight (needs working out)
+
+There is far more material than anyone can use, so the site leads with the best few for each user
+story, not with everything. Work out with practitioners what each one actually needs, then build
+a curated path per story (feeds PLAN §4 "Start here" and the `roles` vocabulary):
+
+- Setting up a new EOC and needing job aids, position checklists, floor plans.
+- A nonprofit or VOAD-type organization joining local response.
+- A small rural EOC with one or two staff.
+- International: EOCs outside the US, where FEMA material is a model, not a rule.
+- (more to find: elected officials, PIOs, volunteer coordinators, students.)
+
+Step: draft each story (who, situation, top 5 needs, best 10 resources), check with two or three
+practitioners per story, then let the stories rank what the directory shows first.
 
 ## Later: John's disaster bookmarks as directory seed (added 2026-12-18, not a priority)
 
