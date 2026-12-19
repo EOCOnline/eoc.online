@@ -1,7 +1,78 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { getPublishedInsights, insightPath, formatDate } from '../lib/insights';
+import { topics, hazards, roles, slugify } from '../data/vocab';
+
+const posts = (await getPublishedInsights()).slice(0, 6);
+const resourceCount = (await getCollection('resources')).length;
+const channelCount = (await getCollection('channels')).length;
+
+const imageFor = (img?: string) =>
+  img && !img.includes('image-placeholder') && !img.includes('logo') ? '/' + img.replace(/^\/+/, '') : undefined;
+
+const ways = [
+  { href: '/start-here/', title: 'Start here', text: 'New to the site? Find your way in by role, topic or hazard.' },
+  { href: '/resources/', title: 'Resources', text: `${resourceCount >= 25 ? resourceCount + ' vetted' : 'Vetted'} tools, guides, templates and courses, each with a note on why it is worth your time.` },
+  { href: '/directories/', title: 'Directories', text: `Alert channels, news lists and local groups${channelCount ? `: ${channelCount} entries and growing` : ''}.` },
+  { href: '/insights/', title: 'Insights', text: 'Essays and field notes on EOC practice, standards and technology.' },
+];
 ---
 <Base title="eoc.online" description="Insights and resources for emergency operations centers and the people who staff them.">
-  <h1>eoc.online</h1>
-  <p class="lede">Insights and resources for emergency operations centers. This site is being rebuilt; the current version is at eoc.online.</p>
+  <section class="hero">
+    <p class="eyebrow">For emergency managers, EOC staff and volunteers</p>
+    <h1>Practical help for the people who run emergency operations centers.</h1>
+    <p class="lede">Vetted resources, directories and field notes: what works in an EOC, gathered in one neutral place.</p>
+    <p class="actions">
+      <a class="btn btn-primary" href="/start-here/">Start here</a>
+      <a class="btn" href="/resources/">Browse resources</a>
+    </p>
+  </section>
+
+  <section aria-labelledby="ways">
+    <h2 id="ways" class="visually-hidden">Ways in</h2>
+    <ul class="cards">
+      {ways.map((w) => (
+        <li class="card">
+          <h3><a href={w.href}>{w.title}</a></h3>
+          <p>{w.text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="browse" aria-labelledby="by-role">
+    <div>
+      <h2 id="by-role">By role</h2>
+      <ul class="chips">{roles.map((r) => <li><a href={`/roles/${slugify(r)}/`}>{r}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>By topic</h2>
+      <ul class="chips">{topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}</ul>
+    </div>
+    <div>
+      <h2>By hazard</h2>
+      <ul class="chips">{hazards.map((h) => <li><a href={`/hazards/${slugify(h)}/`}>{h}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="latest">
+    <div class="section-head">
+      <h2 id="latest">Latest insights</h2>
+      <a href="/insights/">All insights &rarr;</a>
+    </div>
+    <ul class="cards posts">
+      {posts.map((p) => {
+        const img = imageFor(p.data.image);
+        return (
+          <li class="card">
+            {img && <img src={img} alt="" loading="lazy" decoding="async" />}
+            <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+            <h3><a href={insightPath(p)}>{p.data.title}</a></h3>
+            {p.data.description && <p>{p.data.description}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  </section>
 </Base>
