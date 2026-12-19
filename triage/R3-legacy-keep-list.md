@@ -2,7 +2,7 @@
 
 Generated 2026-12-18. 348 posts in `content/english/insights/2010`-`2019`; full list with words and inbound links in `triage/legacy-insights.csv`. 21 have inbound links from other content; 105 have 300+ words.
 
-**Status: proposed, awaiting John.** Edit the list (delete rows / add file names), then R4 ports what remains. Everything else gets 301 (if linked) or 410 in R6.
+**Status: accepted by John 2026-12-18.** Missing DNN images: text-only for now; recover only for posts John marks important. Unmapped tags: add places/organizations vocab in Phase C. Edit the list (delete rows / add file names), then R4 ports what remains. Everything else gets 301 (if linked) or 410 in R6.
 
 ## Proposed keep list (35)
 
