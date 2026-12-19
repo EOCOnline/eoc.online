@@ -21,7 +21,7 @@ the `wrangler.jsonc` comments that say "since 2026-12-19" describe what happens 
 
 | # | Step | Who |
 |---|---|---|
-| X1 | John looks over https://next.eoc.online and says go (R7) | John |
+| X1 | John looks over https://next.eoc.online (including the rewritten About page) and says go (R7) | John |
 | X2 | `pnpm --dir site run build` locally; it must pass `check-site`. Run the R6 visual and axe check of each page type on the preview if there's no record of it | Sonnet |
 | X3 | Launch post `site/src/content/insights/2027/eoc-online-rebuilt.md`: check its counts and the ADA Title II dates, remove the DRAFT comment, set `date` to the cutover day and `draft: false`, commit (John approves the text) | Sonnet, John |
 | X4 | `git tag hugo-final e45de30` (last commit before the cutover) and push the tag (a tag push doesn't deploy) | Sonnet |
