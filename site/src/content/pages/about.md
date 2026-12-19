@@ -21,7 +21,7 @@ Whether your EOC is a folding-table room in a fire station or a county center wi
 
 eoc.online was started by John Cornelison of Vashon, Washington. The goal is to grow it beyond one person, so it can keep current across the many topics an EOC has to cover.
 
-John is Deputy Manager of the Vashon EOC, a role he has held for nearly a decade. He volunteers there as Planning Section Chief and in other roles, as he has for nearly 20 years, working closely with Vashon Island Fire & Rescue, King County Office of Emergency Management, Washington State Emergency Management and FEMA. He was the founding president of VashonBePrepared for its first five years, then served on its board, often as an officer, for another decade. He is also a software architect with a background in healthcare IT.
+John is the Vashon EOC's Deputy EOC Manager and Planning Section Chief, and has volunteered there for 20 years, working closely with Vashon Island Fire & Rescue, King County Office of Emergency Management, Washington State Emergency Management and FEMA. He was the founding president of VashonBePrepared for its first five years, then served on its board, often as an officer, for another decade. He is also a software architect with a background in healthcare IT.
 
 He has completed about 35 FEMA and Emergency Management Institute (EMI) courses, and was one of the first people in the country to take all of the 23xx courses. He also volunteers with Washington VOAD (Voluntary Organizations Active in Disaster) and designed [voad.net](https://voad.net/).
 
