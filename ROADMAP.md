@@ -20,8 +20,8 @@ the root stays live until R7. Lessons applied: `D:\Projects\clients\new-site-kit
 | # | Step | Who | Status |
 |---|---|---|---|
 | R0 | ADR, this phase, CHANGELOG, ARCHITECTURE-NOTES | Opus | done 2026-12-18 |
-| R1 | Scaffold `site/`: Astro 7 + Tailwind 4, layout, header with the new menu, footer credit from the kit, theme toggle, skip link, `_headers`, `check-site.mjs`, 404 | Sonnet | |
-| R2 | Collections and schemas (insights, pages, briefing, resources, channels, groups); `vocab.ts` (topics, hazards, roles) | Sonnet | |
+| R1 | Scaffold `site/`: Astro 7 + Tailwind 4, layout, header with the new menu, footer credit from the kit, theme toggle, skip link, `_headers`, `check-site.mjs`, 404 | Sonnet | done 2026-12-18 (9b90016) |
+| R2 | Collections and schemas (insights, pages, briefing, resources, channels, groups); `vocab.ts` (topics, hazards, roles) | Sonnet | done 2026-12-18 (9b90016) |
 | R3 | Legacy triage: list ~420 old insights (year, title, words, inbound links); propose a keep list of ~20–40 | Haiku/Sonnet, John approves | waits on Q1 |
 | R4 | Port script: 2020+ insights, kept legacy posts, resources, pages; Hugo shortcodes converted; old terms mapped to the new vocabulary; rerunnable | Sonnet | |
 | R5 | Pages: Start here, Insights (list, series, RSS), Resources with filters, topic/hazard/role pages, Directories, About, `/sitemap/`, Pagefind search | Sonnet | |
