@@ -12,6 +12,7 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-19: New page /resources/training/ (free FEMA training by capability and track, 2300-series EOC courses first, MRC readiness guide as the example); the single IS-100.C directory entry replaced by three track-level entries.
 - 2026-12-19: Contact page showed the VashonBePrepared volunteer form (carried over from Hugo); replaced with contact@eoc.online behind Cloudflare Turnstile (site/worker/index.js, secrets TURNSTILE_SECRET and CONTACT_EMAIL). Email addresses are now scrambled at build time (site/tools/protect-emails.mjs). Resources page: removed the stale "current site" line and linked the four older resource pages.
 - 2026-12-19: **Cutover.** https://eoc.online now serves the Astro site (`8dc365c`, CI deploy), with the launch post "eoc.online, Rebuilt". Last Hugo commit tagged `hugo-final`. Google Analytics is gone; Cloudflare Web Analytics remains.
 - 2026-12-19: Checks: axe (WCAG 2.1 AA and best practice) on 16 page types, light and dark, 1280 and 375 px, clean after fixing link underlines, one low-contrast label, the search box label and the contact form frame title. Live: home, main pages, redirects, `www` and `robots.txt` correct; no `X-Robots-Tag`. Open: 3 moderate Dependabot alerts (`css-what`, `site/pnpm-lock.yaml`).

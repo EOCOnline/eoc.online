@@ -1,16 +1,40 @@
 # One file per topic. Fields are fixed by the schema in src/content.config.ts.
-- id: fema-is-100c
-  name: "IS-100.C: Introduction to the Incident Command System"
-  url: https://training.fema.gov/is/courseoverview.aspx?code=IS-100.c
-  publisher: FEMA Emergency Management Institute
+- id: fema-eoc-2300
+  name: "EOC 2300 series: Intermediate EOC Functions and skillset courses"
+  url: https://www.fema.gov/emergency-managers/national-preparedness/training/course/elkg-2300
+  publisher: FEMA
+  type: course
+  topics: [training and exercises, EOC operations]
+  hazards: []
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: United States
+  why: FEMA's current EOC track, built around the skills each EOC job needs; take IS-2200 first.
+  last_checked: 2026-12-19
+- id: fema-independent-study
+  name: "FEMA Independent Study courses"
+  url: https://training.fema.gov/programs/independent-study/
+  publisher: FEMA NDEMU
   type: course
   topics: [training and exercises, EOC operations]
   hazards: []
   roles: [EOC section staff, volunteer coordinator]
   cost: Free
   region: United States
-  why: The standard first course on the Incident Command System; most EOC and volunteer roles expect it.
-  last_checked: 2026-12-18
+  why: Free online courses, open any time, including the ICS and NIMS basics and the Professional Development Series.
+  last_checked: 2026-12-19
+- id: mrc-deployment-readiness
+  name: "MRC Deployment Readiness Guide"
+  url: https://www.naccho.org/uploads/downloadable-resources/Programs/Public-Health-Preparedness/2021-MRC-Deployment-Readiness-Guide.pdf
+  publisher: NACCHO
+  type: guide
+  topics: [training and exercises, EOC operations]
+  hazards: []
+  roles: [volunteer coordinator]
+  cost: Free
+  region: United States
+  why: A worked example of capability-based volunteer training, organized as mission sets.
+  last_checked: 2026-12-19
 - id: ready-gov-exercise-resources
   name: Preparedness exercise resources (HSEEP)
   url: https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep
