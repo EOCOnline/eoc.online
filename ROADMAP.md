@@ -4,6 +4,8 @@ Written 2026-11-27. Covers the site repo only. Blog drafting stays on the resear
 (`D:\eoc.online\claude\blog\`, see `CLAUDE.md`). The sibling folders in
 `D:\Projects\_EOC.online\` have their own plan: `D:\Projects\_EOC.online\FOLDER-PLAN.md`.
 
+Wider scope (directory, weekly briefing, accessibility, new navigation): [`PLAN-scope-2027.md`](PLAN-scope-2027.md).
+
 Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
 in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
 
