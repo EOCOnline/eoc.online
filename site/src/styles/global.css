@@ -232,3 +232,6 @@ table.compact th, table.compact td { padding: .25rem .6rem; line-height: 1.35; }
 .more dt { font-weight: 600; }
 .more dd { margin: 0; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Menu bar stays on screen; anchors and keyboard focus stop below it. */
+.site-header { position: sticky; top: 0; z-index: 30; }
+html { scroll-padding-top: 5rem; }
