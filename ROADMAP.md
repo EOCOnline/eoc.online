@@ -11,6 +11,15 @@ vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
 
 ---
 
+## Next (added 2026-12-19)
+
+| # | Item | State |
+|---|---|---|
+| N1 | Resources directory: 12 EOC guides, job aids and templates | Committed, on next.eoc.online; push needs John's OK (the 12-22 push would publish it) |
+| N2 | Blog series: chain of command vs. the polycentric community (NIMS EOC structures, ICS, ISM, ESF, departmental; the people at the seam) | Plan only: `D:\eoc.online\claude\blog\ideas\2026-12-19-chain-of-command-and-community-series.md`; 3 open questions there |
+
+---
+
 ## Cutover: replace the old eoc.online with next.eoc.online (live 2026-12-19)
 
 **State, 2026-12-19: done through X6.** https://eoc.online serves the Astro site (`8dc365c`;
