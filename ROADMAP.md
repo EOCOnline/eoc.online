@@ -15,8 +15,38 @@ vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
 
 | # | Item | State |
 |---|---|---|
-| N1 | Resources directory: 12 EOC guides, job aids and templates | Committed, on next.eoc.online; push needs John's OK (the 12-22 push would publish it) |
-| N2 | Blog series: chain of command vs. the polycentric community (NIMS EOC structures, ICS, ISM, ESF, departmental; the people at the seam) | Plan only: `D:\eoc.online\claude\blog\ideas\2026-12-19-chain-of-command-and-community-series.md`; 3 open questions there |
+| N1 | Resources directory: 12 EOC guides, job aids and templates | John OK'd the push 2026-12-19 |
+| N2 | Blog series: chain of command vs. the polycentric community (NIMS EOC structures, ICS, ISM, ESF, departmental; the people at the seam) | Plan: `D:\eoc.online\claude\blog\ideas\2026-12-19-chain-of-command-and-community-series.md`. John, 2026-12-19: four posts, Part 1 first; for local emergency managers and VOAD leaders |
+| N3 | Ontologies and vocabularies for EM: find and document the existing ones, then adopt one or more to categorize the recurring topics below (see "Topics and ontologies") | Not started |
+
+### Topics and ontologies (John, 2026-12-19)
+
+Recurring themes and topics of interest. They should show up in the directory, the blog and the
+site's categories; the list will grow.
+
+| Topic | Includes |
+|---|---|
+| Job aids and positions | Position checklists and position descriptions |
+| Credentialing | Qualification and credentialing of people |
+| Training | Capability tracks, not course lists |
+| International models | Contrasted with NIMS/ICS |
+| Community-based models | Less hierarchical, more community based: Sahana Eden and others |
+| Standards | Including the gaps |
+| Animal care | |
+
+**N3 steps:**
+
+1. **Survey** existing EM ontologies, taxonomies and vocabularies. Candidates to check (from
+   memory, none verified yet): NIMS resource typing, FEMA ESFs and Community Lifelines, the NIEM
+   Emergency Management domain, OASIS EDXL, ISO 22300 (vocabulary) and 22320, UNDRR terminology
+   and the UNDRR–ISC hazard profiles, HXL (OCHA), MOAC, EMPATHI, the Sahana Eden data model.
+2. **Document** each: scope, maintainer, last update, licence, machine-readable form, what it
+   covers and misses against the topics above. Start from the "Ontologies for EM" stash (3a) and
+   `D:\eoc.online\_FromK-2026-09-13\AI\ontologies for EM\`.
+3. **Adopt** one or more (likely a small mix, mapped to each other) and compare with the current
+   `topics`, `hazards` and `roles` in `vocab.ts`. Record the choice in an ADR; John approves.
+
+Feeds: N2, the Standards series, S-8, the user stories (Phase S).
 
 ---
 
