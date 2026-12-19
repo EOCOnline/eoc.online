@@ -28,7 +28,7 @@ This is specifically a "Strawman", i.e., something to attack and tear apart. See
 
 Use a tool or whiteboard that makes it easy to move sections of your website, or even pages around. A spreadsheet may be all you need.
 
-Also take a look at other sitemaps, even the vast [FEMA.gov sitemap](../fema-sitemap/) for other ideas.
+Also take a look at other sitemaps, even the vast [FEMA.gov sitemap](/resources/2024/fema-sitemap/) for other ideas.
 
 ### Public Pages
 

@@ -21,7 +21,7 @@ Let us know if this is of use to you.
 
 ### What's a SiteMap?
 
-As noted [here](../eoc-sitemap/):
+As noted [here](/resources/2024/eoc-sitemap/):
 
 👉 _"Technically, a sitemap is a plain text file (albeit with a [special format](https://developers.google.com/search/docs/crawling-indexing/sitemaps/overview)) that lists pages in your website that you want search engines to crawl and add to their results database._
 

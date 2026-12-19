@@ -77,6 +77,9 @@ function findImage(src, mdFile) {
     path.resolve(path.dirname(mdFile), clean),
     path.join(hugo, 'insights', trimmed),
     path.join(hugo, 'insights', 'images', trimmed.replace(/^images\//, '')),
+    // Live Writer posts say images/<entry id>/<file>; the export stored them flat, sometimes without the WLW- prefix.
+    path.join(hugo, 'insights', 'images', trimmed.replace(/^.*?images\/\d+\//, '')),
+    path.join(hugo, 'insights', 'images', trimmed.replace(/^.*?images\/\d+\/(WLW-)?/, '')),
     path.join(hugo, path.relative(hugo, path.dirname(mdFile)).split(/[\\/]/)[0] ?? '', trimmed),
     path.join(path.dirname(mdFile), trimmed),
     path.join(repo, 'static', trimmed), path.join(repo, 'assets', trimmed), path.join(repo, 'content', trimmed),
