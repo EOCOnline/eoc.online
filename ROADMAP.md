@@ -11,6 +11,30 @@ vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
 
 ---
 
+## Cutover: replace the old eoc.online with next.eoc.online (NEXT)
+
+**State, checked 2026-12-19 11:22 PT:** https://eoc.online is **still the Hugo site** (`/start-here/`
+is 404). https://next.eoc.online is the Astro preview (noindex). The cutover commit `263828a`
+(CI builds `site/`, About rewritten) is committed locally and **not pushed**, so `CLAUDE.md` and
+the `wrangler.jsonc` comments that say "since 2026-12-19" describe what happens at the push.
+**Pushing `main` is the cutover** (any push deploys), so nothing gets pushed until John says go.
+
+| # | Step | Who |
+|---|---|---|
+| X1 | John looks over https://next.eoc.online and says go (R7) | John |
+| X2 | `pnpm --dir site run build` locally; it must pass `check-site`. Run the R6 visual and axe check of each page type on the preview if there's no record of it | Sonnet |
+| X3 | Launch post `site/src/content/insights/2027/eoc-online-rebuilt.md`: check its counts and the ADA Title II dates, remove the DRAFT comment, set `date` to the cutover day and `draft: false`, commit (John approves the text) | Sonnet, John |
+| X4 | `git tag hugo-final e45de30` (last commit before the cutover) and push the tag (a tag push doesn't deploy) | Sonnet |
+| X5 | `git push` (its own command), then watch `gh run list` / `gh run watch` | Sonnet |
+| X6 | Check the live site: home, `/start-here/`, an old post URL, `/search/`, `/insights/` RSS, `/sitemap.xml` → 301 to `sitemap-index.xml`, a 410/301 from `_redirects`, `www` → apex, `robots.txt` allows crawling, **no** `X-Robots-Tag`. If broken: `pnpm exec wrangler rollback --config site/wrangler.jsonc` | Sonnet |
+| X7 | Search Console: submit `https://eoc.online/sitemap-index.xml`. LinkedIn post for the launch; publishing-log row; mark the research stub; CHANGELOG entry | John, Sonnet |
+| X8 | A few quiet days later: delete Worker `eoc-online-next` and the old Pages project `eoc-online`; drop Pages: Edit from the "eoc-online GitHub deploy" token. **Deletions need John's OK** | Sonnet |
+| X9 | Remove the Hugo build from the repo root (`content/`, `themes/`, `layouts/`, `assets/`, `static/`, `config`, Hugo scripts, root `wrangler.jsonc`, `hugo*`, `go.*`), keeping wrangler and `pnpm-lock.yaml` at the root for CI. Retire `port` and `redirects` scripts (they read Hugo files; keep `site/public/_redirects`). Rewrite `CLAUDE.md`, `readme.md`, the research HANDOFF paths | Sonnet |
+| X10 | Re-check on howsmy.site; then Search Console 404s after a week or two | Sonnet |
+
+GA (S2): the Astro site has no Google Analytics, only Cloudflare Web Analytics, so the cutover
+drops GA.
+
 ## Phase R: Astro rebuild (started 2026-12-18, before PLAN Phase A)
 
 Decision: [SITE-0004](decisions/SITE-0004-move-to-astro.md). Built in `site/`; the Hugo site at
@@ -22,11 +46,11 @@ the root stays live until R7. Lessons applied: `D:\Projects\clients\new-site-kit
 | R0 | ADR, this phase, CHANGELOG, ARCHITECTURE-NOTES | Opus | done 2026-12-18 |
 | R1 | Scaffold `site/`: Astro 7 + Tailwind 4, layout, header with the new menu, footer credit from the kit, theme toggle, skip link, `_headers`, `check-site.mjs`, 404 | Sonnet | done 2026-12-18 (9b90016) |
 | R2 | Collections and schemas (insights, pages, briefing, resources, channels, groups); `vocab.ts` (topics, hazards, roles) | Sonnet | done 2026-12-18 (9b90016) |
-| R3 | Legacy triage: list ~420 old insights (year, title, words, inbound links); propose a keep list of ~20–40 | Haiku/Sonnet, John approves | waits on Q1 |
-| R4 | Port script: 2020+ insights, kept legacy posts, resources, pages; Hugo shortcodes converted; old terms mapped to the new vocabulary; rerunnable | Sonnet | |
-| R5 | Pages: Start here, Insights (list, series, RSS), Resources with filters, topic/hazard/role pages, Directories, About, `/sitemap/`, Pagefind search | Sonnet | |
-| R6 | URL check: live sitemap (640) vs build; `_redirects` for every moved or dropped URL; visual and axe check of each page type | Haiku | waits on Q2 |
-| R7 | Preview on a noindex Worker, then switch `eoc-online` to `site/dist`; update `deploy.yml`, CLAUDE.md and the research HANDOFF path; tag `hugo-final`, remove Hugo | Opus/Sonnet | **needs John's OK** |
+| R3 | Legacy triage: list ~420 old insights (year, title, words, inbound links); propose a keep list of ~20–40 | Haiku/Sonnet, John approves | done (c99a636) |
+| R4 | Port script: 2020+ insights, kept legacy posts, resources, pages; Hugo shortcodes converted; old terms mapped to the new vocabulary; rerunnable | Sonnet | done |
+| R5 | Pages: Start here, Insights (list, series, RSS), Resources with filters, topic/hazard/role pages, Directories, About, `/sitemap/`, Pagefind search | Sonnet | done (850da7c) |
+| R6 | URL check: live sitemap (640) vs build; `_redirects` for every moved or dropped URL; visual and axe check of each page type | Haiku | URL map and redirects done (281a72a); see X2 |
+| R7 | Preview on a noindex Worker, then switch `eoc-online` to `site/dist`; update `deploy.yml`, CLAUDE.md and the research HANDOFF path; tag `hugo-final`, remove Hugo | Opus/Sonnet | preview done (2b3c9b2); switch = Cutover X1–X9 above |
 
 Questions (S22–S27 in `D:\eoc.online\claude\Questions for John.md`, "Site repo"). **All six answered 2026-12-18: recommendations accepted.**
 
