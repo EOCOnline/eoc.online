@@ -1,0 +1,42 @@
+---
+// Local disaster groups table (Hugo shortcode local-groups-table). No people's names or emails are in the data.
+// A website is linked only when the last check found it up, Facebook-only, or blocking automated checks.
+import { getCollection } from 'astro:content';
+const status: Record<string, string> = { active: 'Active', pending: 'Pending', forming: 'Forming', dormant: 'Dormant', '?': 'Not known' };
+const rows = (await getCollection('groups')).map((r) => r.data).sort((a, b) => a.state.localeCompare(b.state));
+const live = (s: string) => s === 'up' || s === 'Facebook-only' || s.startsWith('blocked');
+const states = [...new Set(rows.map((r) => r.state))];
+const types = [...new Set(rows.map((r) => r.type))].sort();
+---
+<div class="directory" data-directory>
+  <div class="filters">
+    <label>State
+      <select data-filter="where"><option value="">All</option>{states.map((s) => <option value={s}>{s}</option>)}</select>
+    </label>
+    <label>Type
+      <select data-filter="kind"><option value="">All</option>{types.map((t) => <option value={t}>{t}</option>)}</select>
+    </label>
+    <label>Search <input type="search" data-filter="text" placeholder="Name or area" /></label>
+    <p data-count aria-live="polite">{rows.length} groups</p>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <caption>Local disaster groups ({rows.length})</caption>
+      <thead><tr><th scope="col">State</th><th scope="col">Group</th><th scope="col">Type</th><th scope="col">Area</th><th scope="col">Status</th><th scope="col">Listed as of</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-where={r.state} data-kind={r.type}>
+            <td>{r.state}</td>
+            <td>
+              {r.website && live(r.website_status) ? <a href={r.website} rel="noopener">{r.name}</a> : r.name}
+              {r.run_by && <><br /><small>run by {r.run_by}</small></>}
+            </td>
+            <td>{r.type}</td><td>{r.area}</td><td>{status[r.status] ?? 'Not known'}</td><td>{r.listed_as_of || '\u2014'}</td>
+            <td>{r.source_url && <a href={r.source_url} rel="noopener">source</a>}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <script is:inline src="/js/directory-filter.js?v=1" defer></script>
+</div>

@@ -109,3 +109,10 @@ table.data thead th { background: var(--mist); color: var(--ink-strong); border-
   *, *::before, *::after { transition: none !important; animation: none !important; }
   @view-transition { navigation: none; }
 }
+
+/* Directory tables (ChannelsTable, GroupsTable) */
+.filters { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; margin: 0 0 1rem; }
+.filters label { display: block; font-size: .9rem; }
+.filters select, .filters input { display: block; margin-top: .25rem; padding: .35rem .5rem; font: inherit; border: 1px solid var(--line); border-radius: .25rem; background: transparent; color: inherit; }
+.filters p { margin: 0; font-size: .9rem; }
+.directory small { opacity: .75; }

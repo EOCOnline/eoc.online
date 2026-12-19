@@ -1,0 +1,53 @@
+---
+// Preparedness channels table (Hugo shortcode channels-table). Only status "active" rows.
+import { getCollection } from 'astro:content';
+const kinds: Record<string, string> = {
+  'federal-newsletter': 'Federal newsletter', 'national-association': 'National association', 'national-list': 'National list',
+  'academic-list': 'Academic list', 'state-em-association': 'State EM association', 'iaem-chapter': 'IAEM chapter',
+  'state-em-list': 'State EM agency newsletter or list', 'state-voad-list': 'State VOAD list', 'local-voad-list': 'Local VOAD list',
+  'cert-list': 'CERT', 'ares-races': 'ARES / RACES', '211': '211', 'linkedin-group': 'LinkedIn group',
+  'facebook-group': 'Facebook group', reference: 'Reference page', other: 'Other',
+};
+const access: Record<string, string> = { public: 'Anyone can join', members: 'Members only', request: 'On request', invite: 'Invitation', '?': 'Not known' };
+const rows = (await getCollection('channels')).map((r) => r.data).filter((r) => r.status === 'active');
+const national = rows.filter((r) => r.scope === 'national');
+const state = rows.filter((r) => r.scope !== 'national').sort((a, b) => a.state.localeCompare(b.state));
+const all = [...national, ...state];
+const states = [...new Set(state.map((r) => r.state))];
+const kindList = [...new Set(all.map((r) => r.kind))].sort();
+---
+<div class="directory" data-directory>
+  <div class="filters">
+    <label>Where
+      <select data-filter="where"><option value="">All</option><option value="national">National</option>{states.map((s) => <option value={s}>{s}</option>)}</select>
+    </label>
+    <label>Kind
+      <select data-filter="kind"><option value="">All</option>{kindList.map((k) => <option value={k}>{kinds[k] ?? k}</option>)}</select>
+    </label>
+    <label>Search <input type="search" data-filter="text" placeholder="Name or organization" /></label>
+    <p data-count aria-live="polite">{all.length} channels</p>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <caption>Preparedness channels ({all.length})</caption>
+      <thead><tr><th scope="col">Where</th><th scope="col">Channel</th><th scope="col">Kind</th><th scope="col">Run by</th><th scope="col">Access</th><th scope="col">How to join</th><th scope="col">Source</th></tr></thead>
+      <tbody>
+        {all.map((r) => (
+          <tr data-where={r.scope === 'national' ? 'national' : r.state} data-kind={r.kind}>
+            <td>{r.scope === 'national' ? 'National' : r.state}</td>
+            <td>
+              {r.url && r.url_kind !== 'evidence' ? <a href={r.url} rel="noopener">{r.name}</a> : r.name}
+              {r.platform && <><br /><small>{r.platform}</small></>}
+            </td>
+            <td>{kinds[r.kind] ?? r.kind}</td>
+            <td>{r.run_by}</td>
+            <td>{access[r.access] ?? r.access}</td>
+            <td>{r.join_how}</td>
+            <td>{r.source_url && <a href={r.source_url} rel="noopener">source</a>}<br /><small>checked {r.last_checked}</small></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <script is:inline src="/js/directory-filter.js?v=1" defer></script>
+</div>

@@ -6,6 +6,7 @@ legacyUrl: /resources/preparedness-channels/
 date: 2026-12-14T08:00:00-08:00
 topics:
   - EOC operations
+component: channels-table
 ported: true
 ---
 
@@ -19,5 +20,3 @@ to belong to the organization first. Each entry links to the page it came from.
 
 **Something wrong or missing?** Please [tell us](/contact/), whether a channel has moved, closed,
 or should be added, or if you run one and want it corrected or removed.
-
-<!-- unconverted shortcode: channels-table -->

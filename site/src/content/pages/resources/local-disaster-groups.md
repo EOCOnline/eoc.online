@@ -6,6 +6,7 @@ legacyUrl: /resources/local-disaster-groups/
 date: 2026-12-14T08:00:00-08:00
 topics:
   - EOC operations
+component: local-groups-table
 ported: true
 ---
 
@@ -22,5 +23,3 @@ details for individuals are deliberately not published.
 
 **Is your group here, or missing?** Please [tell us](/contact/) to correct, add or remove an
 entry.
-
-<!-- unconverted shortcode: local-groups-table -->

@@ -1,4 +1,29 @@
 ---
-import Placeholder from '../../components/Placeholder.astro';
+import Base from '../../layouts/Base.astro';
+import ChannelsTable from '../../components/ChannelsTable.astro';
+import GroupsTable from '../../components/GroupsTable.astro';
+import { getCollection } from 'astro:content';
+const channels = (await getCollection('channels')).filter((c) => c.data.status === 'active').length;
+const groups = (await getCollection('groups')).length;
+const dataset = {
+  '@context': 'https://schema.org', '@type': 'Dataset',
+  name: 'eoc.online directories: preparedness channels and local disaster groups',
+  description: 'Public lists of preparedness newsletters, associations and groups, and of local disaster groups (COADs, VOADs, long-term recovery groups) in the United States.',
+  url: 'https://eoc.online/directories/',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: { '@type': 'Organization', name: 'eoc.online', url: 'https://eoc.online/' },
+  distribution: [
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://eoc.online/channels.json' },
+    { '@type': 'DataDownload', encodingFormat: 'application/json', contentUrl: 'https://eoc.online/groups.json' },
+  ],
+};
 ---
-<Placeholder title="Directories" />
+<Base title="Directories" description="Where emergency managers and volunteers can join lists, groups and networks: preparedness channels and local disaster groups.">
+  <h1>Directories</h1>
+  <p class="lede">Two public lists, compiled from public sources and checked by hand: {channels} preparedness channels and {groups} local disaster groups. Data downloads: <a href="/channels.json">channels.json</a>, <a href="/groups.json">groups.json</a>.</p>
+  <h2 id="channels">Preparedness channels</h2>
+  <ChannelsTable />
+  <h2 id="local-groups">Local disaster groups</h2>
+  <GroupsTable />
+  <script type="application/ld+json" set:html={JSON.stringify(dataset)} />
+</Base>
