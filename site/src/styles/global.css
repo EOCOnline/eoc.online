@@ -60,7 +60,11 @@ a:hover { text-decoration-thickness: 2px; }
 
 .site-header { display: flex; align-items: center; gap: 16px; padding: 10px var(--gutter); border-bottom: 1px solid var(--line); background: var(--paper); }
 .site-name { display: inline-flex; align-items: center; margin-right: auto; }
+.site-name { gap: 10px; text-decoration: none; color: var(--ink-strong); font-family: var(--display); font-weight: 700; font-size: 1.35rem; letter-spacing: -.01em; }
 .site-name img { height: 40px; width: auto; display: block; }
+.icon-btn { color: var(--ink-strong); min-width: 44px; min-height: 44px; border-radius: 50%; display: inline-grid; place-items: center; transition: box-shadow var(--quick) var(--ease); }
+.icon-btn:hover, .icon-btn[aria-current='page'] { box-shadow: var(--glow); }
+.icon-btn svg { width: 20px; height: 20px; }
 .site-header nav a, .site-footer nav a { color: var(--ink-strong); text-decoration: none; background: linear-gradient(currentColor, currentColor) center bottom / 0 2px no-repeat; transition: background-size var(--quick) var(--ease); display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 .site-header nav a:hover, .site-header nav a:focus-visible, .site-header nav a[aria-current='page'],
 .site-footer nav a:hover, .site-footer nav a:focus-visible { background-size: 100% 2px; }
@@ -94,11 +98,15 @@ table.data caption { text-align: left; font-weight: 600; padding: .5rem 0; color
 table.data th, table.data td { text-align: left; vertical-align: top; padding: .55rem .75rem; border-bottom: 1px solid var(--line); }
 table.data thead th { background: var(--mist); color: var(--ink-strong); border-bottom: 2px solid var(--line); }
 
-.site-footer { border-top: 1px solid var(--line); background: var(--mist); padding: 14px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; }
+.site-footer { border-top: 1px solid var(--line); background: var(--mist); padding: 14px var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 28px; }
 .site-footer p { margin: 0; }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-.site-footer .footer-credit { margin-left: auto; }
-@media (max-width: 640px) { .site-footer { flex-direction: column; align-items: flex-start; } .site-footer .footer-credit { margin-left: 0; } }
+@media (max-width: 640px) { .site-footer { flex-direction: column; } }
+/* Big screens: use the width, but keep 10% clear on each side for header, content and footer. */
+@media (min-width: 1600px) {
+  .site-header, .site-footer { padding-left: 10vw; padding-right: 10vw; }
+  main { max-width: none; padding-left: 10vw; padding-right: 10vw; }
+}
 
 /* Page cross-fade and theme blend where supported. */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .3s; }
@@ -118,7 +126,7 @@ table.data thead th { background: var(--mist); color: var(--ink-strong); border-
 .btn { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border: 2px solid var(--primary); border-radius: 6px; color: var(--ink-strong); text-decoration: none; font-weight: 600; transition: box-shadow var(--quick) var(--ease); }
 .btn:hover { box-shadow: var(--glow); }
 .btn-primary { background: var(--primary); color: var(--on-ink); }
-.cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); }
+.cards { list-style: none; padding: 0; margin: 1rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); }
 .card { position: relative; padding: 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); transition: box-shadow var(--quick) var(--ease), transform var(--quick) var(--ease); }
 .card:hover, .card:focus-within { box-shadow: 0 8px 22px var(--shadow); transform: translateY(-2px); }
 .card h3 { margin: 0 0 .4rem; font-size: 1.15rem; }
