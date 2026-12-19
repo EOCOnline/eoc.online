@@ -159,6 +159,7 @@ then a keep / maybe / drop review table for John. Approved entries go to the dat
 | S-8 | Scholarly articles and standards | EOC topology, ontologies and schemas, data standards; link to open-access copies; ties to the Standards series |
 | S-9 | Undergraduate projects | Students review a topic or hazard against the schema as a class project; their pull requests go through C3/C4 review |
 | S-10 | More as found | e.g. FEMA EMI, NWS, state EM agency newsletters |
+| S-11 | [Disaster declaration tracker](https://disasterdata.io/declaration-tracker.html) (disasterdata.io) | Added by John 2026-12-19, for eoc.online or voad.net. Not yet reviewed: check source, data freshness and terms before listing; compare with the declaration wait-times post and its OpenFEMA widget idea |
 
 ### User stories decide what we highlight (needs working out)
 
