@@ -1,0 +1,25 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: fema-is-100c
+  name: "IS-100.C: Introduction to the Incident Command System"
+  url: https://training.fema.gov/is/courseoverview.aspx?code=IS-100.c
+  publisher: FEMA Emergency Management Institute
+  type: course
+  topics: [training and exercises, EOC operations]
+  hazards: []
+  roles: [EOC section staff, volunteer coordinator]
+  cost: Free
+  region: United States
+  why: The standard first course on the Incident Command System; most EOC and volunteer roles expect it.
+  last_checked: 2026-12-18
+- id: ready-gov-exercise-resources
+  name: Preparedness exercise resources (HSEEP)
+  url: https://www.fema.gov/emergency-managers/national-preparedness/exercises/hseep
+  publisher: FEMA
+  type: guide
+  topics: [training and exercises, planning]
+  hazards: []
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: United States
+  why: The Homeland Security Exercise and Evaluation Program is the common method for designing and evaluating exercises.
+  last_checked: 2026-12-18

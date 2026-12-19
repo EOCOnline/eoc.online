@@ -1,0 +1,5 @@
+# This folder is its own pnpm project, not part of the Hugo project at the repo root.
+allowBuilds:
+  '@parcel/watcher': true
+  esbuild: true
+  sharp: true

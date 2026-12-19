@@ -9,6 +9,17 @@ happened, what we chose, and the evidence. Numbers carry their date; re-measure 
 Rules: the repo is public, so nothing here that isn't fit to publish. No people's names or
 contacts (SITE-0003), no SteadyEOC product plans. Status: `candidate` → `drafted` → `used: <post>`.
 
+## E11. Four small surprises scaffolding Astro 7 beside Hugo (2026-12-18) · candidate
+
+(1) The repo root's `.gitignore` ignores `public/` for Hugo's output, which silently ignored the
+new site's `site/public/` (icons, scripts, `_headers`); a nested `.gitignore` with `!public/`
+fixes it, and `git status --ignored` is how to see it. (2) A plain `<script src="/js/x.js">` in an
+Astro layout is treated as a bundle input and fails the build ("references an asset in public/")
+until it carries `is:inline`; with a `src` it is still not an inline script, so the CSP holds. (3)
+`astro check` refuses TypeScript 7, so the project stays on `typescript@^6` for now. (4) Astro's
+file and glob loaders want an object per file, not a YAML list, so the one-file-per-topic
+resource lists use a 30-line custom loader. Angle: "no exact pins, stay current" still means
+reading which tool lags the toolchain.
 ## E10. Writing for two readers: people and their assistants (2026-12-18) · candidate
 
 More of the site's audience will meet it through an AI assistant than through a browser. Options

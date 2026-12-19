@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+interface Props { title: string; line?: string }
+const { title, line = 'Being rebuilt; the current version is at eoc.online.' } = Astro.props;
+---
+<Base title={title} description={line}>
+  <h1>{title}</h1>
+  <p class="lede">{line}</p>
+</Base>

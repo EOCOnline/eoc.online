@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const resources = (await getCollection('resources')).sort((a, b) => a.data.name.localeCompare(b.data.name));
+const list = (xs: readonly string[]) => xs.join(', ');
+const checked = (d: Date) => d.toISOString().slice(0, 10);
+---
+<Base title="Resources" description="Courses, guides, tools and templates for emergency operations centers.">
+  <h1>Resources</h1>
+  <p class="lede">A first sample of the resources directory; the full list is still on the current site.</p>
+  <div class="table-wrap">
+    <table class="data">
+      <caption>Resources for emergency operations centers ({resources.length} entries)</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th><th scope="col">Publisher</th><th scope="col">Type</th><th scope="col">Topics</th>
+          <th scope="col">Cost</th><th scope="col">Region</th><th scope="col">Why it is here</th><th scope="col">Checked</th>
+        </tr>
+      </thead>
+      <tbody>
+        {resources.map((r) => (
+          <tr>
+            <th scope="row"><a href={r.data.url}>{r.data.name}</a></th>
+            <td>{r.data.publisher}</td><td>{r.data.type}</td><td>{list(r.data.topics)}</td>
+            <td>{r.data.cost}</td><td>{r.data.region}</td><td>{r.data.why}</td>
+            <td><time datetime={checked(r.data.last_checked)}>{checked(r.data.last_checked)}</time></td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</Base>

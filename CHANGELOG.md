@@ -12,6 +12,7 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-18: Astro rebuild R1 and R2 done in `site/`: scaffold (layout, menu, theme toggle, footer credit, headers, checks), content collections with a fixed vocabulary, sample insight, resources table and insights feed. Still noindex, not deployed.
 - 2026-12-18: Astro rebuild started in `site/`, beside the live Hugo site (SITE-0004,
   ROADMAP Phase R).
 - 2026-12-18: Scope plan for 2027 agreed: resources directory, two directories, briefing with

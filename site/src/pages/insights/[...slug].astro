@@ -1,0 +1,21 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { getPublishedInsights, formatDate } from '../../lib/insights';
+
+export async function getStaticPaths() {
+  const posts = await getPublishedInsights();
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const d = post.data;
+---
+<Base title={d.meta_title ?? d.title} description={d.description} type="article" image={d.image ? `/${d.image.replace(/^\//, '')}` : undefined}>
+  <article>
+    <h1>{d.title}</h1>
+    <p class="meta"><time datetime={d.date.toISOString()}>{formatDate(d.date)}</time>{d.series && <> &middot; Series: {d.series}</>}</p>
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
+

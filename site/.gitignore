@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.astro/
+.tmp/
+
+
+# The repo root ignores public/ (Hugo output); here it is source.
+!public/

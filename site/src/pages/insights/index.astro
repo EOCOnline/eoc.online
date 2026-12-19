@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getPublishedInsights, insightPath, formatDate } from '../../lib/insights';
+const posts = await getPublishedInsights();
+---
+<Base title="Insights" description="Essays and field notes on emergency operations centers, standards and technology.">
+  <h1>Insights</h1>
+  <p class="lede">Essays and field notes. <a href="/insights/index.xml">RSS feed</a></p>
+  <ul class="post-list">
+    {posts.map((p) => (
+      <li>
+        <h2><a href={insightPath(p)}>{p.data.title}</a></h2>
+        <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
+        {p.data.description && <p>{p.data.description}</p>}
+      </li>
+    ))}
+  </ul>
+</Base>

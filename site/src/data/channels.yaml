@@ -1,0 +1,11 @@
+- id: ready-gov-hazards
+  name: Ready.gov hazards
+  type: organization
+  area: United States
+  run_by: FEMA
+  website: https://www.ready.gov/
+  join_url: https://www.ready.gov/subscribe
+  status: active
+  source_url: https://www.ready.gov/
+  year_listed: 2026
+  last_checked: 2026-12-18
