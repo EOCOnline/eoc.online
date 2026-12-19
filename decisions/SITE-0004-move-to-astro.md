@@ -1,6 +1,6 @@
 # SITE-0004: Rebuild the site in Astro, beside the live Hugo site
 
-**Status:** proposed (direction decided by John 2026-12-18; build details below await his OK)
+**Status:** accepted (John, 2026-12-18)
 **Date:** 2026-12-18 · **Deciders:** John · **Supersedes:** S10 ("stay on Hugo", 2026-11-27)
 
 ## Context

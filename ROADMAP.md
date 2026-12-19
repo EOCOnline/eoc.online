@@ -28,12 +28,12 @@ the root stays live until R7. Lessons applied: `D:\Projects\clients\new-site-kit
 | R6 | URL check: live sitemap (640) vs build; `_redirects` for every moved or dropped URL; visual and axe check of each page type | Haiku | waits on Q2 |
 | R7 | Preview on a noindex Worker, then switch `eoc-online` to `site/dist`; update `deploy.yml`, CLAUDE.md and the research HANDOFF path; tag `hugo-final`, remove Hugo | Opus/Sonnet | **needs John's OK** |
 
-Open questions (also in `D:\eoc.online\claude\Questions for John.md`, "Site repo"):
+Questions (S22–S27 in `D:\eoc.online\claude\Questions for John.md`, "Site repo"). **All six answered 2026-12-18: recommendations accepted.**
 
-1. **Keep list:** Claude proposes ~20–40 legacy posts, John approves? *Recommended: yes.*
-2. **Dropped legacy URLs:** *Recommended: 301 to `/insights/` for posts with inbound links or
+1. ✅ **Keep list:** Claude proposes ~20–40 legacy posts, John approves? *Recommended: yes.*
+2. ✅ **Dropped legacy URLs:** *Recommended: 301 to `/insights/` for posts with inbound links or
    traffic, 410 Gone for the rest.*
-3. **Preview address:** *Recommended: `next.eoc.online`, a second Worker, noindex, deleted at cutover.*
+3. ✅ **Preview address:** *Recommended: `next.eoc.online`, a second Worker, noindex, deleted at cutover.*
 
 ## Phase AI: helping others through AI (added 2026-12-18, options to choose from)
 
@@ -51,11 +51,67 @@ Astro and belong in the rebuild (R5).
 | AI6 | **MCP server** on the Worker: `search_resources`, `get_briefing`, `list_groups`, so anyone can add eoc.online to Claude or another assistant | EM staff ask their own assistant and get directory answers with links | Worker script + Agents SDK; ~2 days; read-only public data only (SITE-0003 tier 1) |
 | AI7 | **"Ask eoc.online"** on the site: answers drawn only from the site's resources and posts, with citations (Cloudflare AI Search / Workers AI) | Q&A for visitors who don't use an assistant | Running cost, abuse limits, wrong answers in an EM context; last, and only if AI1/AI6 show demand |
 
-Open question for John:
+Question for John (answered 2026-12-18, recommendation accepted):
 
-4. **AI scope:** *Recommended: AI1 + AI3 in the rebuild; allow assistant/search crawlers but block
+4. ✅ **AI scope:** *Recommended: AI1 + AI3 in the rebuild; allow assistant/search crawlers but block
    training-only crawlers (AI2); AI4 and AI5 in PLAN Phase E; revisit AI6 after launch; AI7 not
    planned.*
+
+## Phase C: community curation (added 2026-12-18)
+
+John: the directory should take suggestions from a (potential) community, probably through a
+**public GitHub repository of tools and resources that we curate with others' help**: WebEOC
+boards, open data sources, pamphlets, public education materials, plus the existing resource types.
+
+| # | Step | Notes |
+|---|---|---|
+| C1 | **Public data repo** (proposed `EOCOnline/em-resources`): the resource YAML, schema, contributing guide, code of conduct, licence. The site reads it at build time (git submodule or fetch in `deploy.yml`), so the site repo stops holding the data | Data and summaries CC BY 4.0, scripts MIT. Needs a new ADR (SITE-0005) and **John's OK to create** (public) |
+| C2 | **Suggest without GitHub skills:** issue forms ("Suggest a resource", "Report a dead or wrong link", "Share a WebEOC board"); later an on-site form (Worker + Turnstile, the kit's pattern) that opens the same issue | PLAN Phase F's "suggest a resource" form becomes this |
+| C3 | **CI on every pull request:** schema check (same Zod schema as the site), duplicate URL check, link check, SITE-0003 check (no person's name, email or phone) | Contributors get feedback without waiting for John |
+| C4 | **Curation:** John plus named reviewers (CODEOWNERS); labels `needs-review`, `accepted`, `declined` with a reason; a "why" in our own words for every entry | Neutrality rules from PLAN §8 apply to contributors too |
+| C5 | **Usage signals** without cookies: count clicks through `/go/<id>` (Worker + Analytics Engine) and downloads of hosted files; show "most used this quarter" | No identity needed; nothing personal stored |
+| C6 | **Ratings, later:** 👍 reactions on a GitHub discussion per resource, or a "was this useful?" button behind Turnstile. Star ratings only once a real community exists | Ratings without a community are noise and attract gaming |
+
+**Material types, with their rules:**
+
+- **WebEOC boards:** WebEOC is a commercial product (Juvare); boards are built by agencies. Link to
+  boards agencies publish; host a board file only with its author's written permission and licence.
+- **Pamphlets and public education:** US federal works are public domain and may be hosted (R2,
+  25 MiB limit per site file); state, local and NGO materials are linked, or hosted only under an
+  open licence or with permission. Note the language(s) and reading level.
+- **Open data sources:** link to the publisher; record format, API, update frequency and licence.
+
+Open questions for John (S28–S32 in `D:\eoc.online\claude\Questions for John.md`):
+
+7. **Data repo:** create a public `EOCOnline/em-resources` (data and summaries CC BY 4.0, scripts
+   MIT) that the site reads at build time? *Recommended: yes, after R5, with ADR SITE-0005 first.
+   Creating it publishes, so it waits for John's go-ahead.*
+8. **How people suggest:** *Recommended: GitHub issue forms first; the on-site form (Worker +
+   Turnstile opening an issue) once suggestions actually arrive. John plus named reviewers approve.*
+9. **Popularity and ratings:** *Recommended: cookie-free click and download counts first, shown as
+   "most used"; 👍 reactions on GitHub later; no star ratings until there is a community.*
+10. **WebEOC boards:** *Recommended: link to boards agencies publish; host a board only with its
+    author's written permission and an open licence.*
+11. **Mailing lists:** "COLO disaster research" means the Natural Hazards Center's *Disaster
+    Research* newsletter (CU Boulder)? And the WA Basecamp list is treated as Private (resource
+    links only, no names or posts)? *Recommended: yes to both.*
+
+## Phase S: source mining for the directory (added 2026-12-18, after R2; not urgent)
+
+Deep dive through John's collected material to find resources worth sharing. Each source: measure
+size first (big searches need John's OK on time and tokens), extract candidate links and documents
+(Haiku), dedupe against the directory, classify against the schema and write a "why" (Sonnet),
+then a keep / maybe / drop review table for John. Approved entries go to the data repo (C1).
+
+| # | Source | Notes |
+|---|---|---|
+| S-1 | `D:\archives\_Disaster` | Size check first. Private archive: only public resources and our own summaries leave it |
+| S-2 | `D:\eoc.online` (incl. the `_FromK-2026-09-13` backlogs) | Research side; also feeds blog ideas |
+| S-3 | Outlook: Natural Hazards Center *Disaster Research* emails (Univ. of Colorado Boulder) | Filter by sender address and date range only, never broad Inbox searches (~130K items). John may subscribe to more lists; add each here |
+| S-4 | UNDRR PreventionWeb | Knowledge base and news; resolve tracking links for picked items only (P4) |
+| S-5 | WA State EM managers' Basecamp list | **Private:** members' names and posts never leave; extract only public resource links |
+| S-6 | John's "D" bookmarks | See the next section |
+| S-7 | More as found | e.g. FEMA EMI, NWS, state EM agency newsletters |
 
 ## Later: John's disaster bookmarks as directory seed (added 2026-12-18, not a priority)
 
@@ -63,7 +119,8 @@ Claude goes through John's personal disaster-related bookmarks (the "D" folder) 
 would help others, as candidate entries for the resources directory (PLAN Phase B, alongside the
 ~150 seed resources).
 
-- **Steps:** export the folder to a file outside the repo; dedupe; check each link (Haiku: dead,
+- **Source:** John exported the Chrome bookmark-bar "D" folder on 2026-12-18 to `D:\Projects\VOAD\state-survey\links\d-bookmarks.xlsx`. Read it there; never copy it into this repo (the VOAD repo is private). It already has 671 links with a keep/integrate/drop sort for the VOAD sites (VOAD ROADMAP 3.25, commit 68d9278): reuse that sort, adding an eoc.online column, instead of starting over.
+- **Steps:** dedupe; check each link (Haiku: dead,
   redirected, paywalled); classify the live ones against the schema (type, topics, hazards,
   roles) and write a one-line "why"; propose keep / maybe / drop in a review table for John.
   Approved entries go into `site/src/data/resources/*.yaml` with `last_checked`.
@@ -73,11 +130,9 @@ would help others, as candidate entries for the resources directory (PLAN Phase 
 - **When:** after R2 (the resource schema exists) and before PLAN Phase B seeding, so the
   bookmarks fill gaps instead of duplicating the seed list.
 
-Open question for John:
+Question for John (answered 2026-12-18, recommendation accepted):
 
-6. **Where are the bookmarks?** Which browser and folder, or an exported file? *Recommended: John
-   exports the "D" folder as an HTML bookmarks file to `D:\eoc.online\claude\bookmarks\` when this
-   starts.*
+6. ✅ **Where are the bookmarks?** Answered 2026-12-18: exported to `D:\Projects\VOAD\state-survey\links\d-bookmarks.xlsx`.
 
 Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
 in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
