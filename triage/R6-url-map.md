@@ -62,3 +62,8 @@ Recommendation: option 2 until there is another reason to add a Worker, since 30
 
 ## Checks
 Every live Hugo URL is either present in the new site or covered by a rule.
+
+## Decision (John, 2026-12-18)
+
+- Dropped posts return 404 for now (option 2). Add a 410 Worker at cutover only if Search Console keeps crawling them.
+- Data licence CC BY 4.0 confirmed.

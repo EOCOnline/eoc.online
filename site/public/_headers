@@ -1,4 +1,4 @@
-# Preview only. Remove the X-Robots-Tag line at cutover (ROADMAP R7).
+# X-Robots-Tag: noindex is added to dist/_headers by tools/build-preview.mjs (pnpm run build:preview) only.
 # Every script is a file (no inline scripts), so script-src stays 'self'.
 # Merged from the live site's static/_headers (Hugo) and the site kit's starter/public/_headers.
 # Differences from the live policy: no 'unsafe-inline' scripts, no Google Tag Manager / Google
@@ -7,7 +7,6 @@
 # style hosts are dropped because fonts are self-hosted (Fontsource).
 # frame-src keeps the embed hosts legacy posts use (YouTube, Google Maps/Docs, Octopus).
 /*
-  X-Robots-Tag: noindex, nofollow
   Strict-Transport-Security: max-age=31536000
   X-Frame-Options: SAMEORIGIN
   X-Content-Type-Options: nosniff
