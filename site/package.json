@@ -8,7 +8,8 @@
     "build": "astro build && pagefind --site dist && node tools/check-site.mjs",
     "check": "astro check",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "port": "node scripts/port-hugo.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
