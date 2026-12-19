@@ -1,6 +1,6 @@
 ---
-import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { getPublishedInsights, insightPath, formatDate } from '../lib/insights';
 import { topics, hazards, roles, slugify } from '../data/vocab';
 
@@ -11,29 +11,72 @@ const channelCount = (await getCollection('channels')).length;
 const imageFor = (img?: string) =>
   img && !img.includes('image-placeholder') && !img.includes('logo') ? '/' + img.replace(/^\/+/, '') : undefined;
 
+// Line icons, 24x24, stroke = currentColor.
+const icon = {
+  compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+  book: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 7h6"/>',
+  list: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>',
+  pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="m13.5 6.5 4 4"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+  snow: '<path d="M12 2v20M4 7l16 10M20 7 4 17"/><path d="m9 4 3 2 3-2M9 20l3-2 3 2"/>',
+  radio: '<rect x="3" y="9" width="18" height="12" rx="2"/><path d="m7 9 10-6"/><circle cx="9" cy="15" r="2.5"/><path d="M15 13h3M15 17h3"/>',
+  shelf: '<path d="M3 20h18M5 20V6h3v14M10 20V4h3v16M15.5 20l-1.5-13 3-.5 1.5 13"/>',
+  user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.5"/>',
+  alert: '<path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/>',
+  arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>',
+};
+
 const ways = [
-  { href: '/start-here/', title: 'Start here', text: 'New to the site? Find your way in by role, topic or hazard.' },
-  { href: '/resources/', title: 'Resources', text: `${resourceCount >= 25 ? resourceCount + ' vetted' : 'Vetted'} tools, guides, templates and courses, each with a note on why it is worth your time.` },
-  { href: '/directories/', title: 'Directories', text: `Alert channels, news lists and local groups${channelCount ? `: ${channelCount} entries and growing` : ''}.` },
-  { href: '/insights/', title: 'Insights', text: 'Essays and field notes on EOC practice, standards and technology.' },
+  { href: '/start-here/', title: 'Start here', icon: icon.compass, tone: 'orchid', text: 'New to the site? Find your way in by role, topic or hazard.' },
+  { href: '/resources/', title: 'Resources', icon: icon.book, tone: 'teal', text: `${resourceCount >= 25 ? resourceCount + ' vetted' : 'Vetted'} tools, guides, templates and courses, each with a note on why it is worth your time.` },
+  { href: '/directories/', title: 'Directories', icon: icon.list, tone: 'blue', text: `Alert channels, news lists and local groups${channelCount ? `: ${channelCount} entries and growing` : ''}.` },
+  { href: '/insights/', title: 'Insights', icon: icon.pen, tone: 'amber', text: 'Essays and field notes on EOC practice, standards and technology.' },
 ];
+
+const paths = [
+  { href: '/roles/pio/', kicker: 'For your role', title: 'New to the PIO desk?', icon: icon.mic, tone: 'orchid', text: 'Public information resources, alert channels and lessons from past events.' },
+  { href: '/hazards/winter-storm/', kicker: 'This season', title: 'Winter storm ready', icon: icon.snow, tone: 'blue', text: 'Sources and guides for snow, ice and the power outages that follow.' },
+  { href: '/topics/communications-and-radio/', kicker: 'When the phones fail', title: 'Radio in the EOC', icon: icon.radio, tone: 'teal', text: 'Amateur radio, auxiliary communications and backup plans.' },
+  { href: '/insights/2026/the-standards-shelf-is-dusty/', kicker: 'Series', title: 'The Standards Shelf', icon: icon.shelf, tone: 'amber', text: 'Which emergency standards still matter, and which are gathering dust.' },
+];
+
+const tones = ['orchid', 'teal', 'blue', 'amber'];
 ---
 <Base title="eoc.online" description="Insights and resources for emergency operations centers and the people who staff them.">
   <section class="hero">
-    <p class="eyebrow">For emergency managers, EOC staff and volunteers</p>
-    <h1>Practical help for the people who run emergency operations centers.</h1>
-    <p class="lede">Vetted resources, directories and field notes: what works in an EOC, gathered in one neutral place.</p>
-    <p class="actions">
-      <a class="btn btn-primary" href="/start-here/">Start here</a>
-      <a class="btn" href="/resources/">Browse resources</a>
-    </p>
+    <div class="hero-text">
+      <p class="eyebrow">For emergency managers, EOC staff and volunteers</p>
+      <h1>Practical help for the people who run <span class="hl">emergency operations centers.</span></h1>
+      <p class="lede">Vetted resources, directories and field notes: what works in an EOC, gathered in one neutral place.</p>
+      <p class="actions">
+        <a class="btn btn-primary" href="/start-here/">Start here</a>
+        <a class="btn" href="/resources/">Browse resources</a>
+      </p>
+    </div>
+    <svg class="hero-art" viewBox="0 0 420 340" aria-hidden="true">
+      <g class="spokes" stroke-width="3" stroke-linecap="round" fill="none">
+        <path d="M210 170 90 70M210 170 70 200M210 170 120 300M210 170 330 60M210 170 360 190M210 170 300 300M210 170 210 30"/>
+      </g>
+      <g class="rings" fill="none" stroke-width="2"><circle cx="210" cy="170" r="70"/><circle cx="210" cy="170" r="120" stroke-dasharray="4 8"/></g>
+      <circle class="hub" cx="210" cy="170" r="34"/>
+      <circle class="hub-core" cx="210" cy="170" r="14"/>
+      <g class="node orchid"><circle cx="90" cy="70" r="18"/></g>
+      <g class="node teal"><circle cx="70" cy="200" r="14"/></g>
+      <g class="node amber"><circle cx="120" cy="300" r="16"/></g>
+      <g class="node blue"><circle cx="330" cy="60" r="16"/></g>
+      <g class="node orchid"><circle cx="360" cy="190" r="20"/></g>
+      <g class="node teal"><circle cx="300" cy="300" r="14"/></g>
+      <g class="node amber"><circle cx="210" cy="30" r="12"/></g>
+    </svg>
   </section>
 
   <section aria-labelledby="ways">
     <h2 id="ways" class="visually-hidden">Ways in</h2>
     <ul class="cards">
       {ways.map((w) => (
-        <li class="card">
+        <li class={`card tone-${w.tone}`}>
+          <span class="icon-tile"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={w.icon} /></span>
           <h3><a href={w.href}>{w.title}</a></h3>
           <p>{w.text}</p>
         </li>
@@ -41,17 +84,32 @@ const ways = [
     </ul>
   </section>
 
-  <section class="browse" aria-labelledby="by-role">
-    <div>
-      <h2 id="by-role">By role</h2>
+  <section aria-labelledby="paths">
+    <div class="section-head"><h2 id="paths">Paths to explore</h2></div>
+    <ul class="paths">
+      {paths.map((p) => (
+        <li class={`path tone-${p.tone}`}>
+          <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={p.icon} />
+          <p class="kicker">{p.kicker}</p>
+          <h3><a href={p.href}>{p.title}</a></h3>
+          <p>{p.text}</p>
+          <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icon.arrow} /></span>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="browse" aria-label="Browse by role, topic or hazard">
+    <div class="tone-blue">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon.user} />By role</h2>
       <ul class="chips">{roles.map((r) => <li><a href={`/roles/${slugify(r)}/`}>{r}</a></li>)}</ul>
     </div>
-    <div>
-      <h2>By topic</h2>
+    <div class="tone-teal">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon.tag} />By topic</h2>
       <ul class="chips">{topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}</ul>
     </div>
-    <div>
-      <h2>By hazard</h2>
+    <div class="tone-amber">
+      <h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={icon.alert} />By hazard</h2>
       <ul class="chips">{hazards.map((h) => <li><a href={`/hazards/${slugify(h)}/`}>{h}</a></li>)}</ul>
     </div>
   </section>
@@ -62,11 +120,13 @@ const ways = [
       <a href="/insights/">All insights &rarr;</a>
     </div>
     <ul class="cards posts">
-      {posts.map((p) => {
+      {posts.map((p, i) => {
         const img = imageFor(p.data.image);
         return (
-          <li class="card">
-            {img && <img src={img} alt="" loading="lazy" decoding="async" />}
+          <li class={`card tone-${tones[i % tones.length]}`}>
+            {img
+              ? <img src={img} alt="" loading="lazy" decoding="async" />
+              : <span class="thumb" aria-hidden="true"><span>{p.data.date.getFullYear()}</span></span>}
             <p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p>
             <h3><a href={insightPath(p)}>{p.data.title}</a></h3>
             {p.data.description && <p>{p.data.description}</p>}

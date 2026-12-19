@@ -6,11 +6,11 @@ import { topics, hazards, roles, slugify } from '../../data/vocab';
   <h1>Start here</h1>
   <p class="lede">eoc.online collects practical insights and vetted resources for emergency operations centers and the people who staff them. Pick the way in that fits you.</p>
   <h2>By role</h2>
-  <ul class="chips">{roles.map((r) => <li><a href={`/roles/${slugify(r)}/`}>{r}</a></li>)}</ul>
+  <ul class="chips tone-blue">{roles.map((r) => <li><a href={`/roles/${slugify(r)}/`}>{r}</a></li>)}</ul>
   <h2>By topic</h2>
-  <ul class="chips">{topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}</ul>
+  <ul class="chips tone-teal">{topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}</ul>
   <h2>By hazard</h2>
-  <ul class="chips">{hazards.map((h) => <li><a href={`/hazards/${slugify(h)}/`}>{h}</a></li>)}</ul>
+  <ul class="chips tone-amber">{hazards.map((h) => <li><a href={`/hazards/${slugify(h)}/`}>{h}</a></li>)}</ul>
   <h2>Or</h2>
   <ul>
     <li><a href="/resources/">Browse all resources</a></li>
