@@ -57,6 +57,28 @@ Open question for John:
    training-only crawlers (AI2); AI4 and AI5 in PLAN Phase E; revisit AI6 after launch; AI7 not
    planned.*
 
+## Later: John's disaster bookmarks as directory seed (added 2026-12-18, not a priority)
+
+Claude goes through John's personal disaster-related bookmarks (the "D" folder) and judges which
+would help others, as candidate entries for the resources directory (PLAN Phase B, alongside the
+~150 seed resources).
+
+- **Steps:** export the folder to a file outside the repo; dedupe; check each link (Haiku: dead,
+  redirected, paywalled); classify the live ones against the schema (type, topics, hazards,
+  roles) and write a one-line "why"; propose keep / maybe / drop in a review table for John.
+  Approved entries go into `site/src/data/resources/*.yaml` with `last_checked`.
+- **Rules:** the bookmark export itself stays private and out of git (it shows John's browsing);
+  only public resource URLs and our own summaries reach the site. Organizations, not people
+  (SITE-0003). No SteadyEOC products unless marked (PLAN §8).
+- **When:** after R2 (the resource schema exists) and before PLAN Phase B seeding, so the
+  bookmarks fill gaps instead of duplicating the seed list.
+
+Open question for John:
+
+6. **Where are the bookmarks?** Which browser and folder, or an exported file? *Recommended: John
+   exports the "D" folder as an HTML bookmarks file to `D:\eoc.online\claude\bookmarks\` when this
+   starts.*
+
 Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
 in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
 
