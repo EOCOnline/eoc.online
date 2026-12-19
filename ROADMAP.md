@@ -96,6 +96,27 @@ Questions S28–S32 (`D:\eoc.online\claude\Questions for John.md`). **All five a
     Research* newsletter (CU Boulder)? And the WA Basecamp list is treated as Private (resource
     links only, no names or posts)? *Recommended: yes to both.*
 
+## Phase Q: filtering the flood of new software and data (added 2026-12-18)
+
+AI tools (Claude among them) are about to produce a huge amount of EM software and data, much of
+it unreviewed. eoc.online can be where practitioners find out what's worth using: filter and review
+the best, in the open, with the community (Phase C).
+
+- **Review template** for software and datasets, published with each review: what it does and for
+  which user story; does it work offline and on a weak connection; who maintains it and how
+  recently; licence and cost; where its data comes from and how current; security and privacy (does
+  it send incident data anywhere); accessibility; how it was built (AI-generated code is fine, but
+  is it tested?); alternatives.
+- **Levels:** listed (meets the schema) → checked (someone ran it) → reviewed (full template) →
+  recommended for a user story. Show the level and date on every entry.
+- **Who reviews:** John, the community reviewers, undergraduate projects (Phase S); reviews go
+  through the same pull-request checks (C3/C4).
+- **Ties in:** the Fit Review blog series ("Nobody priced this for you", B8), the AI tools entries
+  (AI5) and the user stories. Neutrality: SteadyEOC products only with the stake disclosed and
+  alternatives beside them (PLAN §8).
+- **Datasets:** same template plus format, update frequency, licence and a sample check; prefer
+  sources with an API.
+
 ## Phase S: source mining for the directory (added 2026-12-18, after R2; not urgent)
 
 Deep dive through John's collected material to find resources worth sharing. Each source: measure
