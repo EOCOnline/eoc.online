@@ -101,11 +101,7 @@ function portImage(src, mdFile) {
 }
 
 // ---------- shortcodes ----------
-// Hugo shortcodes that became Astro components. A page using one is written as .mdx with an import.
-const tableComponents = { 'local-groups-table': 'LocalGroupsTable', 'channels-table': 'ChannelsTable' };
-let usedComponents = new Set();
 function convertBody(body, mdFile) {
-  usedComponents = new Set();
   const known = new Set(['local-groups-table', 'channels-table', 'notice', 'accordion', 'tabs', 'tab', 'figure', 'image', 'youtube', 'video', 'button', 'toc']);
   const attr = (s, name) => (new RegExp(`${name}\\s*=\\s*"([^"]*)"`).exec(s) ?? [])[1];
   const img = (s) => {
@@ -120,7 +116,6 @@ function convertBody(body, mdFile) {
     const m = /^\/?\s*([A-Za-z0-9_-]+)\s*([\s\S]*)$/.exec(inner);
     if (!m) return all;
     const [, name, args] = m;
-    if (tableComponents[name]) { inc(converted, name); usedComponents.add(tableComponents[name]); return `\n\n<${tableComponents[name]} />\n\n`; }
     if (!known.has(name)) { inc(shortcodes, name); return `<!-- unconverted shortcode: ${name} -->`; }
     if (!closing) note(name);
     switch (name) {
@@ -152,13 +147,6 @@ function parse(file) {
   return { fm: YAML.parse(m[1]) ?? {}, body: m[2] };
 }
 function write(dest, fm, body, collection, source) {
-  if (usedComponents.size) {
-    const stale = dest;
-    dest = dest.replace(/\.md$/, '.mdx');
-    const rc = path.relative(path.dirname(dest), path.join(siteDir, 'src', 'components')).replaceAll('\\', '/');
-    body = [...usedComponents].map((c) => `import ${c} from '${rc}/${c}.astro';`).join('\n') + '\n\n' + body;
-    if (fs.existsSync(stale) && /^ported: true$/m.test(fs.readFileSync(stale, 'utf8').split(/^---$/m)[1] ?? '')) fs.rmSync(stale);
-  }
   const text = `---\n${YAML.stringify(fm, { lineWidth: 0 })}---\n\n${body.trim()}\n`;
   if (fs.existsSync(dest)) {
     const cur = fs.readFileSync(dest, 'utf8');

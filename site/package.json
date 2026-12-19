@@ -12,7 +12,6 @@
     "port": "node scripts/port-hugo.mjs"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.2.0",
     "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/heebo": "^5.3.1",
