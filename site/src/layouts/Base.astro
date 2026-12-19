@@ -4,8 +4,8 @@ import '@fontsource-variable/signika';
 import '../styles/global.css';
 import SiteCredit from '../components/SiteCredit.astro';
 
-interface Props { title: string; description?: string; image?: string; type?: 'website' | 'article' }
-const { title, description = 'Insights and resources for emergency operations centers and the people who staff them.', image = '/images/og-default.png', type = 'website' } = Astro.props;
+interface Props { title: string; description?: string; image?: string; type?: 'website' | 'article'; noindex?: boolean }
+const { title, description = 'Insights and resources for emergency operations centers and the people who staff them.', image = '/images/og-default.png', type = 'website', noindex = false } = Astro.props;
 
 const siteName = 'eoc.online';
 const fullTitle = Astro.url.pathname === '/' ? `${siteName} - Insights & Resources for EOCs` : `${title} | ${siteName}`;
@@ -46,6 +46,7 @@ const year = new Date().getFullYear();
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <slot name="head" />
   </head>
   <body>

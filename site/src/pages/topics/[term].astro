@@ -1,0 +1,21 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topics, slugify } from '../../data/vocab';
+import { getPublishedInsights, insightPath, formatDate } from '../../lib/insights';
+
+export function getStaticPaths() {
+  return topics.map((term) => ({ params: { term: slugify(term) }, props: { term } }));
+}
+const { term } = Astro.props;
+const posts = (await getPublishedInsights()).filter((p) => (p.data.topics as readonly string[]).includes(term));
+const resources = (await getCollection('resources')).filter((r) => (r.data.topics as readonly string[]).includes(term));
+---
+<Base title={term} description={`Insights and resources tagged "${term}".`}>
+  <h1>{term}</h1>
+  <p class="lede">topic page: {resources.length} resources, {posts.length} insights.</p>
+  <h2>Resources</h2>
+  {resources.length ? <ul>{resources.map((r) => <li><a href={r.data.url}>{r.data.name}</a> ({r.data.publisher})</li>)}</ul> : <p>None yet.</p>}
+  <h2>Insights</h2>
+  {posts.length ? <ul class="post-list">{posts.map((p) => <li><h3><a href={insightPath(p)}>{p.data.title}</a></h3><p class="meta"><time datetime={p.data.date.toISOString()}>{formatDate(p.data.date)}</time></p></li>)}</ul> : <p>None yet.</p>}
+</Base>

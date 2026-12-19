@@ -11,7 +11,7 @@ export default defineConfig({
   compressHTML: true,
   integrations: [
     sitemap({
-      filter: (page) => !new URL(page).pathname.startsWith('/404'),
+      filter: (page) => !['/404', '/about/ai/', '/search/'].some((p) => new URL(page).pathname.startsWith(p)),
     }),
   ],
   vite: {

@@ -1,4 +1,15 @@
 ---
-import Placeholder from '../../components/Placeholder.astro';
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { formatDate } from '../../lib/insights';
+const issues = (await getCollection('briefing')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
-<Placeholder title="Briefing" />
+<Base title="Briefing" description="Short picks of recent items worth an emergency manager's time.">
+  <h1>Briefing</h1>
+  <p class="lede">Short picks of recent items worth an emergency manager's time. The first real issue is still to come.</p>
+  <ul class="post-list">
+    {issues.map((i) => (
+      <li><h2>{i.data.title}</h2><p class="meta"><time datetime={i.data.date.toISOString()}>{formatDate(i.data.date)}</time></p></li>
+    ))}
+  </ul>
+</Base>

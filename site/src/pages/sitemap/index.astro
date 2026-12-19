@@ -1,0 +1,26 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { topics, hazards, roles, slugify } from '../../data/vocab';
+import { getPublishedInsights, insightPath } from '../../lib/insights';
+const posts = await getPublishedInsights();
+const pages = (await getCollection('pages', ({ data }) => !data.draft)).sort((a, b) => a.id.localeCompare(b.id));
+const years = [...new Set(posts.map((p) => p.id.split('/')[0]))];
+---
+<Base title="Site map" description="Every page on eoc.online.">
+  <h1>Site map</h1>
+  <ul>
+    <li><a href="/start-here/">Start here</a></li><li><a href="/briefing/">Briefing</a></li><li><a href="/resources/">Resources</a></li>
+    <li><a href="/directories/">Directories</a></li><li><a href="/guides/">Guides</a></li><li><a href="/insights/">Insights</a></li>
+    <li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy-policy/">Privacy</a></li>
+  </ul>
+  <h2>Pages</h2>
+  <ul>{pages.map((p) => <li><a href={`/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+  <h2>Topics</h2><ul>{topics.map((t) => <li><a href={`/topics/${slugify(t)}/`}>{t}</a></li>)}</ul>
+  <h2>Hazards</h2><ul>{hazards.map((t) => <li><a href={`/hazards/${slugify(t)}/`}>{t}</a></li>)}</ul>
+  <h2>Roles</h2><ul>{roles.map((t) => <li><a href={`/roles/${slugify(t)}/`}>{t}</a></li>)}</ul>
+  <h2>Insights</h2>
+  {years.map((y) => (
+    <details><summary>{y}</summary><ul>{posts.filter((p) => p.id.startsWith(y + '/')).map((p) => <li><a href={insightPath(p)}>{p.data.title}</a></li>)}</ul></details>
+  ))}
+</Base>
