@@ -9,7 +9,8 @@
     "check": "astro check",
     "preview": "astro preview",
     "astro": "astro",
-    "port": "node scripts/port-hugo.mjs"
+    "port": "node scripts/port-hugo.mjs",
+    "redirects": "node scripts/build-redirects.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
