@@ -35,6 +35,28 @@ Open questions (also in `D:\eoc.online\claude\Questions for John.md`, "Site repo
    traffic, 410 Gone for the rest.*
 3. **Preview address:** *Recommended: `next.eoc.online`, a second Worker, noindex, deleted at cutover.*
 
+## Phase AI: helping others through AI (added 2026-12-18, options to choose from)
+
+Two ways the site can help: **be a good source for the AI tools people already use**, and
+**publish guidance on using AI in emergency management**. Ordered by cost; AI1–AI3 are cheap in
+Astro and belong in the rebuild (R5).
+
+| # | Option | What it gives people | Cost and risk |
+|---|---|---|---|
+| AI1 | **Machine-readable site:** `/llms.txt` (a map for AI assistants), a Markdown copy of each page, `resources.json` / `channels.json` with a licence line, schema.org `Dataset` on the directory | Claude, ChatGPT, Perplexity can read and cite the directory accurately | Static files from the same collections; ~½ day. **Recommended in R5** |
+| AI2 | **Crawler policy:** allow assistant and search crawlers (so answers cite eoc.online); decide on training crawlers (Cloudflare AI Crawl Control) | Visibility in AI answers | A `robots.txt` choice; John decides (see Q4) |
+| AI3 | **AI use and corrections page:** how AI helps here (briefing picks, P5), that John reviews everything, how to report an error | Trust; matches the neutrality rule | One page in About. **Recommended in R5** |
+| AI4 | **Guides on AI for EOCs** (PLAN Phase E): prompt job aids by role (sitrep drafting, PIO messages, plain-language and translation with review), a local AI-use policy template, what never goes into a public chatbot (PII, sensitive incident data), known failure modes | The most direct help to small EOCs | 1 day per guide; needs practitioner review |
+| AI5 | **AI tools in the directory:** curated entries (type `tool`, topic "data and technology") with a "why" and a caveat each | Saves people evaluating tools alone | Upkeep like any resource; no SteadyEOC products unless marked (PLAN §8) |
+| AI6 | **MCP server** on the Worker: `search_resources`, `get_briefing`, `list_groups`, so anyone can add eoc.online to Claude or another assistant | EM staff ask their own assistant and get directory answers with links | Worker script + Agents SDK; ~2 days; read-only public data only (SITE-0003 tier 1) |
+| AI7 | **"Ask eoc.online"** on the site: answers drawn only from the site's resources and posts, with citations (Cloudflare AI Search / Workers AI) | Q&A for visitors who don't use an assistant | Running cost, abuse limits, wrong answers in an EM context; last, and only if AI1/AI6 show demand |
+
+Open question for John:
+
+4. **AI scope:** *Recommended: AI1 + AI3 in the rebuild; allow assistant/search crawlers but block
+   training-only crawlers (AI2); AI4 and AI5 in PLAN Phase E; revisit AI6 after launch; AI7 not
+   planned.*
+
 Decisions behind this plan: [`decisions/`](decisions/README.md). Open questions for John are
 in `D:\eoc.online\claude\Questions for John.md`, section "Site repo" (S1 onward).
 

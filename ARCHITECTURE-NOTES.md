@@ -9,6 +9,14 @@ happened, what we chose, and the evidence. Numbers carry their date; re-measure 
 Rules: the repo is public, so nothing here that isn't fit to publish. No people's names or
 contacts (SITE-0003), no SteadyEOC product plans. Status: `candidate` → `drafted` → `used: <post>`.
 
+## E10. Writing for two readers: people and their assistants (2026-12-18) · candidate
+
+More of the site's audience will meet it through an AI assistant than through a browser. Options
+ranked by cost (ROADMAP Phase AI): machine-readable copies and `llms.txt` from the same content
+collections, a crawler policy that separates citation from training, an MCP server over public
+data, and only last an on-site chatbot. Angle: the cheapest AI feature is clean, structured data;
+a chatbot in an emergency context carries the most risk for the least gain.
+
 ## E9. A strangler build in a subfolder, not a branch (2026-12-18) · candidate
 
 The new site is built in `site/` beside the live Hugo site, on `main`. A branch would have meant
