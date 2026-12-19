@@ -1,18 +1,32 @@
-// eoc-online-next: preview of the Astro rebuild, served at https://next.eoc.online.
-// At cutover the route changes to eoc.online and the noindex header is removed
-// (deploy with `pnpm run build`, not `build:preview`).
-// Static assets only (no Worker script). _headers and _redirects in dist/ are read by Workers.
+// eoc.online: the Astro site, served by Worker `eoc-online` at https://eoc.online (since 2026-12-19
+// cutover; the Hugo build at the repo root was retired). Static assets only (no Worker script).
+// _headers and _redirects in dist/ are read by Workers. No CI: deploy by hand.
+//   Production: `pnpm run build` in site/, then `pnpm run deploy` from the repo root.
+//   Preview:    `pnpm run build:preview` in site/ (adds noindex), then `pnpm run deploy:next`
+//               (env "preview": Worker eoc-online-next at https://next.eoc.online).
+// Roll back production: `pnpm exec wrangler rollback --config site/wrangler.jsonc`.
 {
   "$schema": "../node_modules/wrangler/config-schema.json",
-  "name": "eoc-online-next",
+  "name": "eoc-online",
   "compatibility_date": "2026-12-18",
   "assets": {
     "directory": "./dist",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },
-  "routes": [{ "pattern": "next.eoc.online", "custom_domain": true }],
+  "routes": [{ "pattern": "eoc.online", "custom_domain": true }],
+  // www.eoc.online is a proxied placeholder A record plus a zone redirect rule to the apex;
+  // it isn't part of this Worker.
   "workers_dev": false,
   "preview_urls": false,
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  "env": {
+    "preview": {
+      "name": "eoc-online-next",
+      "routes": [{ "pattern": "next.eoc.online", "custom_domain": true }],
+      "workers_dev": false,
+      "preview_urls": false,
+      "observability": { "enabled": true }
+    }
+  }
 }

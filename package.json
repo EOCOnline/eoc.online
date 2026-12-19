@@ -13,7 +13,8 @@
     "project-setup": "node ./scripts/projectSetup.js",
     "theme-setup": "node ./scripts/themeSetup.js",
     "update-theme": "node ./scripts/themeUpdate.js",
-    "deploy:next": "wrangler deploy --config site/wrangler.jsonc",
+    "deploy": "wrangler deploy --config site/wrangler.jsonc",
+    "deploy:next": "wrangler deploy --config site/wrangler.jsonc --env preview",
     "postinstall": "node ./scripts/fixNodeBinShims.js",
     "format": "prettier -w ."
   },

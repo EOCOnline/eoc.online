@@ -17,12 +17,8 @@ jobs:
         with:
           fetch-depth: 0 # full history for enableGitInfo (sitemap lastmod)
 
-      - name: Setup Hugo
-        uses: peaceiris/actions-hugo@v3
-        with:
-          hugo-version: latest
-          extended: true
-
+      # Since the 2026-12-19 cutover this builds the Astro site in site/ (SITE-0004).
+      # The Hugo build at the repo root is retired and no longer deployed.
       - name: Setup pnpm
         uses: pnpm/action-setup@v6
 
@@ -31,17 +27,21 @@ jobs:
         with:
           node-version: "26"
           cache: pnpm
+          cache-dependency-path: |
+            pnpm-lock.yaml
+            site/pnpm-lock.yaml
 
+      # Root install only provides wrangler; the site has its own lockfile.
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm --dir site install --frozen-lockfile
 
+      # Production build: no noindex (that's build:preview, for next.eoc.online only).
       - name: Build
-        run: pnpm build
+        run: pnpm --dir site run build
 
-      - name: Remove large files from output
-        run: find public -type f -size +25M -delete
-
-      # Worker with static assets; settings in wrangler.jsonc (SITE-0001).
+      # Worker `eoc-online` with static assets; settings in site/wrangler.jsonc (SITE-0001, SITE-0004).
       # The token needs Account > Workers Scripts: Edit, and Zone > Workers Routes: Edit
       # (plus DNS: Edit) on eoc.online for the custom domain.
       - name: Deploy to Cloudflare Workers
@@ -50,4 +50,4 @@ jobs:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           packageManager: pnpm
-          command: deploy
+          command: deploy --config site/wrangler.jsonc

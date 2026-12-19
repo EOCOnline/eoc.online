@@ -1,23 +1,28 @@
 ---
-title: eoc.online
-description: eoc.online™ provides free tools for Emergency Operations Centers (EOCs) and local ACS/ARES/CERT/MRC/Neighborhood/Citizen Corps groups. For more information check out https://eoc.online.
+title: About eoc.online
+description: eoc.online gathers insights and vetted resources for the people who staff and support emergency operations centers, from small volunteer EOCs to county and state centers.
 draft: false
 legacyUrl: /about/
 ported: true
 ---
 
-**eoc.online™ provides free tools for Emergency Operations Centers (EOCs) and local ACS/ARES/CERT/MRC/Neighborhood/Citizen Corps groups.**
+**eoc.online is practical help for the people who run emergency operations centers:** emergency managers, EOC staff, and the ARES, ACS, CERT, MRC and neighborhood volunteers who support them.
 
-### About
+## What you'll find here
 
-EOC.Online's goal is to provide insights & resources for your emergency operations center. Whether yours is small or large, private or public, we aim to offer a flexible, extensible, secure set of options that can be customized for your Emergency Operations Center's needs. Our software is based on free, open source, robust code that runs on a laptop, a server farm, or in the cloud. Transform your EOC operations from chaotic to focused!
+- **Insights:** essays and field notes on EOC practice, standards and technology, written from the seat of someone who has worked the room.
+- **Resources:** tools, guides, templates and courses, each with a short note on why it's worth your time.
+- **Directories:** alert channels, news lists and local groups you can follow or join.
+- **Ways in by role, topic and hazard,** so a new PIO, a planning chief or a volunteer radio operator can each find what fits their job.
 
-eoc.online was created by John Cornelison of Vashon, Washington, but the goal is to expand the number of contributors and thus ensure we provide current information on a range of relevant topics.
+Whether your EOC is a folding-table room in a fire station or a county center with a full staff, the aim is the same: less scrambling, more focus when it counts.
 
-John served as Deputy Manager for the Vashon EOC for nearly a decade and has volunteered with them as Planning Section Chief and in other roles for nearly 20 years, working closely with Vashon Island Fire & Rescue, King County Office of Emergency management and even the Washington State Office of Emergency Management and FEMA during that time. Founding President of VashonBePrepared during its initial five years, John then served on the board, often as an officer, for another decade after that. He also is a software architect with a background in Healthcare IT.
+## Who's behind it
 
-### Open Source, Standards Based Insights and Resources for Emergency Operations Centers
+eoc.online was started by John Cornelison of Vashon, Washington. The goal is to grow it beyond one person, so it can keep current across the many topics an EOC has to cover.
 
-We initially started working on open source, free websites to serve as a template for your community's Emergency Operations Center's use, and that's still an eventual plan. The goal remains to provide sophisticated tools that simplify your staff and volunteers effort during disasters. Easy navigation and workflows mirror ICS & NIMS guidance for typical EOCs. Each community is encouraged to customize their own software and public outreach to match local risks, special populations, and other circumstances.
+John served as Deputy Manager of the Vashon EOC for nearly a decade, and has volunteered there as Planning Section Chief and in other roles for nearly 20 years, working closely with Vashon Island Fire & Rescue, King County Office of Emergency Management, Washington State Emergency Management and FEMA. He was the founding president of VashonBePrepared for its first five years, then served on its board, often as an officer, for another decade. He is also a software architect with a background in healthcare IT.
 
-<i class="p-2 fa fa-quote-left fa-3x fa-pull-left"></i><div class ="fa-2x bg-slate-200">eoc.online provides flexible, free, tools & insights for creating your own Emergency Operations Center software tool set.</div>
+## Get involved
+
+Know a resource that belongs here, or spot something out of date? Practitioners' suggestions and corrections are what keep a site like this useful, and contributors are welcome.

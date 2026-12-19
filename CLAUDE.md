@@ -1,6 +1,16 @@
-# eoc.online website (Hugo)
+# eoc.online website
 
-This repo builds and publishes https://eoc.online. Stack: Hugo with the Hugoplate theme,
+**Since 2026-12-19 https://eoc.online is the Astro site in `site/`** (SITE-0004), served by
+Worker `eoc-online` from `site/wrangler.jsonc`. `.github/workflows/deploy.yml` builds `site/`
+(`pnpm --dir site run build`) and deploys it on every push to `main`. By hand: `pnpm run build`
+in `site/`, then `pnpm run deploy` at the root. Preview (noindex) at https://next.eoc.online:
+`pnpm run build:preview` in `site/`, then `pnpm run deploy:next`. Use `pnpm exec wrangler`,
+not `npx wrangler`. Astro posts go in `site/src/content/insights/<YEAR>/`.
+
+**Everything below describes the retired Hugo build at the repo root** (no longer deployed;
+root `wrangler.jsonc` has no route). The posting rules still apply, with Astro paths.
+
+Stack (retired): Hugo with the Hugoplate theme,
 Tailwind 4, pnpm, and a Cloudflare **Worker with static assets** (`wrangler.jsonc`; moved from
 Pages 2026-12-14, SITE-0001). `.github/workflows/deploy.yml` builds and runs `wrangler deploy` on every
 push to `main`. Headers and redirects: `static/_headers`, `static/_redirects`; files wrangler
