@@ -54,9 +54,10 @@ staffing an EOC. MRSC and UNC do this well for one state each; eoc.online can do
 1. **A curated resource directory** for local EOCs: a few hundred outside resources, each with
    a one-line "why use it", type, topics, hazards, roles, cost, and a last-checked date. Highest
    value, steady effort, and it makes the site useful on the first visit.
-2. **A weekly briefing**: 5–10 items picked from PreventionWeb, FEMA, the Federal Register, WA EMD,
+2. **A briefing**: 5–10 items picked from PreventionWeb, FEMA, the Federal Register, WA EMD,
    NACCHO and others, each with one plain sentence on why it matters to a local EOC. Saves readers
-   hours, gives the email list a reason to exist, and brings people back every week.
+   hours. Published on the site with an RSS feed, usually weekly, but with **no promised schedule
+   and no email list** (John, 2026-12-18), so it can pause without letting subscribers down.
 3. **The two directories already built** (preparedness channels, local disaster groups):
    publish them (they are `draft: true` now).
 4. **Accessibility help for EM public communications.** The DOJ's ADA Title II web rule requires
@@ -79,7 +80,7 @@ directory).
 | Menu | Contents |
 |---|---|
 | **Start here** | What eoc.online is; paths for "new to EM", "EOC staff", "volunteer and VOAD", "EM director" |
-| **Briefing** | This week's picks; past weeks; RSS; email sign-up |
+| **Briefing** | Latest picks; past issues; RSS feed |
 | **Resources** | The directory, browsable by topic, hazard, role and type, with one search box and filters |
 | **Directories** | Preparedness channels; local disaster groups; later: state EM agencies, free training |
 | **Guides** | Our own job aids, templates, the accessibility guide |
@@ -136,7 +137,7 @@ Phase 4) flags dead URLs; a resource not checked for 12 months shows "not recent
 - Add a human-readable `/sitemap/` page (the site map as a page, grouped as above). Readers of
   small EM sites still use one, and it helps screen-reader users.
 
-## 5. The weekly briefing, automated
+## 5. The briefing, automated
 
 ### Sources
 
@@ -176,8 +177,10 @@ Steps:
    reaches the site without a person approving it.
 5. **Publish:** the picks become `data/briefing/2027-W02.yaml`; Hugo renders `/briefing/`,
    a page per week, and an RSS feed. The deploy is the usual push.
-6. **Send (later):** the same week's picks go to the email list ("Join EMail List" already in the
-   header) as a short digest.
+6. **No email list.** The header's "Join eMail List" button only opens the contact form; replace it
+   with "Follow (RSS)" in Phase A. Readers who want email can point their own RSS-to-email
+   service at the feed. Each issue is dated and titled by date ("Briefing, 12 January 2027"), not
+   numbered, so a gap of a few weeks doesn't look broken.
 
 **Copyright:** link to the original and write our own one-line note; don't copy PreventionWeb's
 summaries or images. Credit the source by name ("via PreventionWeb").
@@ -204,13 +207,13 @@ Sizes are working time. Phases A and B can run alongside ROADMAP Phases 2–3.
 |---|---|---|---|
 | **A. Foundations** (Jan 2027) | Vocabulary (topics, hazards, roles) agreed; old-term mapping script and 301s; nav restructure; Start here page; `/sitemap/` page; skip link, alt text, calendar fixes | 2–3 days | P1, P2 |
 | **B. Directory v1** (Jan–Feb) | Resource schema; `resources-table` shortcode with accessible filters; content-adapter landing pages; seed **~150 resources** (FEMA/NDEMU, Ready.gov, PreventionWeb, NWS, USGS, NACCHO, Natural Hazards Center, IAEM, NEMA, state EM agencies, MRSC, UNC, CERT, VOAD, amateur radio); publish the channels and local-groups directories | 4–6 days, then ~1 h/week upkeep | P3 |
-| **C. Briefing v1** (Feb) | EM-NewsFeed into git (private); daily capture script; parser fixes; practitioner beat calibrated; pick workflow; `/briefing/` + RSS; first 4 weeks published | 3–4 days, then ~30 min/week to pick | P4, P5 |
+| **C. Briefing v1** (Feb) | EM-NewsFeed into git (private); daily capture script; parser fixes; practitioner beat calibrated; pick workflow; `/briefing/` + RSS; first 4 issues published | 3–4 days, then ~10–30 min per issue | — |
 | **D. Home page and positioning** (Feb–Mar) | Home rebuilt around Start here, this week's briefing and the directory; Insights moves down; ROADMAP 3.1 | 1–2 days | SteadyEOC Q-B-01 |
 | **E. Guides** (Mar–Apr) | Accessibility guide for EM public web content (ADA Title II); refresh the 2024 job aids; series landing pages | 1 day/guide | — |
-| **F. Reach** (Apr onward) | Weekly email digest; directory "suggest a resource" form; corrections workflow; ReliefWeb API; partner with MRSC/WA EMD/VOADs for review | ongoing | P6 |
+| **F. Reach** (Apr onward) | Directory "suggest a resource" form; corrections workflow; ReliefWeb API; partner with MRSC/WA EMD/VOADs for review | ongoing | — |
 
 **Measure it:** Cloudflare Web Analytics only (no cookies). Watch visits to Start here,
-resources and briefing pages, briefing RSS subscribers, email sign-ups, and correction requests
+resources and briefing pages, RSS feed requests, and correction requests
 (a sign people use the directories). Review every quarter.
 
 ## 8. Risks
@@ -224,20 +227,13 @@ resources and briefing pages, briefing RSS subscribers, email sign-ups, and corr
 - **Email scale.** The capture script filters by sender address and date only; it never searches the
   ~130K-item Inbox broadly.
 
-## Open questions
+## Decisions (John, 2026-12-18)
 
-1. **P1 Audience.** Primary audience = people who staff and support local EOCs (EM staff,
-   EOC section volunteers, VOAD/CERT leads), not the general public? *Recommended: yes.*
-2. **P2 Vocabulary.** Replace the four taxonomies with topics + hazards + roles + tags as in §4?
-   *Recommended: yes; legacy posts keep their old tags, mapped once.*
-3. **P3 Directory scope.** US-first with selected international resources (UK, NZ, Japan
-   practice), or US only? *Recommended: US-first, international where it's the best of its kind.*
-4. **P4 Tracking links.** PreventionWeb's emails only carry Mailchimp click-tracking links. Resolving
-   each to the real article URL "clicks" it on John's subscription (harmless, but UNDRR sees clicks).
-   OK to resolve them automatically? *Recommended: yes, for picked items only (5–10 a week).*
-5. **P5 Who picks.** John picks the weekly items, or a Claude session proposes picks + notes for
-   John to approve? *Recommended: Claude proposes, John approves (about 10 minutes a week).*
-6. **P6 Email list.** Use the existing "Join EMail List" for the weekly digest? Which service is
-   behind it? *Recommended: yes; confirm the service first.*
-7. **P7 EM-NewsFeed's home** (existing question S8): keep it in `_EOC.online` now that it feeds
-   eoc.online directly? *Recommended: yes, in a private repo.*
+All recommendations accepted, except the email list:
+
+- **P1** Audience: people who staff and support local EOCs. **P2** Topics + hazards + roles + tags.
+  **P3** US-first plus the best international resources. **P4** Resolve tracking links for picked
+  items only. **P5** Claude proposes picks and notes, John approves. **P7** EM-NewsFeed stays in
+  `_EOC.online`, private repo.
+- **P6** **No email list.** The briefing lives on the site with an RSS feed and no promised
+  schedule, so it can go quiet and resume without obligations to subscribers.
