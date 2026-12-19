@@ -2,7 +2,7 @@
 title: "eoc.online, Rebuilt: A Starting Point, Not a Blog"
 meta_title: "eoc.online, rebuilt — a practitioner-first starting point for local EOCs"
 description: "eoc.online has a new design and a new focus: a short, checked guide to the resources, directories and field notes that help people run small and mid-sized emergency operations centers."
-date: 2027-01-02T09:00:00-08:00
+date: 2026-12-21T09:00:00-08:00
 draft: true
 authors: John Cornelison
 categories:

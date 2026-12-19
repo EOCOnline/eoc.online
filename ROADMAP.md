@@ -23,11 +23,12 @@ the `wrangler.jsonc` comments that say "since 2026-12-19" describe what happens 
 |---|---|---|
 | X1 | John looks over https://next.eoc.online (including the rewritten About page) and says go (R7) | John |
 | X2 | `pnpm --dir site run build` locally; it must pass `check-site`. Run the R6 visual and axe check of each page type on the preview if there's no record of it | Sonnet |
-| X3 | Launch post `site/src/content/insights/2027/eoc-online-rebuilt.md`: check its counts and the ADA Title II dates, remove the DRAFT comment, set `date` to the cutover day and `draft: false`, commit (John approves the text) | Sonnet, John |
+| X3 | Launch post `site/src/content/insights/2026/eoc-online-rebuilt.md`: check its counts and the ADA Title II dates, remove the DRAFT comment, set `date` to the cutover day (now 2026-12-21) and `draft: false`, commit. John OK’d it going live at cutover | Sonnet, John |
 | X4 | `git tag hugo-final e45de30` (last commit before the cutover) and push the tag (a tag push doesn't deploy) | Sonnet |
 | X5 | `git push` (its own command), then watch `gh run list` / `gh run watch` | Sonnet |
 | X6 | Check the live site: home, `/start-here/`, an old post URL, `/search/`, `/insights/` RSS, `/sitemap.xml` → 301 to `sitemap-index.xml`, a 410/301 from `_redirects`, `www` → apex, `robots.txt` allows crawling, **no** `X-Robots-Tag`. If broken: `pnpm exec wrangler rollback --config site/wrangler.jsonc` | Sonnet |
 | X7 | Search Console: submit `https://eoc.online/sitemap-index.xml`. LinkedIn post for the launch; publishing-log row; mark the research stub; CHANGELOG entry | John, Sonnet |
+| X7a | **Tue 2026-12-22:** Standards Part 2 (`insights/2026/cap-won-now-what.md`, `draft: false`, dated 09:00 PT). No scheduled build: after 09:00, redeploy (push, or re-run the deploy workflow), check it is live, then LinkedIn and the logs. One post every two weeks after that | Sonnet, John |
 | X8 | A few quiet days later: delete Worker `eoc-online-next` and the old Pages project `eoc-online`; drop Pages: Edit from the "eoc-online GitHub deploy" token. **Deletions need John's OK** | Sonnet |
 | X9 | Remove the Hugo build from the repo root (`content/`, `themes/`, `layouts/`, `assets/`, `static/`, `config`, Hugo scripts, root `wrangler.jsonc`, `hugo*`, `go.*`), keeping wrangler and `pnpm-lock.yaml` at the root for CI. Retire `port` and `redirects` scripts (they read Hugo files; keep `site/public/_redirects`). Rewrite `CLAUDE.md`, `readme.md`, the research HANDOFF paths | Sonnet |
 | X10 | Re-check on howsmy.site; then Search Console 404s after a week or two | Sonnet |
