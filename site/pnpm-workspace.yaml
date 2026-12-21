@@ -1,5 +1,8 @@
-# This folder is its own pnpm project, not part of the Hugo project at the repo root.
+# This folder is its own pnpm project, separate from the repo root (wrangler only).
 allowBuilds:
   '@parcel/watcher': true
   esbuild: true
   sharp: true
+
+overrides:
+  css-what: ^8.1.0

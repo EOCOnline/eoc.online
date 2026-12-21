@@ -12,6 +12,7 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-21: Security: the 3 moderate Dependabot alerts (`css-what` via astro > svgo) cleared by a pnpm override to `^8.1.0` in `site/pnpm-workspace.yaml`; `pnpm audit` clean, build passes. Drop the override once svgo requires css-what 8.1+.
 - 2026-12-21: howsmy.site on the Astro site: A, 97. Added Organization JSON-LD (Base layout) and `/.well-known/security.txt` (expires 2027-12-21; renew by then).
 - 2026-12-21: Cutover cleanup (X8, X9): Worker `eoc-online-next` and the Pages project deleted; Hugo tree (content, themes, layouts, assets, static, config, scripts, Hugo files) and the `port`/`redirects` scripts removed from the repo (history tagged `hugo-final`); root `package.json` trimmed to wrangler and prettier; CLAUDE.md rewritten for Astro.
 - 2026-12-19: Resources directory: 12 more entries (FEMA EOC guides, toolkit, forms, officials and continuity material; Oregon, California and British Columbia examples). Official sources only, links checked.
