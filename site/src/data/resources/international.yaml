@@ -1,0 +1,25 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: undrr-sendai-framework
+  name: "Sendai Framework for Disaster Risk Reduction 2015-2030"
+  url: https://www.undrr.org/implementing-sendai-framework/what-sendai-framework
+  publisher: UNDRR
+  type: standard
+  topics: [international, mitigation]
+  hazards: []
+  roles: [EM director, elected official]
+  cost: Free
+  region: International
+  why: The UN's global plan, adopted in 2015, with four priorities and seven targets for reducing disaster risk; useful context for local risk-reduction and preparedness planning.
+  last_checked: 2026-12-21
+- id: paho-emergency-operations-center
+  name: "PAHO Emergency Operations Center"
+  url: https://www.paho.org/en/health-emergencies/emergency-operations/emergency-operations-center
+  publisher: PAHO / WHO
+  type: organization
+  topics: [international, EOC operations]
+  hazards: [pandemic]
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: Americas
+  why: Describes how a permanent health-sector EOC coordinates and supports emergency response and gathers health information for decision-makers.
+  last_checked: 2026-12-21

@@ -1,0 +1,25 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: napsg-rmpt
+  name: "Resource Management Planning Tool (RMPT)"
+  url: https://rmpt.napsgfoundation.org/
+  publisher: NAPSG Foundation
+  type: tool
+  topics: [resource management, GIS and common operating picture]
+  hazards: []
+  roles: [EOC section staff, GIS/IT]
+  cost: Free
+  region: United States
+  why: A free web tool for intelligence-driven resource management and mutual aid planning, launched in 2020. Needs a current browser; a developer toolkit connects it to local resource inventories.
+  last_checked: 2026-12-21
+- id: fema-national-resource-hub
+  name: "National Resource Hub"
+  url: https://preptoolkit.fema.gov/web/national-resource-hub
+  publisher: FEMA
+  type: tool
+  topics: [resource management, standards]
+  hazards: []
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: United States
+  why: "FEMA's free suite of NIMS resource management tools: the Resource Typing Library (typing definitions and position qualification sheets) and OneResponder for personnel qualifications."
+  last_checked: 2026-12-21

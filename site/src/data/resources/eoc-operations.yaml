@@ -95,3 +95,27 @@
   region: United States
   why: A common way to report what is working and what is not during an incident.
   last_checked: 2026-12-19
+- id: cdc-field-epi-eoc-chapter
+  name: "Field Epidemiology Manual: Emergency Operations Centers and Incident Management"
+  url: https://www.cdc.gov/eis/field-epi-manual/chapters/EOC-Incident-Management.html
+  publisher: CDC
+  type: guide
+  topics: [EOC operations]
+  hazards: [pandemic]
+  roles: [EOC section staff, EM director]
+  cost: Free
+  region: United States
+  why: Explains how EOCs and incident management systems support public health responses, including activation levels and where epidemiologists fit (page dated August 2024).
+  last_checked: 2026-12-21
+- id: dhs-fusion-centers-and-eocs
+  name: "Fusion Centers and Emergency Operations Centers"
+  url: https://www.dhs.gov/fusion-centers-and-emergency-operations-centers
+  publisher: DHS
+  type: guide
+  topics: [EOC operations, planning]
+  hazards: []
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: United States
+  why: Explains the different but complementary roles of fusion centers (threat information) and EOCs (incident coordination), and links the joint guide CPG 502 on coordinating the two.
+  last_checked: 2026-12-21

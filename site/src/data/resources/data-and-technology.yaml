@@ -1,0 +1,37 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: openfema-datasets
+  name: "OpenFEMA Datasets and API"
+  url: https://www.fema.gov/about/openfema/data-sets
+  publisher: FEMA
+  type: dataset
+  topics: [data and technology]
+  hazards: []
+  roles: [GIS/IT, EM director]
+  cost: Free
+  region: United States
+  why: "FEMA's public data platform: disaster declarations, individual and public assistance, hazard mitigation and flood insurance data, as downloads or through an API."
+  last_checked: 2026-12-21
+- id: napsg-info-sharing-standards
+  name: "Information Sharing Standards for Crisis Management Mutual Aid Technology"
+  url: https://www.napsgfoundation.org/resources
+  publisher: NAPSG Foundation
+  type: guide
+  topics: [data and technology, standards]
+  hazards: []
+  roles: [GIS/IT, EOC section staff]
+  cost: Free
+  region: United States
+  why: A technical guide for technologists and vendors, plus a job aid for responders choosing incident management technology, on sharing information interoperably. Listed on the NAPSG resources page.
+  last_checked: 2026-12-21
+- id: aspr-tracie-information-sharing
+  name: "Information Sharing Topic Collection"
+  url: https://asprtracie.hhs.gov/technical-resources/80/information-sharing/77
+  publisher: ASPR TRACIE
+  type: guide
+  topics: [data and technology, public information]
+  hazards: [pandemic]
+  roles: [EM director, PIO]
+  cost: Free
+  region: United States
+  why: Guidance, lessons learned and templates on exchanging information among agencies and sectors in public health emergencies, including plain-language and emergency code resources (updated December 2026).
+  last_checked: 2026-12-21

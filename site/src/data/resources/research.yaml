@@ -1,0 +1,25 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: uw-dirl
+  name: "Disaster Information Reference Library (DIRL)"
+  url: https://faculty.washington.edu/jscholl/dirl/index.php
+  publisher: University of Washington Information School
+  type: dataset
+  topics: [research, data and technology]
+  hazards: []
+  roles: [GIS/IT, EM director]
+  cost: Free
+  region: International
+  why: A curated collection of peer-reviewed papers on information systems and technology for emergency and disaster management, maintained by UW faculty.
+  last_checked: 2026-12-21
+- id: ijdrr-journal
+  name: "International Journal of Disaster Risk Reduction"
+  url: https://www.sciencedirect.com/journal/international-journal-of-disaster-risk-reduction
+  publisher: Elsevier
+  type: newsletter
+  topics: [research]
+  hazards: []
+  roles: [EM director]
+  cost: Subscription (some open access)
+  region: International
+  why: Peer-reviewed journal on disaster risk reduction and emergency management, useful for finding research on EOC practice.
+  last_checked: 2026-12-21

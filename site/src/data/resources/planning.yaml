@@ -47,3 +47,27 @@
   region: United States
   why: A Word template for keeping essential functions running, for local governments and community groups (April 2022).
   last_checked: 2026-12-19
+- id: fema-national-response-framework
+  name: "National Response Framework"
+  url: https://www.fema.gov/emergency-managers/national-preparedness/frameworks/response
+  publisher: FEMA
+  type: standard
+  topics: [planning, standards]
+  hazards: []
+  roles: [EM director, elected official]
+  cost: Free
+  region: United States
+  why: FEMA's guide to how the nation responds to all types of disasters, built on NIMS concepts; the page also covers the emergency support functions (updated October 2026).
+  last_checked: 2026-12-21
+- id: fema-nims-hub
+  name: "National Incident Management System (NIMS)"
+  url: https://www.fema.gov/emergency-managers/nims
+  publisher: FEMA
+  type: standard
+  topics: [standards, planning]
+  hazards: []
+  roles: [EM director, EOC section staff]
+  cost: Free
+  region: United States
+  why: "FEMA's NIMS page: how governments, nonprofits and the private sector work together across an incident, with links to components, tools, implementation and training (updated July 2025)."
+  last_checked: 2026-12-21

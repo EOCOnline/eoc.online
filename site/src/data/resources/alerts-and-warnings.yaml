@@ -1,0 +1,37 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: gdpc-cap-implementation
+  name: "Common Alerting Protocol Implementation"
+  url: https://preparecenter.org/initiative/common-alerting-protocol-implementation/
+  publisher: Global Disaster Preparedness Center (IFRC / American Red Cross)
+  type: organization
+  topics: [alerts and warnings, standards]
+  hazards: []
+  roles: [GIS/IT, PIO]
+  cost: Free
+  region: International
+  why: Workshops and materials for expanding use of the CAP alerting standard; the most recent workshop listed was held in Amsterdam in September 2022.
+  last_checked: 2026-12-21
+- id: gdpc-whatnow
+  name: "WhatNow Service"
+  url: https://preparecenter.org/resource/whatnow-service-one-pager/
+  publisher: Global Disaster Preparedness Center (IFRC / American Red Cross)
+  type: tool
+  topics: [alerts and warnings, public information]
+  hazards: []
+  roles: [PIO]
+  cost: Free
+  region: International
+  why: A message portal, built with Google, holding standard multi-hazard key action messages that Red Cross Red Crescent societies adapt to their own country (one-pager dated August 2018).
+  last_checked: 2026-12-21
+- id: un-early-warnings-for-all
+  name: "Early Warnings for All"
+  url: https://www.un.org/en/climatechange/early-warnings-for-all
+  publisher: United Nations
+  type: organization
+  topics: [alerts and warnings, international]
+  hazards: []
+  roles: [EM director, elected official]
+  cost: Free
+  region: International
+  why: The UN initiative to extend early warning systems to everyone; a good reference for how local alerting fits a global effort.
+  last_checked: 2026-12-21

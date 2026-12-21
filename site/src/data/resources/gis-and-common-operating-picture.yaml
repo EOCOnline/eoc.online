@@ -1,0 +1,37 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: napsg-symbology-library
+  name: "NAPSG Incident Symbology Library"
+  url: https://symbology.napsgfoundation.org/
+  publisher: NAPSG Foundation
+  type: tool
+  topics: [GIS and common operating picture]
+  hazards: []
+  roles: [GIS/IT, EOC section staff]
+  cost: Free
+  region: United States
+  why: A searchable set of incident map symbols (PNG, SVG, ArcGIS style sheets and fonts), developed with DHS, so maps from different agencies use the same symbols. Includes a framework and guideline, and is licensed CC BY 4.0.
+  last_checked: 2026-12-21
+- id: fema-rapt
+  name: "Resilience Analysis and Planning Tool (RAPT)"
+  url: https://www.fema.gov/about/reports-and-data/resilience-analysis-planning-tool
+  publisher: FEMA
+  type: tool
+  topics: [GIS and common operating picture, planning]
+  hazards: []
+  roles: [GIS/IT, EM director]
+  cost: Free
+  region: United States
+  why: A free FEMA mapping tool with more than 100 preloaded data layers on population, infrastructure and hazards, for assessing community risk and disaster impacts (page updated August 2026).
+  last_checked: 2026-12-21
+- id: ladi-disaster-imagery
+  name: "Low Altitude Disaster Imagery (LADI) Dataset"
+  url: https://registry.opendata.aws/ladi/
+  publisher: MIT Lincoln Laboratory / AWS Open Data
+  type: dataset
+  topics: [GIS and common operating picture, data and technology]
+  hazards: []
+  roles: [GIS/IT]
+  cost: Free (CC BY 4.0)
+  region: United States
+  why: Annotated low-altitude aerial photos taken by the Civil Air Patrol during disaster responses from 2015 to 2023, useful for training damage-assessment and mapping tools.
+  last_checked: 2026-12-21

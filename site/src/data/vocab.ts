@@ -15,6 +15,12 @@ export const topics = [
   'data and technology',
   'standards',
   'training and exercises',
+  'GIS and common operating picture',
+  'resource management',
+  'credentialing',
+  'grants',
+  'international',
+  'research',
 ] as const;
 
 // Ready.gov list, trimmed.

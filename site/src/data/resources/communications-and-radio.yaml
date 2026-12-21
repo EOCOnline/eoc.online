@@ -1,0 +1,25 @@
+# One file per topic. Fields are fixed by the schema in src/content.config.ts.
+- id: cisa-safecom
+  name: "SAFECOM"
+  url: https://www.cisa.gov/safecom
+  publisher: CISA
+  type: organization
+  topics: [communications and radio, planning]
+  hazards: []
+  roles: [EM director, GIS/IT]
+  cost: Free
+  region: United States
+  why: CISA program working with responders and officials on emergency communications interoperability. Includes PACE plan videos and emergency communications grant guidance.
+  last_checked: 2026-12-21
+- id: nist-pscr
+  name: "Public Safety Communications Research (PSCR)"
+  url: https://www.nist.gov/ctl/pscr/about
+  publisher: NIST
+  type: organization
+  topics: [communications and radio, standards]
+  hazards: []
+  roles: [GIS/IT]
+  cost: Free
+  region: United States
+  why: "NIST's public safety communications research lab: develops standards, tools and datasets, works with first responders, and funds outside research through grants and prize challenges."
+  last_checked: 2026-12-21
