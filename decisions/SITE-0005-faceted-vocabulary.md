@@ -1,6 +1,6 @@
 # SITE-0005: A faceted vocabulary mapped to existing EM lists, not a formal ontology
 
-**Status:** proposed (John to approve)
+**Status:** accepted (John, 2026-12-21). Adopted with topics "animal care" and "positions and job aids" (added when an entry uses them) and an optional mission-area facet.
 **Date:** 2026-12-21 · **Deciders:** John · **Supersedes:** —
 
 ## Context
