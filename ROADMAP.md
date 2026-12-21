@@ -17,7 +17,7 @@ vashonsoftware.com post: [`ARCHITECTURE-NOTES.md`](ARCHITECTURE-NOTES.md).
 |---|---|---|
 | N1 | Resources directory: 12 EOC guides, job aids and templates | John OK'd the push 2026-12-19 |
 | N2 | Blog series: chain of command vs. the polycentric community (NIMS EOC structures, ICS, ISM, ESF, departmental; the people at the seam) | Plan: `D:\eoc.online\claude\blog\ideas\2026-12-19-chain-of-command-and-community-series.md`. John, 2026-12-19: four posts, Part 1 first; for local emergency managers and VOAD leaders |
-| N3 | Ontologies and vocabularies for EM: find and document the existing ones, then adopt one or more to categorize the recurring topics below (see "Topics and ontologies") | Not started |
+| N3 | Ontologies and vocabularies for EM: find and document the existing ones, then adopt one or more to categorize the recurring topics below (see "Topics and ontologies") | Plan 2026-12-21 (with the S-1–S-4 source cull): `D:\eoc.online\claude\research\2026-12-21-source-cull-plan.md`; questions C1–C6 |
 
 ### Topics and ontologies (John, 2026-12-19)
 
