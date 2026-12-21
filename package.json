@@ -1,36 +1,17 @@
 {
   "name": "eoc.online",
-  "description": "Source for https://eoc.online (Hugo + Tailwind, Hugoplate-based theme)",
+  "description": "Source for https://eoc.online (Astro site in site/, Cloudflare Worker with static assets)",
   "version": "1.2.0",
   "packageManager": "pnpm@11.22.0",
   "license": "MIT",
   "author": "Vashon Software",
   "scripts": {
-    "dev": "node scripts/themeGenerator.js && hugo server",
-    "build": "node scripts/themeGenerator.js && hugo --gc --minify --templateMetrics --templateMetricsHints --forceSyncStatic",
-    "preview": "node scripts/themeGenerator.js && hugo server --disableFastRender --navigateToChanged --templateMetrics --templateMetricsHints --watch --forceSyncStatic -e production --minify",
-    "update-modules": "node ./scripts/clearModules.js && hugo mod clean --all && hugo mod get -u ./... && hugo mod tidy",
-    "project-setup": "node ./scripts/projectSetup.js",
-    "theme-setup": "node ./scripts/themeSetup.js",
-    "update-theme": "node ./scripts/themeUpdate.js",
     "deploy": "wrangler deploy --config site/wrangler.jsonc",
     "deploy:next": "wrangler deploy --config site/wrangler.jsonc --env preview",
-    "postinstall": "node ./scripts/fixNodeBinShims.js",
     "format": "prettier -w ."
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.5",
-    "@tailwindcss/forms": "^0.5.11",
-    "@tailwindcss/typography": "^0.5.20",
     "prettier": "^3.10.2",
-    "prettier-plugin-go-template": "^0.0.15",
-    "prettier-plugin-tailwindcss": "^0.8.1",
-    "tailwind-bootstrap-grid": "^7.0.0",
-    "tailwindcss": "^4.3.5",
     "wrangler": "^4.173.1"
-  },
-  "dependencies": {
-    "@fortawesome/fontawesome-free": "^7.3.1",
-    "github-calendar": "^2.3.4"
   }
 }

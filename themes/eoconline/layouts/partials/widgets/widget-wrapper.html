@@ -1,6 +1,0 @@
-{{ $scope := .context }}
-{{ $widget := .Widgets }}
-
-{{ range $widget }}
-  {{ partial ( print "widgets/" . ) $scope }}
-{{ end }}

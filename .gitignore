@@ -6,16 +6,8 @@ npm-debug.log
 node_modules/
 builds
 
-# Hugo 'reserved' directories
-public/
-docs/
-resources/*
-resourceCache/*
 
-.hugo_build.lock
 jsconfig.json
-hugo_stats.json
-go.sum
 yarn.lock
 
 # System Files
@@ -23,8 +15,6 @@ yarn.lock
 Thumbs.db
 
 .obsidian/workspace
-# Local-only Hugo overrides (see readme)
-hugo.local.toml
 
 # Wrangler local state
 .wrangler/

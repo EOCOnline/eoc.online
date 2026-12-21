@@ -1,4 +1,0 @@
-# Files Workers static assets must not upload (read by wrangler; never served).
-# Over the 25 MiB per-file limit; see ROADMAP.md step 6 (S4).
-*.avi
-

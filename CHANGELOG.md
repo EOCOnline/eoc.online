@@ -12,6 +12,7 @@ Headings: **Checks** (speed, accessibility, security, links), **Security**, **Pe
 
 ### Features
 
+- 2026-12-21: Cutover cleanup (X8, X9): Worker `eoc-online-next` and the Pages project deleted; Hugo tree (content, themes, layouts, assets, static, config, scripts, Hugo files) and the `port`/`redirects` scripts removed from the repo (history tagged `hugo-final`); root `package.json` trimmed to wrangler and prettier; CLAUDE.md rewritten for Astro.
 - 2026-12-19: Resources directory: 12 more entries (FEMA EOC guides, toolkit, forms, officials and continuity material; Oregon, California and British Columbia examples). Official sources only, links checked.
 - 2026-12-19: Directory tables: one line per entry with a closed Details card; channels show their intended audience. Menu bar stays on screen.
 - 2026-12-19: New page /resources/training/ (free FEMA training by capability and track, 2300-series EOC courses first, MRC readiness guide as the example); the single IS-100.C directory entry replaced by three track-level entries.

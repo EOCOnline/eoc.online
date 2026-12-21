@@ -1,3 +1,0 @@
-# Section renamed 2026-12-14 (was /resources2/ since Sep 2024; Google still has those URLs)
-/resources2/* /resources/:splat 301
-/resources2 /resources/ 301
