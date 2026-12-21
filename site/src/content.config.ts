@@ -59,7 +59,7 @@ const resources = defineCollection({
     name: z.string(),
     url: z.url(),
     publisher: z.string(),
-    type: z.enum(['tool', 'guide', 'template', 'course', 'dataset', 'newsletter', 'organization', 'standard']),
+    type: z.enum(['tool', 'guide', 'template', 'course', 'dataset', 'newsletter', 'journal', 'organization', 'standard']),
     topics: topicList,
     hazards: hazardList,
     roles: roleList,
