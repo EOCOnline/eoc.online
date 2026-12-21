@@ -47,6 +47,14 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={imageUrl} />
     <meta name="twitter:card" content="summary_large_image" />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <script type="application/ld+json" set:html={JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Organization',
+      name: 'eoc.online',
+      url: 'https://eoc.online/',
+      logo: 'https://eoc.online/android-chrome-512x512.png',
+      email: 'contact@eoc.online',
+    })} />
     <slot name="head" />
   </head>
   <body>

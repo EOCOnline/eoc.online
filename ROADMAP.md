@@ -68,7 +68,7 @@ then X8 (needs John's OK), X9, X10.
 | X7a | **Tue 2026-12-22:** Standards Part 2 (`insights/2026/cap-won-now-what.md`, `draft: false`, dated 09:00 PT). No scheduled build: after 09:00, redeploy (push, or re-run the deploy workflow), check it is live, then LinkedIn and the logs. One post every two weeks after that | Sonnet, John |
 | X8 | A few quiet days later: delete Worker `eoc-online-next` and the old Pages project `eoc-online`; drop Pages: Edit from the "eoc-online GitHub deploy" token. **DONE 2026-12-21** (John OK'd; token right removed by John) | Sonnet |
 | X9 | **DONE 2026-12-21** (Hugo tree, port/redirects scripts, root wrangler.jsonc removed; CLAUDE.md rewritten). Was: Remove the Hugo build from the repo root (`content/`, `themes/`, `layouts/`, `assets/`, `static/`, `config`, Hugo scripts, root `wrangler.jsonc`, `hugo*`, `go.*`), keeping wrangler and `pnpm-lock.yaml` at the root for CI. Retire `port` and `redirects` scripts (they read Hugo files; keep `site/public/_redirects`). Rewrite `CLAUDE.md`, `readme.md`, the research HANDOFF paths | Sonnet |
-| X10 | Re-check on howsmy.site; then Search Console 404s after a week or two | Sonnet |
+| X10 | **howsmy.site re-run 2026-12-21: A, 97** (speed 100, security 99, accessibility 100, findability 94, DNS 87). Added JSON-LD Organization and security.txt. Open: DMARC p=none, Search Console 404s in a week or two. Was: Re-check on howsmy.site; then Search Console 404s after a week or two | Sonnet |
 
 GA (S2): the Astro site has no Google Analytics, only Cloudflare Web Analytics, so the cutover
 drops GA.
