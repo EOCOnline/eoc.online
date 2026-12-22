@@ -61,8 +61,10 @@ stays the source of truth.
 - Gaps stay ours to cover: EOC operations practice, community-based response, animal care,
   international models. These are also the site's editorial strengths.
 
-## Open points before acceptance
+## Open points (resolved 2026-12-21)
 
-- Confirm whether the 2019 NRF (4th ed.) is still current, or a newer edition changed the ESF list.
-- Confirm the ISO 22300 edition (2021 or 2025) before citing it.
-- John: agree the two new topics and the mission-area facet.
+- NRF: FEMA's NRF page (updated 2026-10-13) still describes the 4th edition (2019); no newer edition found. The ESF list stands (14 in use; ESF 14 is superseded by the NDRF).
+- ISO 22300: the current edition is ISO 22300:2025 (4th ed., November 2025; replaces 2021). Cite 2025.
+- John agreed the two new topics and the mission-area facet (see Status).
+- Mappings written 2026-12-21 in `site/src/data/vocab-mappings.ts`. John to review them before they are used on pages or in `/vocab.json`.
+- HIP identifiers there come from the 8 May 2025 draft review; confirm each against the final 2025 release before publishing `/vocab.json`.
